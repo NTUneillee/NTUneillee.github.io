@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en-US">
     <head>
+      <style>
+  @media (max-width: 767px) {
+    :root {
+      --site-type-scale: 1.15;
+      font-size: calc(100% * var(--site-type-scale));
+    }
+  }
+</style>
+
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         <meta name="description" content="FRIEREN, a novel no-reference image quality assessment, effectively and accurately evaluates the face detail quality scaled by different interpolations with low computational complexity." />
@@ -29,7 +38,7 @@
 
         <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/spf-bulma.min.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous" />
-        <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/spf-index.css" />
+        <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/spf-index.css?v=2" />
 
 
         <script>
@@ -265,7 +274,7 @@
             @media screen and (max-width: 768px) {
                  
                 html {
-                    font-size: 16.5px !important;
+                    font-size: calc(16.5px * var(--site-type-scale, 1)) !important;
                 }
 
                 body {

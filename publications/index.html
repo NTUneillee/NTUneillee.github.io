@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-tw"><head>
+  <style>
+  @media (max-width: 767px) {
+    :root {
+      --site-type-scale: 1.15;
+      font-size: calc(100% * var(--site-type-scale));
+    }
+  }
+</style>
+
   <meta charset="utf-8">
   <title>Yuan-Kang Lee</title>
 
@@ -65,7 +74,7 @@ body.dark-mode .glass-nav a,body.dark-mode .glass-nav button,body.dark-mode .gla
 @media(prefers-reduced-motion:reduce){.glass-indicator{transition:none}}
 .glass-links a{display:block;padding:10px 12px;white-space:nowrap;border-radius:24px;font-size:1rem;line-height:24px;text-decoration:none}
 .glass-nav a:hover,.glass-nav [aria-current="page"],.glass-theme:hover,.glass-more summary:hover{background:#80889824}
-.glass-theme{border:0;background:transparent;cursor:pointer;font-size:18px}
+.glass-theme{border:0;background:transparent;cursor:pointer;font-size:calc(18px * var(--site-type-scale, 1))}
 .glass-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .glass-actions .glass-theme,.glass-actions .glass-more summary{box-sizing:border-box;width:44px;height:44px;min-width:44px;max-width:44px;flex:0 0 44px;padding:0!important;margin:0!important;border-radius:50%!important;line-height:1}
 .glass-more summary::before{content:'···';display:block;transform:translateY(-2px)}
@@ -73,7 +82,7 @@ body.dark-mode .glass-nav a,body.dark-mode .glass-nav button,body.dark-mode .gla
 .glass-nav :focus-visible{outline:2px solid #6598da;outline-offset:-2px}
 html{scroll-padding-top:100px}
 .glass-more{position:relative;flex:0 0 44px}
-.glass-more summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;list-style:none;cursor:pointer;font-size:24px}
+.glass-more summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;list-style:none;cursor:pointer;font-size:calc(24px * var(--site-type-scale, 1))}
 .glass-more summary::-webkit-details-marker{display:none}
 .glass-more[open] summary,.glass-more summary:hover{background:#80889824}
 .glass-more-panel{position:absolute;right:0;top:52px;width:200px;max-height:calc(100dvh - 120px);overflow-y:auto;padding:8px;border:1px solid #80889830;border-radius:18px;background:#f6f6f8;box-shadow:0 8px 30px #0003}
@@ -214,8 +223,8 @@ body.dark-mode .glass-more-panel{background:#25272c}
   <noscript><p class="visitor-map__note">Enable JavaScript to load the visitor map.</p></noscript>
 </section>
 
-<style>.visitor-map{container:visitor-map/inline-size;width:min(560px,calc(100% - 32px));margin:16px auto 0;padding-bottom:24px;text-align:center;text-transform:none;color:inherit}.showcase-footer .visitor-map{color:rgba(255,255,255,.75)}.visitor-map .visitor-map__title{margin:0 0 12px;font:inherit;font-size:1rem;font-weight:500;line-height:1.5}.visitor-map .visitor-map__frame{box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border:1px solid rgba(128,128,128,.25);border-radius:12px;background:rgba(128,128,128,6%);color:inherit;text-decoration:none;padding-top:calc((100% - 2px)/2.04 + 32px)}.visitor-map__mount{position:absolute;inset:0}.visitor-map #mapmyvisitors-widget{width:100%!important;margin:0}.visitor-map .mapmyvisitors-visitors,.visitor-map .mapmyvisitors-date{font:14px/16px Arial,Helvetica,sans-serif!important;letter-spacing:normal;color:#fff!important;text-transform:none}@container visitor-map (max-width:401px){.visitor-map .mapmyvisitors-visitors,
-  .visitor-map .mapmyvisitors-date { font-size: 12px !important; }
+<style>.visitor-map{container:visitor-map/inline-size;width:min(560px,calc(100% - 32px));margin:16px auto 0;padding-bottom:24px;text-align:center;text-transform:none;color:inherit}.showcase-footer .visitor-map{color:rgba(255,255,255,.75)}.visitor-map .visitor-map__title{margin:0 0 12px;font:inherit;font-size:1rem;font-weight:500;line-height:1.5}.visitor-map .visitor-map__frame{box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border:1px solid rgba(128,128,128,.25);border-radius:12px;background:rgba(128,128,128,6%);color:inherit;text-decoration:none;padding-top:calc((100% - 2px)/2.04 + 32px)}.visitor-map__mount{position:absolute;inset:0}.visitor-map #mapmyvisitors-widget{width:100%!important;margin:0}.visitor-map .mapmyvisitors-visitors,.visitor-map .mapmyvisitors-date{font:calc(14px * var(--site-type-scale,1))/1.142857 Arial,Helvetica,sans-serif!important;letter-spacing:normal;color:#fff!important;text-transform:none}@container visitor-map (max-width:401px){.visitor-map .mapmyvisitors-visitors,
+  .visitor-map .mapmyvisitors-date { font-size: calc(12px * var(--site-type-scale, 1)) !important; }
 }.visitor-map .mapmyvisitors-map{width:100%!important;height:auto!important;aspect-ratio:2.04}.visitor-map [hidden]{display:none!important}.visitor-map .visitor-map__status{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;padding:24px;font-size:.9rem;line-height:1.6}.visitor-map .visitor-map__note{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:10px 0 0;font-size:.8rem;line-height:1.6}.visitor-map .visitor-map__note a{color:inherit;font-size:inherit}.visitor-map a:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style>
 
 

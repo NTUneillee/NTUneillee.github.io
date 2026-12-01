@@ -3,7 +3,7 @@ body {
 }
 
 .footer .icon-link {
-    font-size: 25px;
+    font-size: calc(25px * var(--site-type-scale, 1));
     color: #000;
 }
 
@@ -178,7 +178,7 @@ img-comparison-slider::after {
     position: absolute;
     bottom: 10px;
     padding: 12px 12px;
-    font-size: 12px;
+    font-size: calc(12px * var(--site-type-scale, 1));
     font-weight: 600;
     color: white;
     border-radius: 4px;
@@ -249,7 +249,7 @@ img-comparison-slider.comparison-typefly::after {
     img-comparison-slider::after {
         top: 15px;
         padding: 6px 12px;
-        font-size: 12px;
+        font-size: calc(12px * var(--site-type-scale, 1));
     }
 
     img-comparison-slider::before {
