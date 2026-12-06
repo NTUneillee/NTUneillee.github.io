@@ -336,15 +336,12 @@
   }
 
   /* ================================================================ trajectory */
-  const T = { task: 'retouching', idx: 0, t: 0, playing: false, intent: 'auto', inView: false, selectionPending: false, mode: 'input', view: 'sbs', raf: 0, hold: 0 };
+  const T = { task: 'retouching', idx: 0, t: 0, playing: false, intent: 'auto', inView: false, mode: 'input', view: 'sbs', raf: 0, hold: 0 };
   const trMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const trObserver = new IntersectionObserver(entries => {
-    const ratio = entries[entries.length - 1].intersectionRatio;
-    // A deliberate selection can start earlier than scroll-only autoplay, but never offscreen.
-    T.inView = ratio >= 0.5 || ((T.inView || T.selectionPending) && ratio >= 0.15);
-    if (T.inView) T.selectionPending = false;
+    T.inView = entries[entries.length - 1].isIntersecting;
     trSync();
-  }, { threshold: [0.15, 0.5] });
+  });
   const PNAMES = {
     isp: ['exposure gain', 'WB red gain', 'WB blue gain'],
     retouching: ['exposure (EV)', 'contrast', 'gamma', 'tone S-curve', 'saturation', 'WB red', 'WB green', 'WB blue'],
@@ -358,12 +355,10 @@
     $('#tr-task').innerHTML = Object.entries(TASK_RT).map(([k, n]) => `<button data-k="${k}" class="${k === T.task ? 'on' : ''}">${n}</button>`).join('');
     $('#tr-task').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      T.selectionPending = true;
       T.task = b.dataset.k; T.idx = 0; $$('#tr-task button').forEach(x => x.classList.toggle('on', x === b)); trThumbs();
     });
     $('#tr-thumbs').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      T.selectionPending = true;
       T.idx = +b.dataset.i; trSample();
     });
     $('#tr-cmp').addEventListener('click', e => {
@@ -391,6 +386,8 @@
     trSet = initSlider($('#tr-view'), '.gt-clip', () => T.mode !== 'off' && T.view !== 'sbs', true, false);
     addEventListener('resize', () => trFit());
     trThumbs();
+    // The curves and matrix remain visible after the image scrolls out.
+    trObserver.observe($('#trajectory .card'));
     document.addEventListener('visibilitychange', trSync);
     trMotion.addEventListener('change', trSync);
   }
@@ -411,10 +408,7 @@
     $('#tr-ticks').innerHTML = s.traj.map(f => `<i style="left:${100 * f.t / K}%"></i><b style="left:${100 * f.t / K}%">${f.t}</b>`).join('');
     $('#tr-jname').innerHTML = s.task === 'isp' ? 'J<sub>ISP</sub> = Q − priors' : 'J<sub>ret</sub> = Q (RALI)';
     trStop(); trCmp(); trStatic(); trDraw(); trFit();
-    // Recheck the new frame geometry before resuming if its aspect ratio changed.
-    trObserver.takeRecords();
-    trObserver.unobserve(v);
-    trObserver.observe(v);
+    trSync();
   }
   function trCmp() {
     const s = trList()[T.idx], v = $('#tr-view');
