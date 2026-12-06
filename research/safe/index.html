@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
-    <head>
-      <style>
+  <head>
+    <style>
   @media (max-width: 767px) {
     :root {
       --site-type-scale: 1.15;
@@ -10,548 +10,14 @@
   }
 </style>
 
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <meta name="description" content="We present SAFE, a novel color constancy framework for pure-color scenes with (1) a scene-aware feature modulation network and (2) the Learned Color Space (LCS) that directly addresses the chromaticity collapse problem when scene color distributions become too uniform." />
-        
-        
-
-        
-        
-        <meta name="keywords" content="Camera Image Quality, Image Processing, Color Science, Deep Learning" />
-        <title>SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</title>
-
-        <!--Favicon-->
-        <link rel="icon" href="/images/optimized/fujisan-96.png?v=6" type="image/png">
-
-        <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet" />
-
-        <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/spf-bulma.min.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous" />
-        <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/spf-index.css?v=2" />
-
-
-        <script>
-            window.MathJax = {
-                tex: {
-                    inlineMath: [["$", "$"]],
-                },
-                chtml: {
-                    scale: 1.1,
-                    mtextInheritFont: true,
-                },
-                svg: {
-                    fontCache: 'global'
-                }
-            };
-        </script>
-        <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js" integrity="sha256-qoRlVrS5NAnXSSSiMfFXwK8C9obG11Iybe4h2+bQYR4=" crossorigin="anonymous"></script>
-
-        <style>
-             
-            mjx-container {
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-
-            mjx-container svg {
-                shape-rendering: geometricPrecision;
-            }
-
-             
-            .method-image-container,
-            .results-image-container {
-                display: inline-block;
-                border: 1px solid #e0e0e0;
-                border-radius: 12px;
-                padding: 1rem;
-                background-color: #f5f5f5;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-                margin: 0.75rem 0;
-            }
-
-             
-            .hero.is-light .method-image-container,
-            .hero.is-light .results-image-container {
-                border: 1px solid #e0e0e0;
-                background-color: #ffffff;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            }
-
-            .method-image-container img,
-            .results-image-container img {
-                border-radius: 8px;
-                max-width: 100%;
-                height: auto;
-                display: block;
-            }
-
-            .publication-title {
-                line-height: 1.5 !important;
-                margin-bottom: 0 !important;        
-            }
-
-             
-            .publication-authors .author-block sup {
-                margin-left: 0.1em !important;
-                margin-right: 0 !important;
-                padding-left: 0 !important;
-            }
-
-             
-            .publication-authors .author-block a + sup,
-            .publication-authors .author-block span + sup {
-                margin-left: 0.1em !important;
-            }
-
-             
-            .container.is-max-desktop {
-                max-width: 1080px;
-            }
-
-            .columns.is-centered {
-                justify-content: center;
-            }
-
-             
-            img {
-                max-width: 100% !important;
-                height: auto !important;
-                width: 100% !important;
-            }
-
-             
-            .hero-body {
-                padding-left: 0;
-                padding-right: 0;
-            }
-
-             
-            .hero.teaser {
-                padding-top: 0;
-                margin-top: 0;
-            }
-
-            .hero.teaser .hero-body {
-                padding-top: 0;
-            }
-
-            .card-container {
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-            }
-
-             
-            .title.is-1 {
-                font-size: 2.5rem;
-            }
-
-             
-            .publication-authors:has(.eql-cntrb) {
-                margin-bottom: 0.5rem !important;
-            }
-
-            .column.has-text-centered {
-                margin-top: 0;
-                padding-top: 0.5rem;
-            }
-
-             
-            .profile-logo-container {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                margin-bottom: 0.5rem;
-            }
-
-            .profile-logo-container img {
-                height: auto !important;
-                width: 120px !important;
-                max-width: 120px !important;
-            }
-
-             
-            section#BibTeX pre {
-                overflow-x: auto;
-                white-space: pre;
-                word-wrap: normal;
-                width: 100%;
-                display: block;
-                box-sizing: border-box;
-                margin: 0;
-                padding: 1.25rem;
-                border: 1px solid #e0e0e0;
-                border-radius: 4px;
-            }
-
-             
-            section.hero.is-light#BibTeX pre {
-                background-color: #ffffff;
-            }
-
-             
-            section#BibTeX:not(.is-light) pre {
-                background-color: #f5f5f5;
-            }
-
-            #BibTeX code {
-                white-space: pre;
-                word-wrap: normal;
-                display: block;
-            }
-
-            #BibTeX .column {
-                width: 100%;
-            }
-
-             
-            .content mjx-container[jax="CHTML"][display="false"] {
-                display: inline !important;
-                vertical-align: baseline !important;
-                margin: 0 !important;
-            }
-
-            .content mjx-container {
-                line-height: 0 !important;
-            }
-
-             
-            .content mjx-container[jax="CHTML"][display="true"] {
-                overflow-x: auto;
-                overflow-y: hidden;
-                max-width: 100%;
-                display: block !important;
-            }
-
-             
-            .table-wrapper {
-                width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                margin: 1rem 0;
-            }
-
-             
-            .content table {
-                border-collapse: collapse;
-                width: 100%;
-                display: table;
-                border-top: 2px solid #666666;
-                border-bottom: 2px solid #666666;
-            }
-
-            .content table th,
-            .content table td {
-                white-space: nowrap;
-            }
-
-             
-            @media screen and (min-width: 769px) {
-                .hero.teaser .subtitle.content {
-                    font-size: 1.04rem !important;
-                    line-height: 1.7 !important;
-                }
-
-                .content,
-                .content p,
-                .content li {
-                    font-size: 1.04rem !important;
-                    line-height: 1.7 !important;
-                }
-            }
-
-             
-            @media screen and (max-width: 768px) {
-                 
-                html {
-                    font-size: calc(16.5px * var(--site-type-scale, 1)) !important;
-                }
-
-                body {
-                    font-size: 1.03125rem !important;
-                    line-height: 1.6 !important;
-                }
-
-                 
-                .profile-logo-container {
-                    margin-bottom: 0.5rem;
-                }
-
-                .profile-logo-container img {
-                    height: auto !important;
-                    width: 80px !important;
-                    max-width: 80px !important;
-                }
-
-
-                .hero-body {
-                    padding: 2rem 0.75rem !important;
-                }
-
-                .title.is-1 {
-                    font-size: 1.83rem !important;
-                    line-height: 1.3 !important;
-                    margin-bottom: 1rem !important;
-                }
-
-                .title.is-3 {
-                    font-size: 1.55rem !important;
-                    line-height: 1.3 !important;
-                    margin-bottom: 1rem !important;
-                }
-
-                .title.is-5 {
-                    font-size: 1.16rem !important;
-                    line-height: 1.4 !important;
-                }
-
-                .is-size-4 {
-                    font-size: 1.3rem !important;
-                    line-height: 1.4 !important;
-                }
-
-                .is-size-5 {
-                    font-size: 1.09375rem !important;
-                    line-height: 1.5 !important;
-                }
-
-                .subtitle {
-                    font-size: 1.03125rem !important;
-                    line-height: 1.6 !important;
-                }
-
-                .content,
-                .content p,
-                .content li {
-                    font-size: 1.03125rem !important;
-                    line-height: 1.8 !important;
-                }
-
-                .content h3 {
-                    font-size: 1.3rem !important;
-                    margin-top: 1.5rem !important;
-                    margin-bottom: 0.75rem !important;
-                }
-
-                .content h4 {
-                    font-size: 1.16rem !important;
-                    margin-top: 1.25rem !important;
-                    margin-bottom: 0.75rem !important;
-                }
-
-                .container.is-max-desktop {
-                    padding-left: 0.75rem !important;
-                    padding-right: 0.75rem !important;
-                    max-width: 100% !important;
-                }
-
-                .section {
-                    padding: 2.5rem 0.75rem !important;
-                }
-
-                .columns {
-                    margin: 0 !important;
-                }
-
-                .column {
-                    padding: 0 0.75rem !important;
-                }
-
-                .column.is-half {
-                    width: 100% !important;
-                }
-
-                .column.is-four-fifths {
-                    width: 100% !important;
-                }
-
-                .publication-links .link-block {
-                    display: inline-block;
-                    margin-bottom: 0;
-                    margin-right: 0.5rem;
-                }
-
-                .publication-links .button {
-                    width: auto;
-                    font-size: 1.08rem !important;
-                    padding: 0.5rem 0.75rem !important;
-                }
-
-                iframe {
-                    width: 100% !important;
-                    height: auto !important;
-                    aspect-ratio: 16 / 9;
-                }
-
-                pre {
-                    font-size: 0.91rem;
-                    overflow-x: auto;
-                    padding: 1rem !important;
-                    margin: 0 !important;
-                    border-radius: 4px !important;
-                    width: 100% !important;
-                    box-sizing: border-box !important;
-                }
-
-                pre code {
-                    font-size: 0.91rem !important;
-                }
-
-                #BibTeX .column {
-                    padding: 0 0.75rem !important;
-                    width: 100% !important;
-                }
-
-                #BibTeX pre {
-                    margin: 0 !important;
-                    width: 100% !important;
-                }
-
-                .card-container {
-                    padding: 1.5rem !important;
-                    margin-bottom: 2rem !important;
-                    margin-left: 0 !important;
-                    margin-right: 0 !important;
-                }
-
-                .card-container h4 {
-                    font-size: 1.55rem !important;
-                }
-
-                .card-container p,
-                .card-container li {
-                    font-size: 1.3rem !important;
-                }
-
-                 
-                .has-text-justified {
-                    text-align: left !important;
-                }
-
-                 
-                .hero,
-                .section {
-                    overflow-x: hidden !important;
-                }
-
-                img {
-                    max-width: 100% !important;
-                    height: auto !important;
-                }
-            }
-
-             
-            :root {
-                --rt-best:   #fddede;
-                --rt-second: #ffdfbf;
-                --rt-third:  #fef0c6;
-                --rt-border: #000;        
-            }
-            .results-table-wrapper {
-                width: 100%;
-                margin: 1.2rem 0;
-                text-align: center;        
-            }
-             
-            .results-table-wrapper .table-scroll {
-                width: 100%;
-                overflow-x: auto;
-                text-align: center;
-                -webkit-overflow-scrolling: touch;
-            }
-            .results-table-wrapper .table-caption {
-                font-size: 0.9rem;
-                color: #555;
-                text-align: center;
-                margin: 0 0 0.5rem;
-            }
-            .results-table-wrapper .table-caption strong {
-                color: #222;
-            }
-            .results-table-wrapper .rank-legend {
-                text-align: center;
-                font-size: 0.85rem;
-                color: #666;
-                margin: 0.2rem 0 0.6rem;
-            }
-            .results-table-wrapper .rank-legend span {
-                padding: 1px 6px;
-                border-radius: 3px;
-                margin: 0 2px;
-            }
-            .results-table-wrapper .rank-legend .best   { background: var(--rt-best); }
-            .results-table-wrapper .rank-legend .second { background: var(--rt-second); }
-            .results-table-wrapper .rank-legend .third  { background: var(--rt-third); }
-            .results-table {
-                border-collapse: collapse;
-                display: inline-table;        
-                margin: 0 auto;
-                font-size: 0.9rem;
-                max-width: 100%;
-                font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-            }
-            .results-table th,
-            .results-table td,
-            .content .results-table th,
-            .content .results-table td {
-                padding: 7px 10px;
-                border-bottom: 1px solid #000;
-                text-align: center;
-                vertical-align: middle !important;    
-                white-space: nowrap;
-                color: #000;
-            }
-             
-            .results-table td:first-child {
-                text-align: left;
-                padding-left: 14px;
-            }
-            .results-table th {
-                background: #e3edf8;              
-                font-weight: 600;
-                border-top: 2px solid #000;
-                font-size: 0.86rem;
-                color: #000;
-            }
-            .results-table thead tr:first-child th {
-                border-bottom: 1px solid #000;
-            }
-             
-            .results-table tbody td,
-            .content .results-table tbody td {
-                border-bottom: 1px solid #ccc;
-            }
-             
-            .results-table tbody tr:last-child td,
-            .content .results-table tbody tr:last-child td {
-                border-bottom: 2px solid #000;
-            }
-             
-            .results-table th.method-col,
-            .results-table tbody td:first-child {
-                border-right: 1px solid #000;
-            }
-             
-            .results-table tbody tr.separator-top td,
-            .content .results-table tbody tr.separator-top td {
-                border-top: 1px solid #888;
-            }
-            .results-table .best   { background: var(--rt-best); }
-            .results-table .second { background: var(--rt-second); }
-            .results-table .third  { background: var(--rt-third); }
-             
-            .results-table .ours-row td {
-                font-weight: 700;
-                color: #000;
-            }
-            .results-table .group-divider {
-                border-left: 1px solid #000;
-            }
-        </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image." />
+    
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes">
-  <meta property="og:description" content="We present SAFE, a novel color constancy framework for pure-color scenes with (1) a scene-aware feature modulation network and (2) the Learned Color Space (LCS) that directly addresses the chromaticity collapse problem when scene color distributions become too uniform.">
+  <meta property="og:description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image.">
   <meta property="og:url" content="https://ntuneillee.github.io/research/safe/">
   <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -560,310 +26,207 @@
   <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes">
-  <meta name="twitter:description" content="We present SAFE, a novel color constancy framework for pure-color scenes with (1) a scene-aware feature modulation network and (2) the Learned Color Space (LCS) that directly addresses the chromaticity collapse problem when scene color distributions become too uniform.">
+  <meta name="twitter:description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image.">
   <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
   <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
-    </head>
 
-    <body>
-        <section class="hero">
-            <div class="hero-body">
-                <div class="container is-max-desktop">
-                    <div class="columns is-centered">
-                        <div class="column has-text-centered">
-                            
-                            <h1 class="title is-1 publication-title">
-                                SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes
-                            </h1>
-                            
-                            <div class="is-size-4 publication-authors" style="margin-bottom: 0.5rem;">
-                                <span class="conference-block">arXiv 2026</span>
-                            </div>
-                            
+    <title>SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</title>
 
-                            <div class="is-size-5 publication-authors" style="margin-bottom: 0.5rem;">
-                                
-                                
-                                <span class="author-block"><strong><a href="https://ntuneillee.github.io/" target="_blank">Yuan-Kang Lee</a></strong><sup>1</sup>,
-                                </span>
-                                
-                                <span class="author-block"><a href="https://brianchen1120.github.io" target="_blank">Kuan-Lin Chen</a><sup>2</sup>,
-                                </span>
-                                
-                                <span class="author-block">Chih-Heng Chang<sup>2</sup>,
-                                </span>
-                                
-                                <span class="author-block"><a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank">Jian-Jiun Ding</a><sup>2</sup>
-                                </span>
-                                
-                                
-                            </div>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/optimized/fuji-site-icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
-                            <div class="is-size-5 publication-authors" style="margin-bottom: 0.5rem;">
-                                
-                                
-                                <span class="author-block"><sup>1</sup>MediaTek Inc.</span>, 
-                                
-                                <span class="author-block"><sup>2</sup>National Taiwan University</span>
-                                
-                                
-                            </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" />
+    <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/research-showcase.css?v=a063df0bc54f34f3aa0a0b24ec0afd64f4794d392a873d016476c05028209aef" /><script defer src="https://ntuneillee.github.io/academic-assets/js/research-navigation.js?v=6d61c80dfd6ed74fefaca1e5122db12dbfd122aeb3b52635f4531402172dbe08"></script>
 
-                            <div class="column has-text-centered" style="margin-top: 0; padding-top: 0.5rem;">
-                                <div class="publication-links">
-                                    
+    <script defer src="https://ntuneillee.github.io/academic-assets/js/rlawb-showcase.js?v=7"></script>
+    <style>.safe-content img,.safe-video{max-width:100%;height:auto}.safe-content{min-width:0}.safe-content figure{margin-inline:0}.safe-video{display:block;margin:1.5rem auto 0;width:min(100%,54rem);border-radius:12px}.safe-content .results-table th[scope=row]{position:sticky;left:0;background:white;text-align:left;font-weight:400;border-right:1px solid #374151;border-bottom-color:#d1d5db}.safe-content .ours-row th[scope=row]{font-weight:700}@media(max-width:760px){.safe-content .results-table th[scope=row]{white-space:normal;max-width:8rem}}</style>
+    <style>
+      .safe-content p.safe-table-note{margin-block:1.25rem}
+      .safe-content p.safe-benchmark-intro{margin-bottom:24px}
+      .safe-qualitative figcaption{margin-top:16px}
+      .safe-zoom{display:block;cursor:zoom-in}
+      #safe-viewer{background:#151820;color:white;border:0;border-radius:12px;padding:12px;max-width:96vw}
+      #safe-viewer::backdrop{background:rgba(0,0,0,.85)}
+      #safe-viewer button{display:block;margin:0 0 8px auto}
+      #safe-viewer .viewport{overflow:auto;max-height:78dvh}
+      #safe-viewer img{display:block;width:min(1250px,88vw);max-width:none;height:auto}
+      @media(max-width:760px){#safe-viewer img{width:900px}}
+    </style>
+  </head>
 
-                                    
-                                    <span class="link-block">
-                                        <a href="https://arxiv.org/abs/2608.13967" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                                            <span class="icon"><i class="ai ai-arxiv"></i></span>
-                                            <span>arXiv</span>
-                                        </a>
-                                    </span>
-                                    
+  <body>
+    <a class="skip-link" href="#overview">Skip to content</a>
 
-                                    
+    <nav class="project-nav" aria-label="SAFE project navigation">
+      <div class="project-nav__inner">
+        <a class="project-nav__brand" href="#top" aria-label="SAFE home">
+          <span class="project-nav__mark">S</span>
+          <span>SAFE</span>
+          <span class="project-nav__venue">arXiv 2026</span>
+        </a>
+        <div class="project-nav__links">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#qualitative">Qualitative</a>
+          <a href="#results">Results</a>
+          <a href="#bibtex">Citation</a>
+        </div>
+      </div>
+    </nav>
 
-                                    
-
-                                    
-
-                                    
-
-                                    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="hero teaser">
-            <div class="container is-max-desktop">
-                <div class="columns is-centered">
-                    <div class="column">
-                        <div class="hero-body">
-                            
-                            <img width="1615" height="906" decoding="async" src="https://ntuneillee.github.io/academic-assets/images/SAFE_logo.webp" alt="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes" style="width: 100%; display: block;" />
-                            
-                            
-                            <div class="subtitle has-text-centered content" style="width: 100%; margin-top: 3rem; line-height: 1.7;">
-                                We present <strong>SAFE</strong>, a color constancy framework for pure-color scenes that couples two complementary innovations: SAFE, a scene-aware feature modulation network whose scene complexity modulation selectively reweights a structured four-token illumination representation, and the Learned Color Space (LCS), a scene-dependent chromaticity normalization that directly counters the chromaticity collapse to which standard normalizations succumb on pure-color scenes.
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+    <header class="showcase-hero" id="top">
+      <div class="showcase-shell showcase-hero__inner">
         
-        <section class="section hero is-light">
-            <div class="container is-max-desktop">
-                <div class="columns is-centered has-text-centered">
-                    <div class="column">
-                        <h2 class="title is-3">Abstract</h2>
-                        <div class="content has-text-justified">
-                            <div class="has-text-centered" style="margin: 1.0rem 0;">
-    <div class="method-image-container">
-        
-        <img width="5047" height="3708" loading="lazy" decoding="async" src="https://ntuneillee.github.io/academic-assets/images/SafeFlowchart.webp" alt="Figure" style="max-width:100%;height:auto" />
-        
-        
-    </div>
-</div>
-
-<p><strong>Overview of the proposed color constancy framework.</strong>
-Training proceeds in four phases: <strong>(1)</strong> pre-train the SAFE backbone $\phi$ alongside a coarse global $w$-module under the angular loss; <strong>(2)</strong> freeze $\phi^{(1)}$ and search for a scene-dependent color axis that minimizes the teacher&rsquo;s angular error; <strong>(3)</strong> supervise the LCS predictor $\psi$ on the oracle
-in logit space; <strong>(4)</strong> jointly fine-tune $\phi$ and $\psi$
-end-to-end. At inference, the LCS predictor $\psi$ outputs a
-per-image color axis $\mathbf{w}(\mathbf{I})$ that re-parameterizes
-the chromaticity normalization for calculating the four-token illumination
-feature $\mathbf{f}_w$; the SAFE backbone then modulates $\mathbf{f}_w$
-via a scene descriptor to predict the
-illuminant estimate $\hat{\mathbf{y}}$.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <img width="1132" height="311" decoding="async" class="showcase-hero__logo" src="https://ntuneillee.github.io/academic-assets/images/safe-revision/SAFE-wordmark.webp" alt="SAFE" />
         
 
-        <section class="section">
-                    <div class="container is-max-desktop">
-                        <div class="columns is-centered">
-                            <div class="column">
-                                <h2 class="title is-3 has-text-centered">Contributions</h2>
-                                <div class="content has-text-justified">
-                                    <ul>
-<li>A four-token illumination feature designthat combines physics-derived cues (specular log-chromaticity, dichromatic principal direction) with chromaticity statistics from original and edge images into a structured 24D representation with clear semantic roles.</li>
-<li>The Scene-Aware Feature Modulation(SAFE) network that adaptively reweights illumination tokens based on scene characteristics, enabling robust and stable behavior across diverse imaging conditions.</li>
-<li>The Learned Color Space(LCS): a scene-dependent chromaticity normalization predicted by a lightweight model from the image and scene complexity features, designed to counter chromaticity collapse on pure-color scenes.</li>
-<li>Experiment results on the public benchmark demonstrate that SAFE consistently improves performance in pure-color scenes. Compared to the best-performing baseline in each metric, it reduces the mean angular error by 10%, the best-25% error by 20%, and the worst-25% error by 5.8%.</li>
+        <p class="showcase-hero__eyebrow">arXiv 2026</p>
+        <h1>Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</h1>
+        <div class="showcase-hero__dek">SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image.</div>
+
+        <div class="showcase-authors" aria-label="Authors">
+          
+          <span class="showcase-author">
+            <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a><sup>1</sup>
+          </span><span class="showcase-authors__dot">·</span>
+          
+          <span class="showcase-author">
+            <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a><sup>2</sup>
+          </span><span class="showcase-authors__dot">·</span>
+          
+          <span class="showcase-author">
+            <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang</a><sup>2</sup>
+          </span><span class="showcase-authors__dot">·</span>
+          
+          <span class="showcase-author">
+            <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a><sup>2</sup>
+          </span>
+          
+        </div>
+
+        <div class="showcase-affiliations">
+          
+          <span><sup>1</sup>MediaTek Inc.</span>
+          
+          <span><sup>2</sup>National Taiwan University</span>
+          
+        </div>
+
+        <div class="showcase-links" aria-label="Project resources">
+          
+          <a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i><span>arXiv</span></a>
+          
+          
+          
+          
+          
+        </div>
+
+        <video class="safe-video" controls muted playsinline loop preload="none" poster="/academic-assets/images/SAFEteaser-poster.webp" src="/academic-assets/images/SAFEteaser.mp4" aria-label="SAFE color correction comparison"></video>
+      </div>
+    </header>
+    <main>
+      <section class="showcase-section" id="overview"><div class="showcase-shell">
+        <p class="section-kicker">Overview</p><h2>Color constancy in pure-color scenes</h2>
+        <div class="showcase-copy">When one surface hue fills the frame, it is hard to tell the color of the surface from the color of the light. SAFE proposes white points at several scales and tests each against the pixels in the full photograph. A region can then influence the final estimate according to its evidence, not just its size.</div>
+        <div class="contribution-list"><p class="contribution-list__title">Contributions</p><div class="showcase-copy"><ul>
+<li>A learned RGB axis puts regions of different sizes in the same chromaticity coordinates.</li>
+<li>A shared estimator proposes regional white points. The scene reading module adjusts each proposal and its weight using nearby pixels and the dominant scene color.</li>
+<li>SAFE achieves the lowest reported error on all five PolyU-v2 metrics with 62,437 trainable parameters at inference.</li>
 </ul>
+</div></div>
+      </div></section>
+      <section class="showcase-section showcase-section--tinted" id="method"><div class="showcase-shell"><h2>Method</h2>
+<figure class="wide-figure"><div class="wide-figure__media" role="region" tabindex="0" aria-label="Scrollable SAFE framework diagram"><img src="/academic-assets/images/safe-revision/flowchart.webp" width="2000" height="650" loading="lazy" alt="SAFE framework from learned color axis to pooled white point"></div><figcaption>SAFE estimates a shared color axis (A), proposes regional white points (B), and refines and pools the valid candidates (C).</figcaption></figure>
+<div class="safe-content showcase-copy">
+<p><strong>From one photograph to 85 candidates.</strong> SAFE considers the full image plus tiles from 2 × 2, 4 × 4 and 8 × 8 grids. A shared estimator combines four feature groups from each region to propose a white point. A confidence head scores the proposals; invalid tiles are excluded.</p>
+<p><strong>Reading the scene.</strong> A proposal supported by many pixels may simply match the dominant surface color. SAFE measures local support and distance from the dominant color, then uses scene concentration and entropy to control the strength of refinement. The final white point is a confidence-weighted average of the refined proposals.</p>
+<p><strong>Two-stage training.</strong> Stage 1 trains regional estimation, confidence pooling and scene reading with a coarse RGB axis. Stage 2 replaces that axis with an image-dependent predictor and fine-tunes the pipeline end to end. A consistency loss discourages the predicted axis from changing under small pixel perturbations.</p>
+</div></div></section>
+<section class="showcase-section" id="qualitative"><div class="showcase-shell"><h2>Qualitative</h2><div class="safe-content showcase-copy">
+<figure class="safe-qualitative"><a class="safe-zoom" href="/academic-assets/images/safe-revision/Comparison.webp"><img src="/academic-assets/images/safe-revision/Comparison.webp" width="2000" height="1385" loading="lazy" alt="Enlarge: Qualitative comparisons on PolyU-v2"></a><figcaption>Qualitative comparisons on PolyU-v2. Each gamma-corrected rendering is labeled with its angular error in degrees.</figcaption></figure>
+</div></div></section>
+<section class="showcase-section showcase-section--tinted" id="results"><div class="showcase-shell"><h2>Results</h2><div class="safe-content showcase-copy">
+<p class="safe-benchmark-intro">Both benchmarks use three-fold cross-validation. All five columns report angular error in degrees (lower is better); Best 25% and Worst 25% are means over the corresponding quartiles. Where shown, ± is the standard deviation across three training seeds.</p>
+<div class="results-table-wrapper"><h3 class="table-caption">PolyU-v2 · Pure-color scenes</h3><p class="rank-legend">Lower is better: <span class="best">1st</span> <span class="second">2nd</span> <span class="third">3rd</span></p>
+<div class="table-scroll" role="region" aria-label="PolyU-v2 · Pure-color scenes" tabindex="0"><table class="results-table"><thead><tr><th class="method-col" scope="col">Method</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Trimean</th><th scope="col">Best 25%</th><th scope="col">Worst 25%</th></tr></thead><tbody>
+<tr><th scope="row">WP</th><td>5.99</td><td>4.37</td><td>4.72</td><td>0.89</td><td>14.08</td></tr>
+<tr><th scope="row">GW</th><td>6.78</td><td>5.53</td><td>5.69</td><td>1.73</td><td>14.08</td></tr>
+<tr><th scope="row">GE</th><td>4.73</td><td>3.38</td><td>3.80</td><td>1.11</td><td>10.52</td></tr>
+<tr><th scope="row">SoG</th><td>5.55</td><td>4.50</td><td>4.74</td><td>1.05</td><td>11.84</td></tr>
+<tr><th scope="row">LSRS</th><td>6.00</td><td>5.02</td><td>5.10</td><td>1.46</td><td>12.52</td></tr>
+<tr><th scope="row">GP</th><td>4.56</td><td>3.51</td><td>3.84</td><td>0.82</td><td>10.01</td></tr>
+<tr><th scope="row">GI</th><td>4.09</td><td>2.81</td><td>3.17</td><td>0.67</td><td>9.65</td></tr>
+<tr><th scope="row">SGP-LRD§</th><td>4.09</td><td>2.74</td><td>3.09</td><td>0.59</td><td>9.80</td></tr>
+<tr><th scope="row">RL-AWB (NCC)§</th><td>4.14</td><td>2.83</td><td>3.16</td><td>0.59</td><td>9.93</td></tr>
+<tr><th scope="row">RL-AWB (LEVI)§</th><td>4.13</td><td>2.85</td><td>3.17</td><td>0.59</td><td>9.91</td></tr>
+<tr><th scope="row">FC4 (SqueezeNet)</th><td>2.51</td><td>1.77</td><td>2.02</td><td>0.56</td><td>5.62</td></tr>
+<tr><th scope="row">C⁴</th><td>2.21</td><td>1.50</td><td>1.74</td><td>0.51</td><td>5.04</td></tr>
+<tr><th scope="row">C⁵ (m=1)</th><td>2.18</td><td>1.57</td><td>1.77</td><td>0.52</td><td>4.96</td></tr>
+<tr><th scope="row">PCC</th><td>2.39</td><td>1.60</td><td>1.76</td><td>0.51</td><td>5.47</td></tr>
+<tr><th scope="row">ePCC</th><td>2.16</td><td>1.39</td><td>1.61</td><td>0.45</td><td>5.08</td></tr>
+<tr><th scope="row">HybridCC</th><td>2.11</td><td>1.60</td><td>1.69</td><td>0.62</td><td class="third">4.55</td></tr>
+<tr><th scope="row">SAFE (whole image)</th><td class="third">1.94</td><td class="third">1.27</td><td class="third">1.39</td><td class="second">0.36</td><td>4.66</td></tr>
+<tr><th scope="row">SAFE (stage 1)</th><td class="second">1.77 ± 0.01</td><td class="second">1.15 ± 0.01</td><td class="second">1.27 ± 0.02</td><td class="third">0.37 ± 0.02</td><td class="second">4.25 ± 0.05</td></tr>
+<tr class="ours-row"><th scope="row">SAFE (full)</th><td class="best">1.75 ± 0.00</td><td class="best">1.13 ± 0.01</td><td class="best">1.24 ± 0.02</td><td class="best">0.35 ± 0.01</td><td class="best">4.22 ± 0.03</td></tr>
+</tbody></table></div></div>
+<p class="safe-table-note">§ Evaluated with the released code and pretrained models. Parentheses identify the RL-AWB training dataset; SGP-LRD uses its daytime parameters.</p>
+<div class="results-table-wrapper"><h3 class="table-caption">Gehler-Shi · Daytime scenes</h3><p class="rank-legend">Lower is better: <span class="best">1st</span> <span class="second">2nd</span> <span class="third">3rd</span></p>
+<div class="table-scroll" role="region" aria-label="Gehler-Shi · Daytime scenes" tabindex="0"><table class="results-table"><thead><tr><th class="method-col" scope="col">Method</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Trimean</th><th scope="col">Best 25%</th><th scope="col">Worst 25%</th></tr></thead><tbody>
+<tr><th scope="row">WP</th><td>7.55</td><td>5.68</td><td>6.35</td><td>1.45</td><td>16.12</td></tr>
+<tr><th scope="row">GW</th><td>6.36</td><td>6.28</td><td>6.28</td><td>2.33</td><td>10.58</td></tr>
+<tr><th scope="row">SoG</th><td>4.93</td><td>4.01</td><td>4.23</td><td>1.14</td><td>10.20</td></tr>
+<tr><th scope="row">PCA-CC</th><td>3.52</td><td>2.14</td><td>2.47</td><td>0.50</td><td>8.74</td></tr>
+<tr><th scope="row">Woo et al.</th><td>4.30</td><td>2.86</td><td>3.31</td><td>0.71</td><td>10.14</td></tr>
+<tr><th scope="row">GI</th><td>3.07</td><td>1.87</td><td>2.16</td><td>0.43</td><td>7.62</td></tr>
+<tr><th scope="row">C⁴</th><td class="best">1.35</td><td class="best">0.88</td><td class="best">0.99</td><td class="second">0.28</td><td class="best">3.21</td></tr>
+<tr><th scope="row">CLCC</th><td class="second">1.44</td><td class="second">0.92</td><td class="second">1.04</td><td class="best">0.27</td><td class="third">3.48</td></tr>
+<tr><th scope="row">GCC</th><td>1.91</td><td>1.80</td><td>1.84</td><td>0.60</td><td class="second">3.46</td></tr>
+<tr><th scope="row">PCC</th><td>3.17</td><td>2.12</td><td>2.38</td><td>0.48</td><td>7.55</td></tr>
+<tr><th scope="row">ePCC</th><td>2.92</td><td>1.95</td><td>2.16</td><td>0.50</td><td>6.96</td></tr>
+<tr><th scope="row">HybridCC</th><td>2.38</td><td>1.84</td><td>1.97</td><td>0.86</td><td>4.75</td></tr>
+<tr><th scope="row">SAFE (whole image)</th><td>2.32 ± 0.12</td><td>1.55 ± 0.11</td><td>1.71 ± 0.07</td><td>0.44 ± 0.01</td><td>5.58 ± 0.03</td></tr>
+<tr><th scope="row">SAFE (stage 1)</th><td>1.87 ± 0.03</td><td>1.29 ± 0.09</td><td>1.41 ± 0.05</td><td>0.39 ± 0.02</td><td>4.35 ± 0.02</td></tr>
+<tr class="ours-row"><th scope="row">SAFE (full)</th><td class="third">1.81 ± 0.01</td><td class="third">1.18 ± 0.03</td><td class="third">1.33 ± 0.01</td><td class="third">0.36 ± 0.00</td><td>4.30 ± 0.07</td></tr>
+</tbody></table></div></div>
+<h3 id="what-changes-when-the-candidates-stay-fixed">What changes when the candidates stay fixed?</h3>
+<figure><a class="safe-zoom" href="/academic-assets/images/safe-revision/wAnalysis.webp"><img src="/academic-assets/images/safe-revision/wAnalysis.webp" width="2000" height="761" loading="lazy" alt="Enlarge: All four pooling rules use the same valid, refined white points"></a><figcaption>All four pooling rules use the same valid, refined white points. Curves aggregate three training seeds; shading spans their individual curves. The oracle uses ground truth and is not an inference method.</figcaption></figure>
+<p>Replacing uniform averaging with learned weights reduces mean error from <strong>2.39° to 1.75°</strong> on PolyU-v2 (26.8%) and from <strong>2.22° to 1.81°</strong> on Gehler-Shi (18.5%). The best candidate selected with ground truth would reach 0.61° and 0.40°, respectively.</p>
+<h3 id="which-design-choices-matter">Which design choices matter?</h3>
+<p>On PolyU-v2, expanding Stage 1 from the whole image alone to 85 candidates lowers mean error from 1.96° to 1.77°. Adding a 16 × 16 grid raises the count to 341 without a clear gain: the paired difference is +0.017° (95% CI: −0.027° to +0.063°). Of the four regional feature groups, removing specular cues and chromaticity spread causes the largest increase, from 1.77° to 1.94°.</p>
+<p>After joint fine-tuning, scene reading reduces worst-quartile error from 4.41° to 4.22°. Its effect on overall mean error is smaller: the paired difference is −0.043° (95% CI: −0.085° to +0.000°).</p>
+</div></div></section>
 
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section><section class="section hero is-light">
-                    <div class="container is-max-desktop">
-                        <div class="columns is-centered">
-                            <div class="column">
-                                <h2 class="title is-3 has-text-centered">Results</h2>
-                                <div class="content has-text-justified">
-                                    <div class="results-table-wrapper">
-  <p class="table-caption"><strong>Table 1: Evaluation results on the PolyUv2 pure color dataset.</strong> We report the mean angular error (in degrees) based on 3-fold cross-validation. SAFE outperforms existing methods, yielding the lowest mean, median, tri-mean, best-25%, and worst-25% angular errors, underscoring its superior stability.</p>
-  <p class="rank-legend">Cells highlighted as <span class="best">1st</span> / <span class="second">2nd</span> / <span class="third">3rd</span> per column.</p>
-  <div class="table-scroll">
-    <table class="results-table">
-      <thead>
-        <tr>
-          <th class="method-col">Method</th>
-          <th>Mean</th><th>Med.</th><th>Tri.</th><th>B-25%</th><th>W-25%</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>WP [27]</td><td>5.99</td><td>4.37</td><td>4.72</td><td>0.89</td><td>14.08</td></tr>
-        <tr><td>GW [7]</td><td>6.78</td><td>5.53</td><td>5.69</td><td>1.73</td><td>14.08</td></tr>
-        <tr><td>GE [47]</td><td>4.73</td><td>3.38</td><td>3.80</td><td>1.11</td><td>10.52</td></tr>
-        <tr><td>SoG [15]</td><td>5.55</td><td>4.50</td><td>4.74</td><td>1.05</td><td>11.84</td></tr>
-        <tr><td>LSRS [16]</td><td>6.00</td><td>5.02</td><td>5.10</td><td>1.46</td><td>12.52</td></tr>
-        <tr><td>GP [51]</td><td>4.56</td><td>3.51</td><td>3.84</td><td>0.82</td><td>10.01</td></tr>
-        <tr><td>GI [36]</td><td>4.09</td><td>2.81</td><td>3.17</td><td>0.67</td><td>9.65</td></tr>
-        <tr><td>FC<sup>4</sup> [20]</td><td>2.48</td><td>1.79</td><td>2.05</td><td>0.55</td><td>5.57</td></tr>
-        <tr><td>C<sup>4</sup> [52]</td><td>2.23</td><td>1.49</td><td>1.75</td><td>0.51</td><td>5.05</td></tr>
-        <tr><td>C<sup>5</sup> [1]</td><td>2.18</td><td>1.55</td><td>1.78</td><td>0.52</td><td class="third">4.95</td></tr>
-        <tr><td>PCC [53]</td><td>2.39</td><td>1.60</td><td>1.76</td><td>0.51</td><td>5.47</td></tr>
-        <tr><td>ePCC [31]</td><td>2.16</td><td class="third">1.39</td><td>1.61</td><td>0.45</td><td>5.08</td></tr>
-        <tr class="separator-top">
-          <td>SAFE w/o LCS</td>
-          <td class="third">2.12</td><td>1.44</td><td class="third">1.56</td><td class="third">0.43</td><td>5.01</td>
-        </tr>
-        <tr>
-          <td>SAFE w/ LCS (P1)</td>
-          <td class="second">2.03</td><td class="second">1.38</td><td class="second">1.50</td><td class="second">0.39</td><td class="second">4.80</td>
-        </tr>
-        <tr class="ours-row">
-          <td>SAFE w/ LCS (P4)</td>
-          <td class="best">1.94</td><td class="best">1.27</td><td class="best">1.39</td><td class="best">0.36</td><td class="best">4.66</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="results-table-wrapper">
-  <p class="table-caption"><strong>Table 2: Evaluation results on the Gehler-Shi dataset.</strong> We report the mean angular error (in degrees) based on 3-fold cross-validation. The results prove that SAFE is not limited to pure-color scenes, but achieves comparable performance on general scenes.</p>
-  <p class="rank-legend">Cells highlighted as <span class="best">1st</span> / <span class="second">2nd</span> / <span class="third">3rd</span> per column.</p>
-  <div class="table-scroll">
-    <table class="results-table">
-      <thead>
-        <tr>
-          <th class="method-col">Method</th>
-          <th>Mean</th><th>Med.</th><th>Tri.</th><th>B-25%</th><th>W-25%</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>WP [27]</td><td>7.55</td><td>5.68</td><td>6.35</td><td>1.45</td><td>16.12</td></tr>
-        <tr><td>GW [7]</td><td>6.36</td><td>6.28</td><td>6.28</td><td>2.33</td><td>10.58</td></tr>
-        <tr><td>SoG [15]</td><td>4.93</td><td>4.01</td><td>4.23</td><td>1.14</td><td>10.20</td></tr>
-        <tr><td>PCA-CC [10]</td><td>3.52</td><td>2.14</td><td>2.47</td><td>0.50</td><td>8.74</td></tr>
-        <tr><td>Woo <em>et al.</em> [50]</td><td>4.30</td><td>2.86</td><td>3.31</td><td>0.71</td><td>10.14</td></tr>
-        <tr><td>GI [36]</td><td>3.07</td><td>1.87</td><td>2.16</td><td>0.43</td><td>7.62</td></tr>
-        <tr>
-          <td>C<sup>4</sup> [52]</td>
-          <td class="best">1.35</td><td class="best">0.88</td><td class="best">0.99</td><td class="second">0.28</td><td class="best">3.21</td>
-        </tr>
-        <tr>
-          <td>CLCC [32]</td>
-          <td class="second">1.44</td><td class="second">0.92</td><td class="second">1.04</td><td class="best">0.27</td><td class="third">3.48</td>
-        </tr>
-        <tr>
-          <td>GCC [8]</td>
-          <td class="third">1.91</td><td>1.80</td><td>1.84</td><td>0.60</td><td class="second">3.46</td>
-        </tr>
-        <tr><td>PCC [53]</td><td>2.64</td><td>1.61</td><td>1.83</td><td>0.45</td><td>6.62</td></tr>
-        <tr><td>ePCC [31]</td><td>2.45</td><td>1.59</td><td>1.78</td><td>0.44</td><td>5.87</td></tr>
-        <tr class="separator-top"><td>SAFE w/o LCS</td><td>2.35</td><td>1.69</td><td>1.78</td><td>0.47</td><td>5.57</td></tr>
-        <tr><td>SAFE w/ LCS (P1)</td><td>2.33</td><td>1.66</td><td>1.75</td><td>0.47</td><td>5.43</td></tr>
-        <tr class="ours-row">
-          <td>SAFE w/ LCS (P4)</td>
-          <td>2.23</td><td class="third">1.56</td><td class="third">1.69</td><td class="third">0.41</td><td>5.24</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-
-
-
-<div class="has-text-centered" style="margin: 1.0rem 0;">
-    <div class="method-image-container">
-        
-        <img width="5047" height="3875" loading="lazy" decoding="async" src="https://ntuneillee.github.io/academic-assets/images/SafeComparison.webp" alt="**Qualitative comparison on images from the PolyU Pure Color dataset V2.** Images are gamma-corrected for visualization. The angular error (in degree) is reported in the bottom-right corner of each image." style="max-width:100%;height:auto" />
-        
-        
-        <p style="margin-top: 1rem; font-size: 0.98rem; color: #666; line-height: 1.6;"><strong>Qualitative comparison on images from the PolyU Pure Color dataset V2.</strong> Images are gamma-corrected for visualization. The angular error (in degree) is reported in the bottom-right corner of each image.</p>
-        
-    </div>
-</div>
-
-
-
-
-<div class="has-text-centered" style="margin: 1.0rem 0;">
-    <div class="method-image-container">
-        
-        <img width="5039" height="1812" loading="lazy" decoding="async" src="https://ntuneillee.github.io/academic-assets/images/SAFEwAnalysis.webp" alt="**Scene-dependent LCS deviation versus scene entropy.** (Left figure) The LOWESS smoother with $95\%$ bootstrap confidence band. {(Right figure)} Hexbin density of the same data with the LOWESS smoother overlaid in red. Quantitatively, the lowest-entropy quintile ($n{=}255$) attains $\bar{\Delta}_w = 0.0547$ versus $0.0462$ for the highest-entropy quintile ($18\%$ relative increase on pure-color scenes) and the Pearson correlation $r(H,\Delta_w) = -0.149$ is highly significant ($p &lt; 10^{-7}$, $N{=}1271$). The analysis validates that the LCS design further improves the accuracy of illumination estimation in pure-color scenes." style="max-width:100%;height:auto" />
-        
-        
-        <p style="margin-top: 1rem; font-size: 0.98rem; color: #666; line-height: 1.6;"><strong>Scene-dependent LCS deviation versus scene entropy.</strong> (Left figure) The LOWESS smoother with $95%$ bootstrap confidence band. {(Right figure)} Hexbin density of the same data with the LOWESS smoother overlaid in red. Quantitatively, the lowest-entropy quintile ($n{=}255$) attains $\bar{\Delta}_w = 0.0547$ versus $0.0462$ for the highest-entropy quintile ($18%$ relative increase on pure-color scenes) and the Pearson correlation $r(H,\Delta_w) = -0.149$ is highly significant ($p &lt; 10^{-7}$, $N{=}1271$). The analysis validates that the LCS design further improves the accuracy of illumination estimation in pure-color scenes.</p>
-        
-    </div>
-</div>
-
-
-
-
-<div class="has-text-centered" style="margin: 1.0rem 0;">
-    <div class="method-image-container">
-        
-        <img width="4948" height="1431" loading="lazy" decoding="async" src="https://ntuneillee.github.io/academic-assets/images/SafeFeatureImportance.webp" alt="**Introspection on the SAFE backbone.** The modulation attention $\alpha(\mathbf{g})$ quantifies how strongly the modulation network preserves each feature dimension; the input projection weight $\lVert W_0[:,j]\rVert_2$ quantifies how much linear weight the backbone allocates to each dimension; and the intrinsic effective contribution quantifies how important each token is to the illumination estimation." style="max-width:100%;height:auto" />
-        
-        
-        <p style="margin-top: 1rem; font-size: 0.98rem; color: #666; line-height: 1.6;"><strong>Introspection on the SAFE backbone.</strong> The modulation attention $\alpha(\mathbf{g})$ quantifies how strongly the modulation network preserves each feature dimension; the input projection weight $\lVert W_0[:,j]\rVert_2$ quantifies how much linear weight the backbone allocates to each dimension; and the intrinsic effective contribution quantifies how important each token is to the illumination estimation.</p>
-        
-    </div>
-</div>
-
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section><section class="section" id="BibTeX">
-            <div class="container is-max-desktop">
-                <div class="columns is-centered">
-                    <div class="column">
-                        <h2 class="title is-3 has-text-centered">BibTeX</h2>
-                        <pre><code>@article{lee2026safe,
-  title={{SAFE}: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes},
-  author={Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chih-Heng and Ding, Jian-Jiun},
-  journal={{arXiv} preprint {arXiv}:2608.13967},
-  year={2026}
+      
+      <section class="showcase-section bibtex-section" id="bibtex">
+        <div class="showcase-shell">
+          <div class="bibtex-heading">
+            <p class="section-kicker">Citation</p>
+            <div class="bibtex-title-row">
+              <h2>BibTeX</h2>
+              <button type="button" data-copy-bibtex><svg class="svg-inline--fa" aria-hidden="true" focusable="false" viewBox="0 0 448 512" style="display:inline-block;height:1em;width:0.875em;vertical-align:-.125em;overflow:visible" fill="currentColor"><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z" /></svg><span>Copy</span></button>
+            </div>
+          </div>
+          <pre><code>@article{lee2026safe,
+  author  = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chih-Heng and Ding, Jian-Jiun},
+  title   = {{SAFE}: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes},
+  journal = {arXiv preprint arXiv:2608.13967},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.13967}
 }
 </code></pre>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
+          <p class="copy-status" aria-live="polite"></p>
+        </div>
+      </section>
+      
+    </main>
 
-        <footer class="footer">
-            
+    <footer class="showcase-footer">
+      
 
 
 <img hidden width="1" height="1" alt="" fetchpriority="low" data-visitor-counter-src="https://mapmyvisitors.com/map.png?d=qH5alhzLuOvDLucqyqn0SSlT-2HudJLxulPLLqI9UEw&amp;cl=ffffff">
@@ -871,31 +234,19 @@ illuminant estimate $\hat{\mathbf{y}}$.
 
 <script defer src="/js/visitor-map.min.158e66e4f3db11480380baa12e7e4b080381b52d2f68dcc54326ceac0f50bf88.js"></script>
 
-            <div class="container">
-                <div class="columns is-centered">
-                    <div class="column is-8">
-                        <div class="content has-text-centered">
-                            <p>
-                                This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
-                                <br />This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="showcase-shell"><span>SAFE · arXiv 2026</span><a href="https://ntuneillee.github.io/">Yuan-Kang Lee</a></div>
 </footer>
-
-        <script>
-            
-            document.addEventListener('DOMContentLoaded', function() {
-                const tables = document.querySelectorAll('.content > table');
-                tables.forEach(function(table) {
-                    const wrapper = document.createElement('div');
-                    wrapper.className = 'table-wrapper';
-                    table.parentNode.insertBefore(wrapper, table);
-                    wrapper.appendChild(table);
-                });
-            });
-        </script>
-    </body>
+    <dialog id="safe-viewer" aria-label="Enlarged research figure"><button type="button" autofocus>Close</button><div class="viewport" tabindex="0"><img alt=""></div></dialog>
+    <script>
+      const viewer = document.querySelector('#safe-viewer');
+      document.querySelectorAll('.safe-zoom').forEach(link => link.addEventListener('click', event => {
+        if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const img = viewer.querySelector('img'); img.src = link.href; img.alt = link.querySelector('img').alt;
+        viewer.showModal(); viewer.querySelector('.viewport').scrollTo(0,0);
+      }));
+      viewer.querySelector('button').onclick = () => viewer.close();
+      viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+    </script>
+  </body>
 </html>
