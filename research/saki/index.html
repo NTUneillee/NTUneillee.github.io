@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKI: Zero-reference Scene-Adaptive Auto Tuning for ISP and Photo Retouching</title>
+<meta name="description" content="Interactive supplementary material: per-image results, optimization trajectories and benchmark tables for SAKI.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/optimized/fuji-site-icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="css/style.css?v=showcase-footer">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+<link rel="stylesheet" href="/academic-assets/css/research-showcase.css">
+<link rel="stylesheet" href="css/project.css?v=hero-teaser">
+</head>
+<body>
+
+<!-- ============================== NAV -->
+<a class="skip-link" href="#overview">Skip to content</a>
+<nav class="project-nav" aria-label="SAKI project navigation">
+  <div class="project-nav__inner">
+  <a class="project-nav__brand" href="#top">SAKI</a>
+  <div class="project-nav__links">
+    <a href="#overview">Overview</a>
+    <a href="#method">Method</a>
+    <a href="#trajectory">Optimization</a>
+    <a href="#gallery">Comparisons</a>
+    <a href="#sensitivity">Sensitivity</a>
+    <a href="#results">Benchmark</a>
+    <a href="#analysis">Analysis</a>
+  </div>
+  </div><div class="nav-progress"><span id="progress"></span></div>
+</nav>
+
+<!-- ============================== HERO -->
+<header id="top" class="hero">
+  <div class="hero-wall" id="hero-wall"><div class="wall" id="wall"></div></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-hud">
+    <div class="pill"><i class="sw"></i>before SAKI <span class="arr">&rarr;</span><i class="sw out"></i>after SAKI</div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-title reveal"><span class="t-grad">SAKI</span></h1>
+      <p class="hero-sub reveal">A Zero-Reference <em>S</em>cene-Adaptive <em>A</em>uto-Tuning Framewor<em>K</em> for <em>I</em>mage Signal Processing and Photo Retouching</p>
+      <div class="saki-credits">
+        <div class="showcase-authors" aria-label="Authors">
+          <span class="showcase-author"><a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra">Chih-Heng Chang</a><sup>1*</sup></span>
+          <span class="showcase-authors__dot" aria-hidden="true">·</span>
+          <span class="showcase-author"><a href="https://ntuneillee.github.io/">Yuan-Kang Lee</a><sup>2*</sup></span>
+          <span class="showcase-authors__dot" aria-hidden="true">·</span>
+          <span class="showcase-author"><a href="https://brianchen1120.github.io">Kuan-Lin Chen</a><sup>1</sup></span>
+          <span class="showcase-authors__dot" aria-hidden="true">·</span>
+          <span class="showcase-author"><a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019">Jian-Jiun Ding</a><sup>1</sup></span>
+        </div>
+        <div class="showcase-affiliations" aria-label="Affiliations"><span><sup>1</sup>National Taiwan University</span><span><sup>2</sup>MediaTek Inc.</span></div>
+        <p class="showcase-equal"><sup>*</sup>Indicates equal contribution</p>
+      </div>
+      <div class="showcase-links saki-resources" role="group" aria-label="Project resources">
+        <a role="link" aria-disabled="true" title="arXiv link not yet available"><i class="ai ai-arxiv" aria-hidden="true"></i><span>arXiv</span></a>
+        <!-- Font Awesome Free 5.15.1 by @fontawesome, CC BY 4.0: https://fontawesome.com/license/free -->
+        <a role="link" aria-disabled="true" title="Code not yet available"><svg class="svg-inline--fa" aria-hidden="true" focusable="false" viewBox="0 0 496 512" style="display:inline-block;height:1em;width:.96875em;vertical-align:-.125em;overflow:visible" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg><span>Code</span></a>
+      </div>
+      <div class="saki-hero-teaser">
+        <video id="saki-teaser" aria-label="SAKI automatic tuning teaser" width="1600" height="900" preload="none" poster="teaser/SAKIteaser-poster.webp?v=isp-three-cases" controls muted playsinline loop>
+          <source src="teaser/SAKIteaser.mp4?v=isp-three-cases" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-stats reveal">
+        <div><b data-count="2.54" data-dec="2" data-prefix="+" data-suffix=" dB">0</b><span>ISP cross-domain PSNR over default</span></div>
+        <div><b data-count="3.60" data-dec="2" data-prefix="+" data-suffix=" dB">0</b><span>retouching cross-domain PSNR over default</span></div>
+        <div><b data-count="54.2" data-dec="1" data-suffix="%">0</b><span>ISP user preference, 3AFC</span></div>
+        <div><b data-count="61.6" data-dec="1" data-suffix="%">0</b><span>retouching user preference, 3AFC</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================== OVERVIEW -->
+<section id="overview" class="section showcase-section">
+  <div class="wrap">
+    <div class="kicker reveal">01</div>
+    <h2 class="h2 reveal">Overview</h2>
+    <div class="overview-grid">
+      <div class="abstract reveal">
+        <p><b>SAKI</b> tunes the <b>interpretable parameters</b> of a given renderer, a RAW-to-sRGB ISP or an sRGB retouching chain, for each image under a <b>shared visual quality objective</b> built on a no-reference image quality model. It needs neither target images nor training on the target domain, so the same objective applies across cameras and photo collections. A <b>Distilled Parameter Predictor</b>, trained on the optimized parameters of unlabeled images, infers scene-adaptive parameters in a single forward pass.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <svg class="pillar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/></svg>
+          <h3>Training-free auto tuning</h3>
+          <p>The per-image mode applies directly to each new image.</p>
+        </div>
+        <div class="pillar reveal">
+          <svg class="pillar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <h3>Interpretable parameters</h3>
+          <p>12 for Infinite-ISP, 32 for retouching.</p>
+        </div>
+        <div class="pillar reveal">
+          <svg class="pillar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <h3>One forward pass</h3>
+          <p>A predictor trained without expert labels.</p>
+        </div>
+      </div>
+    </div>
+    <figure class="figure reveal wide zoomable">
+      <img src="assets/fig/teaser.webp" alt="From manual tuning to automatic tuning" loading="lazy">
+      <figcaption><b>(A)</b> Expert tuning requires repeated rendering, inspection and manual parameter adjustment for every image. <b>(B)</b> Learned tuners rely on expert-tuned images for training and can fail on scenes not represented in the training data. <b>(C)</b> SAKI replaces the manual effort in the render, inspect and adjust loop, tuning images from unseen domains without expert-tuned training images or retraining.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== METHOD -->
+<section id="method" class="section showcase-section section-alt">
+  <div class="wrap">
+    <div class="kicker reveal">02</div>
+    <h2 class="h2 reveal">Method</h2>
+    <div class="stages">
+      <div class="stage reveal" style="--c: #64779e; --stage-bg: #e7eff8">
+        <div class="stage-n">a</div>
+        <h3>Per-image optimization</h3>
+        <p>Render, score with the visual quality objective, and update the parameters by gradient ascent.</p>
+        <div class="stage-stats"><span>ISP <b>K = 100</b></span><span>retouching <b>K = 25</b></span></div>
+      </div>
+      <div class="stage reveal" style="--c: #796b6e; --stage-bg: #f2f2f2">
+        <div class="stage-n">b</div>
+        <h3>Predictor training</h3>
+        <p>The optimized parameters of (a) on unlabeled training images serve as regression targets.</p>
+        <div class="stage-stats"><span><b>EfficientNetV2-S</b></span></div>
+      </div>
+      <div class="stage reveal" style="--c: #445e21; --stage-bg: #ecf4ed">
+        <div class="stage-n">c</div>
+        <h3>Predictor inference</h3>
+        <p>The predictor infers scene-adaptive parameters for a new image in one forward pass.</p>
+        <div class="stage-stats"><span>ISP <b>63&times;</b> faster</span><span>retouching <b>24&times;</b> faster</span></div>
+      </div>
+    </div>
+
+    <figure class="figure reveal wide zoomable">
+      <img src="assets/fig/overview.webp" alt="Overview of SAKI" loading="lazy">
+      <figcaption><b>(a)</b> Per-image optimization, training-free. The renderer turns the input into an output image under the current parameters, the visual quality prior <i>Q</i> scores it, and a gradient step back through the renderer updates the parameters for <i>K</i> steps. The final parameters form the teacher of this image. <b>(b)</b> Predictor training. Teacher parameters on unlabeled training images serve as regression targets, so no expert labels are needed. <b>(c)</b> Predictor inference. The predictor infers scene-adaptive parameters for a new image in one forward pass. Snowflakes mark frozen networks, and flames mark updated variables. Click to enlarge.</figcaption>
+    </figure>
+
+    <div class="obj-block">
+      <div class="obj-text reveal">
+        <div class="tag">Visual quality objective</div>
+        <h3 class="h3">Pick a prior that still prefers the good photo.</h3>
+        <p>Some quality models prefer output images with strong color casts over the expert retouch of the same photo (try the evaluators on the right). SAKI uses the RALI score as its visual quality prior <i>Q</i>. For ISP, neutrality and highlight priors are added against color casts and clipped highlights.</p>
+        <div class="eq">
+          <div class="eq-grid">
+            <math class="l"><msub><mi>J</mi><mi>ISP</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></math><math class="r"><mo>=</mo><mi>Q</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>&minus;</mo><msub><mi>&lambda;</mi><mi>n</mi></msub><msub><mi mathvariant="script">L</mi><mi>neutral</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>&minus;</mo><msub><mi>&lambda;</mi><mi>c</mi></msub><msub><mi mathvariant="script">L</mi><mi>clip</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></math>
+            <math class="l"><msub><mi>J</mi><mi>ret</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></math><math class="r"><mo>=</mo><mi>Q</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi mathvariant="bold">y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></math>
+          </div>
+        </div>
+      </div>
+      <div class="iqa reveal" id="iqa">
+        <div class="table-head" style="margin-bottom:12px">
+          <span class="ctl-label">Evaluator</span>
+          <div class="seg" id="iqa-seg"></div>
+        </div>
+        <div class="iqa-pair" id="iqa-pair"></div>
+        <div class="iqa-scores" id="iqa-scores"></div>
+        <p class="iqa-note" id="iqa-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TRAJECTORY -->
+<section id="trajectory" class="section showcase-section">
+  <div class="wrap">
+    <div class="kicker reveal">03</div>
+    <h2 class="h2 reveal">Per-Image Optimization, Step by Step</h2>
+    <p class="lead reveal">Watch one image improve as the optimizer runs, and see how its ISP or retouching parameters change at every step.</p>
+
+    <div class="card reveal">
+      <div class="gal-top">
+        <div><span class="ctl-label">Task</span><div class="seg dark" id="tr-task"></div></div>
+        <div><span class="ctl-label">Compare with</span><div class="seg" id="tr-cmp"><button data-m="off">off</button><button data-m="input" class="on">input</button><button data-m="gt">ground truth</button></div></div>
+        <div><span class="ctl-label">View</span><div class="seg" id="tr-view-mode"><button data-k="slider">Slider</button><button data-k="sbs" class="on">Side by side</button></div></div>
+      </div>
+      <div class="thumbs" id="tr-thumbs"></div>
+      <div class="traj">
+        <div>
+          <div class="cmp-labels tr-labels" id="tr-labels"><div class="cmp-tag" id="tr-tag-l"></div><div class="cmp-tag" id="tr-tag-r"></div></div>
+          <div class="tr-pair" id="tr-pair">
+          <div class="traj-view" id="tr-view">
+            <div class="tr-stack" id="tr-stack"></div>
+            <div class="gt-clip"><img id="tr-gt" alt=""></div>
+            <div class="cmp-line"><span></span></div>
+          </div>
+          <div class="tr-ref" id="tr-ref"><img alt="" draggable="false"></div>
+          </div>
+          <div class="player">
+            <button class="play" id="tr-play" aria-label="Play"></button>
+            <div class="scrub"><input type="range" id="tr-range" min="0" max="100" step="1" value="0"><div class="ticks" id="tr-ticks"></div></div>
+            <div class="step-out" id="tr-step-out"></div>
+          </div>
+        </div>
+        <div class="charts">
+          <div class="chart-box"><div class="chart-title">Objective <i id="tr-jname">J</i><span id="tr-jval"></span></div><svg id="ch-j" viewBox="0 0 400 120"></svg></div>
+          <div class="chart-box"><div class="chart-title">PSNR (dB)<span id="tr-pval"></span></div><svg id="ch-p" viewBox="0 0 400 120"></svg><div class="ch-legend" id="ch-p-leg"></div></div>
+          <div class="chart-box tr-pbox"><div class="chart-title" id="tr-ptitle">Renderer parameters<span></span></div><div id="tr-params"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== GALLERY -->
+<section id="gallery" class="section showcase-section section-alt">
+  <div class="wrap">
+    <div class="kicker reveal">04</div>
+    <h2 class="h2 reveal">Cross-Domain Comparisons</h2>
+    <p class="lead reveal">In our evaluation protocol, we train learned methods, including our predictor, on one dataset and test them on the <b>other datasets</b>, while the training-free per-image mode is applied directly to each test set. Pick a test image to compare the input, ground truth, both SAKI modes, and the three strongest baselines. PSNR is measured against the ground truth. Select an image to enlarge it.</p>
+
+    <div class="card reveal" id="gal">
+      <div class="gal-top">
+        <div><span class="ctl-label">Task</span><div class="seg dark" id="gal-task"></div></div>
+        <div><span class="ctl-label">Train → Test</span><div class="chips" id="gal-pair"></div></div>
+        <div><span class="ctl-label">Choose sample</span><div class="thumbs" id="gal-thumbs"></div></div>
+      </div>
+      <div class="grid-head"><div class="legend" id="legend"></div></div>
+      <div id="gal-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TRAINING-SET SENSITIVITY -->
+<section id="sensitivity" class="section showcase-section">
+  <div class="wrap">
+    <div class="kicker reveal">05</div>
+    <h2 class="h2 reveal">Training-Set Sensitivity</h2>
+    <p class="lead reveal">Train the same method on two different datasets and run both versions on one new photo. A learned baseline gives <b>two different results</b>; the SAKI predictor gives <b>nearly the same result</b>, because it does not learn from reference images.</p>
+    <div class="reveal" id="sens"></div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS -->
+<section id="results" class="section showcase-section section-alt">
+  <div class="wrap">
+    <div class="kicker reveal">06</div>
+    <h2 class="h2 reveal">Cross-Domain Benchmark</h2>
+    <p class="lead reveal">Train on one dataset, test on the others. Values from the paper's tables.</p>
+
+    <div class="kpis">
+      <div class="kpi reveal"><b>+2.54 dB</b><span>ISP PSNR over default<br>(19.194 vs. 16.650)</span></div>
+      <div class="kpi reveal"><b>+3.60 dB</b><span>retouching PSNR over default<br>(21.494 vs. 17.893)</span></div>
+      <div class="kpi reveal"><b>6 / 6</b><span>metrics where both modes outperform all baselines in cross-domain averages</span></div>
+      <div class="kpi reveal"><b>63&times; / 24&times;</b><span>predictor faster than per-image optimization (ISP / retouching)</span></div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-head">
+        <div class="metric-controls"><div class="seg dark" id="res-task"></div><div class="seg seg-balanced" id="res-metric"></div></div>
+      </div>
+      <div class="table-title" id="res-title"></div>
+      <div class="table-scroll"><table class="tbl" id="res-tbl"></table></div>
+      <div class="table-foot"><span class="k" style="background:var(--rank1)">best</span><span class="k" style="background:var(--rank2)">second</span><span class="k" style="background:var(--rank3)">third</span><span id="res-foot"></span></div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-head">
+        <div class="metric-controls"><div class="seg dark" id="bars-task"></div><div class="seg seg-balanced" id="bars-met"></div></div>
+      </div>
+      <div class="table-title">Cross-domain average <span class="muted" id="bars-metric"></span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-head">
+        <div class="table-title">Cross-domain averages of the other five metrics</div>
+        <div class="seg dark" id="nr-task"></div>
+      </div>
+      <div class="table-scroll"><table class="tbl" id="nr-tbl"></table></div>
+      <div class="table-foot">SAKI per-image ranks first and SAKI predictor second on every metric, in both tasks.</div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-head"><div class="table-title">User study <span class="muted">(preference, %)</span></div><span class="muted" style="font-size:13px"><b>50 participants</b>, blind 3AFC against the two strongest baselines</span></div>
+      <div class="seg dark" id="us-seg"><button data-k="avg" class="on">Dataset average</button><button data-k="per">Per dataset</button></div>
+      <div id="us"></div>
+      <div class="table-foot" id="us-foot">SAKI against each baseline, Holm-corrected p &lt; 0.005 in both tasks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ANALYSIS -->
+<section id="analysis" class="section showcase-section">
+  <div class="wrap">
+    <div class="kicker reveal">07</div>
+    <h2 class="h2 reveal">Analysis</h2>
+
+    <div class="table-card reveal">
+      <div class="table-head">
+        <div class="table-title">Ablations <span class="muted">(PSNR, dB)</span></div>
+        <div class="seg dark seg-balanced seg-balanced--two" id="abl-seg"><button data-k="opt" class="on">Optimizer</button><button data-k="eval">Evaluator</button><button data-k="loss">ISP priors</button><button data-k="arch">Predictor backbone</button></div>
+      </div>
+      <p class="muted" id="abl-cap" style="font-size:14px;margin:0 0 10px"></p>
+      <div class="table-scroll"><table class="tbl" id="abl-tbl"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="showcase-footer" id="footer">
+  <div class="showcase-shell"><span>SAKI</span><a href="/">Yuan-Kang Lee</a></div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js?v=hero-teaser"></script>
+</body>
+</html>
