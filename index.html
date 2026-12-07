@@ -288,39 +288,6 @@ body.dark-mode .glass-more-panel{background:#25272c}
     color: #ffffff !important;
   }
 
-  .hero-identity {
-    --name-size: 2.33rem;
-    --role-size: 1.14rem;
-    --name-line: calc(1.3 * var(--name-size));
-    --role-line: calc(1.4 * var(--role-size));
-    --name-role-gap: 0.25rem;
-    --avatar-size: calc(var(--name-line) + var(--name-role-gap) + var(--role-line));
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1rem;
-  }
-
-  .hero-identity .hero-name {
-    font-size: var(--name-size);
-    line-height: var(--name-line);
-    margin: 0 0 var(--name-role-gap);
-  }
-
-  .hero-identity .hero-role {
-    font-size: var(--role-size);
-    line-height: var(--role-line);
-    margin: 0;
-  }
-
-  .hero-name-avatar {
-    flex: none;
-    width: var(--avatar-size);
-    height: var(--avatar-size);
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
   .hero-profile-links {
     display: flex;
     flex-wrap: wrap;
@@ -446,36 +413,20 @@ body.dark-mode .glass-more-panel{background:#25272c}
       padding: 16px;
     }
 
-    .hero-identity {
-      --name-size: 1.86rem;
-      --role-size: 1.03rem;
-      --role-line: calc(var(--role-size) + 0.5rem);
-      display: block;
-      margin-bottom: 0;
-    }
 
-    .hero-identity .hero-name {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.32em;
+    .personal-hero .hero-name {
       margin-bottom: 0.875rem;
     }
 
-    .hero-identity .hero-name-avatar {
-      width: 1.05em;
-      height: 1.05em;
-    }
-
-    .hero-identity .hero-role {
-      text-align: center;
+    .personal-hero .hero-role {
       margin-bottom: 0.65rem;
     }
 
-    .hero-identity .hero-role-company {
+    .personal-hero .hero-role-company {
       display: block;
     }
 
+    .personal-hero .hero-role,
     .hero-profile-links {
       line-height: calc(1em + 0.5rem);
     }
@@ -500,11 +451,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   }
 
   @media (max-width: 360px) {
-    .hero-identity .hero-name {
-      margin-inline: -8px;
-    }
-
-    .hero-identity .hero-role {
+    .personal-hero .hero-role {
       margin-inline: -12px;
     }
 
@@ -514,12 +461,6 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
     .hero-profile-link ~ .hero-profile-link::before {
       margin-inline: 0.12rem;
-    }
-  }
-
-  @media (min-width: 768px) and (max-width: 991px) {
-    .hero-identity {
-      --role-size: 0.95rem;
     }
   }
 
@@ -608,7 +549,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
     
     <div class="row hero-intro align-items-center">
-      <div class="col-md-4 col-lg-3 order-md-2 text-center text-md-right mb-4 mb-md-0">
+      <div class="col-md-4 col-lg-3 text-center mb-4 mb-md-0">
         
         
         
@@ -621,20 +562,11 @@ body.dark-mode .glass-more-panel{background:#25272c}
         
         
       </div>
-      <div class="col-md-8 col-lg-9 order-md-1">
+      <div class="col-md-8 col-lg-9">
+        <h1 class="hero-name">Yuan-Kang Lee</h1>
+        <p class="hero-role">Image Quality Research Engineer at <span class="hero-role-company">MediaTek Inc.</span></p>
         
-        <div class="hero-identity">
-          <img class="hero-name-avatar d-none d-md-block" src="/images/optimized/home-name-avatar.webp" width="144" height="144" alt="" />
-          <div>
-            <h1 class="hero-name">
-              <img class="hero-name-avatar d-md-none" src="/images/optimized/home-name-avatar.webp" width="144" height="144" alt="" />
-              <span>Yuan-Kang Lee</span>
-            </h1>
-            <p class="hero-role">Image Quality Research Engineer at <span class="hero-role-company">MediaTek Inc.</span></p>
-          </div>
-        </div>
         
-
         <nav class="hero-profile-links" aria-label="Profile links">
           
           <a class="hero-profile-link" href="mailto:yuankang.neillee@gmail.com" aria-label="Email">Email</a>
@@ -656,7 +588,9 @@ body.dark-mode .glass-more-panel{background:#25272c}
         </nav>
         
         
-        <div class="hero-bio">I am currently an Image Quality Research Engineer at <a href="https://www.mediatek.com">MediaTek Inc</a>. I also serve as a Research Assistant in Computational Photograph Lab at <a href="https://www.nycu.edu.tw/nycu/en/index">National Yang Ming Chiao Tung University</a>, supervised by <a href="https://yulunalexliu.github.io/">Prof. Yu-Lun Liu</a>. My research lies at the intersection of <strong>computational photography</strong> and <strong>low-level computer vision</strong>, with a dedicated focus on color constancy and image quality/aesthetic assessment. I received my Master&rsquo;s degree from the <a href="https://gice.ntu.edu.tw/en/">Graduate Institute of Communication Engineering</a> at <a href="https://www.ntu.edu.tw/english/">National Taiwan University</a>, advised by <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019">Prof. Jian-Jiun Ding</a>.</div>
+        <div class="hero-bio"><p>I am currently an Image Quality Research Engineer at <a href="https://www.mediatek.com">MediaTek Inc</a>. I also serve as a Research Assistant in Computational Photograph Lab at <a href="https://www.nycu.edu.tw/nycu/en/index">National Yang Ming Chiao Tung University</a>, supervised by <a href="https://yulunalexliu.github.io/">Prof. Yu-Lun Liu</a>. My research lies at the intersection of <strong>computational photography</strong> and <strong>low-level computer vision</strong>, with a dedicated focus on color constancy and image quality/aesthetic assessment. I received my Master&rsquo;s degree from the <a href="https://gice.ntu.edu.tw/en/">Graduate Institute of Communication Engineering</a> at <a href="https://www.ntu.edu.tw/english/">National Taiwan University</a>, advised by <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019">Prof. Jian-Jiun Ding</a>.</p>
+<p>I am eager to engage in collaborative research initiatives. Should you be interested in partnering with me, please do not hesitate to contact me.</p>
+</div>
         
       </div>
     </div>
