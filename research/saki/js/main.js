@@ -68,26 +68,43 @@
   { const seen = new Set();
     D.samples.forEach(s => { const k = s.task + '/' + s.test + '/' + s.sid; if (!seen.has(k)) { seen.add(k); uniq.push(s); } }); }
 
-  /* Autoplay the hero teaser only in view; keep native controls available. */
-  const heroTeaser = $('#saki-teaser');
-  if (heroTeaser) {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let inView = false, manuallyPaused = false;
+  /* Start both desktop clips from the same viewport event. */
+  const teaserMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const teaserDesktop = matchMedia('(min-width: 901px)');
+  $$('.saki-teaser').forEach(group => {
+    const clips = $$('video', group);
+    const active = () => teaserDesktop.matches === group.classList.contains('saki-teaser-pair');
+    const manuallyPaused = new Set();
+    let inView = false;
     const sync = () => {
-      if (!inView || document.hidden) heroTeaser.pause();
-      else if (!motion.matches && !manuallyPaused) heroTeaser.play().catch(() => {});
+      clips.forEach(video => {
+        if (!active() || !inView || document.hidden) return video.pause();
+        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        if (!teaserMotion.matches && !manuallyPaused.has(video)) video.play().catch(() => {});
+      });
     };
-    heroTeaser.addEventListener('play', () => { manuallyPaused = false; });
-    heroTeaser.addEventListener('pause', () => {
-      if (inView && !document.hidden && !motion.matches) manuallyPaused = true;
-    });
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+    const updatePosters = () => {
+      if (active()) clips.forEach(video => { video.poster = video.dataset.poster; });
       sync();
-    }, { threshold: 0.15 }).observe(heroTeaser);
+    };
+    clips.forEach(video => {
+      video.addEventListener('play', () => manuallyPaused.delete(video));
+      video.addEventListener('pause', () => {
+        if (active() && inView && !document.hidden && !teaserMotion.matches) manuallyPaused.add(video);
+      });
+    });
+    new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(group);
+    updatePosters();
+    teaserDesktop.addEventListener('change', updatePosters);
     document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', () => { if (motion.matches) heroTeaser.pause(); else sync(); });
-  }
+    teaserMotion.addEventListener('change', () => {
+      if (teaserMotion.matches) clips.forEach(video => video.pause());
+      else sync();
+    });
+  });
 
   /* ================================================================ hero wall */
   (function heroWall() {

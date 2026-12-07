@@ -5,13 +5,17 @@ body { font-family:"Google Sans","Noto Sans",system-ui,sans-serif; font-size:1.0
 .project-nav,.showcase-footer { font:initial; }
 .saki-resources { font-family:initial; }
 .saki-resources a[aria-disabled] { color:#657080; background:#e8ecf1; border-color:#b8c0ca; transform:none; cursor:not-allowed; }
-.saki-hero-teaser { min-width:0; margin-block-start:18px; }
-.saki-hero-teaser video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; background:#08101d; pointer-events:auto; }
+.saki-teaser { min-width:0; margin-block-start:18px; }
+.saki-teaser video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:12px; background:#08101d; pointer-events:auto; }
+.saki-teaser-pair { display:none; }
 .saki-credits { font-family:initial; }
 .saki-credits .showcase-authors,.saki-credits .showcase-author a { color:var(--ink); text-decoration-color:#8593a3; }
 .saki-credits .showcase-affiliations,.saki-credits .showcase-authors__dot,.saki-credits .showcase-equal { color:#526071; }
 .saki-credits .showcase-equal { text-align:center; }
 @media(min-width:901px) {
+  #overview { padding-top:clamp(36px,5vw,64px); }
+  .saki-teaser-mobile { display:none; }
+  .saki-teaser-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,24px); max-width:1200px; margin:0 auto clamp(36px,5vw,64px); }
   .hero { background:radial-gradient(ellipse at 80% 35%,#192638,#08101d 76%); }
   .hero-fade { background:linear-gradient(90deg,#08101d,rgba(8,16,29,.88) max(650px,calc(50% + 115px)),rgba(8,16,29,.08) max(880px,calc(50% + 340px))); }
   .hero-title { font-size:clamp(70px,9.2vw,142px); }
