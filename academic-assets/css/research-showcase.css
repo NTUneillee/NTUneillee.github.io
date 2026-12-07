@@ -1236,11 +1236,10 @@ input:focus-visible {
     gap: 18px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-right: 8px;
+    padding-right: 0;
     font-size: 0.87rem;
     white-space: nowrap;
     scrollbar-width: none;
-    scroll-snap-type: x proximity;
     overscroll-behavior-inline: contain;
     -webkit-overflow-scrolling: touch;
   }
@@ -1252,7 +1251,6 @@ input:focus-visible {
   .project-nav__links a {
     flex: 0 0 auto;
     padding: 9px 0;
-    scroll-snap-align: start;
   }
 
   .showcase-hero__inner {

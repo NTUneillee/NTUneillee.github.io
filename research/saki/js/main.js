@@ -35,14 +35,6 @@
     prog.style.width = (100 * window.scrollY / Math.max(1, max)) + '%';
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const links = $$('.project-nav__links a');
-  const secObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => {
-      if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach(s => secObs.observe(s));
 
   const revealObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); e.target.dispatchEvent(new Event('revealed')); }
