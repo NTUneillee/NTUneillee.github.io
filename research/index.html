@@ -146,7 +146,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
       width: 100% !important;
       max-width: 100%;
     }
-    .research-links a {
+    .research-links :is(a, button) {
       margin: 0 !important;
     }
   }
@@ -172,7 +172,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
     gap: 0.5rem;
     margin-top: 0.5rem;
   }
-  .research-links a {
+  .research-links :is(a, button) {
     display: inline-block;
     margin: 0;
     font-size: 0.87rem;
@@ -183,7 +183,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
     border-radius: 4px;
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   }
-  .research-links a:hover {
+  .research-links :is(a, button):hover {
     background-color: #5b8fc4;
     color: white !important;
   }
@@ -191,13 +191,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
     margin-right: 0.25rem;
     font-size: 0.88rem;
   }
-  .research-links a { white-space: nowrap; }
-  .research-links a:focus-visible {
+  .research-links :is(a, button) { white-space: nowrap; }
+  .research-links :is(a, button):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .research-links a { transition: none; }
+    .research-links :is(a, button) { transition: none; }
   }
 
    
@@ -213,14 +213,84 @@ body.dark-mode .glass-more-panel{background:#25272c}
   body.dark-mode .research-authors a {
     color: #7ba5d1 !important;
   }
-  body.dark-mode .research-links a {
+  body.dark-mode .research-links :is(a, button) {
     color: #b0b0b0 !important;
     border-color: #b0b0b0;
   }
-  body.dark-mode .research-links a:hover {
+  body.dark-mode .research-links :is(a, button):hover {
     background-color: #b0b0b0;
     color: #000000 !important;
   }
+  .research-links button { background: transparent; cursor: pointer; }
+  .research-links button[hidden] { display: none; }
+  body:not(.dark-mode) .research-links button { color: #345b83 !important; border-color: #527aa4; }
+  body:not(.dark-mode) .research-links button:hover { background: #345b83; color: #fff !important; }
+
+  html:has(.research-bibtex[open]) { overflow: hidden; }
+  .research-bibtex {
+    --bib-panel: #fcfbfa;
+    --bib-code: #f2efeb;
+    --bib-ink: #252321;
+    --bib-border: #d4c8bf;
+    width: min(660px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: clamp(14px, 3vw, 24px);
+    color: var(--bib-ink);
+    background: var(--bib-panel);
+    border: 1px solid var(--bib-border);
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgb(25 18 14 / 24%);
+  }
+  .research-bibtex::backdrop { background: rgb(18 16 15 / 64%); }
+  body.dark-mode .research-bibtex {
+    --bib-panel: #272523;
+    --bib-code: #1b1918;
+    --bib-ink: #f5eeea;
+    --bib-border: #62564e;
+  }
+  .research-bibtex__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .research-bibtex__header h2 {
+    margin: 0;
+    color: var(--bib-ink);
+    font-size: clamp(1rem, 3vw, 1.26rem);
+    overflow-wrap: anywhere;
+  }
+  .research-bibtex__header button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--bib-ink);
+    background: var(--bib-code);
+    border: 1px solid var(--bib-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .research-bibtex__header form button { font-size: 1.25rem; }
+  .research-bibtex :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .research-bibtex pre {
+    max-height: 60dvh;
+    margin: 0;
+    padding: clamp(12px, 2.8vw, 18px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--bib-ink);
+    background: var(--bib-code);
+    border: 1px solid var(--bib-border);
+    border-radius: 8px;
+  }
+  .research-bibtex pre code { color: inherit; }
+  .research-bibtex__status { margin: 8px 0 0; color: var(--bib-ink); font-size: 0.86rem; }
+  .research-bibtex__status:empty { margin: 0; }
 </style>
 
 
@@ -256,6 +326,15 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
 
 
+      <button type="button" data-research-bibtex="@misc{chang2026sakizeroreferencesceneadaptiveautotuning,
+  title = {{SAKI}: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching},
+  author = {Chih-Heng Chang and Yuan-Kang Lee and Kuan-Lin Chen and Jian-Jiun Ding},
+  year = {2026},
+  eprint = {2612.09671},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.09671}
+}" data-bibtex-paper="SAKI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">SAKI automatically tunes ISP rendering and photo retouching parameters without reference images. Its distilled predictor produces scene-adaptive settings in one forward pass. Both modes outperform all evaluated baselines on all six full-reference and no-reference image quality metrics when averaged across domains.</p>
   </div>
@@ -296,6 +375,12 @@ body.dark-mode .glass-more-panel{background:#25272c}
       
       
       
+      <button type="button" data-research-bibtex="@article{lee2026photoguider,
+  title={{PhotoGuider}: Composition-Aware Cropping and 360$^{\circ}$ View Framing with Explainable Photographic Assessments},
+  author={Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chia-Che and Liu, Yu-Lun},
+  journal={{arXiv} preprint {arXiv}:2611.02897},
+  year={2026}
+}" data-bibtex-paper="PhotoGuider" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">PhotoGuider models a photographer’s framing process using four interpretable photographic tokens. These tokens drive a compact ranker for candidate selection, a gated refinement module, and an MLLM explainer providing grounded rationales. To our knowledge, PhotoGuider is the first method to combine explicit composition-based direction selection in 360° panoramas with refined framing, camera-parameter output, and measurement-conditioned explanations.</p>
   </div>
@@ -336,6 +421,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
 
 
+      <button type="button" data-research-bibtex="@article{chen2026anon,
+  title={{ANON}: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair},
+  author={Chen, Kuan-Lin and Lee, Yuan-Kang and Chang, Chia-Che and Chang, Chih-Heng and Liu, Yu-Lun},
+  journal={{arXiv} preprint {arXiv}:2611.37640},
+  year={2026},
+  url={https://arxiv.org/abs/2611.37640}
+}" data-bibtex-paper="ANON" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present ANON, a fine-tuned vision-language model that reads a badly framed photo and decides how far to expand each of its four sides, with a short rationale explaining why; an interchangeable outpainter then fills the new canvas. It outperforms the strongest closed-source frontier VLM in canvas mIoU (0.797 vs. 0.748), and 74 user-study participants prefer its frames in 59% of trials.</p>
   </div>
@@ -373,6 +465,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
       
       
       
+      <button type="button" data-research-bibtex="@article{lee2026safe,
+  author  = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chih-Heng and Ding, Jian-Jiun},
+  title   = {{SAFE}: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes},
+  journal = {arXiv preprint arXiv:2608.13967},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.13967}
+}" data-bibtex-paper="SAFE" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines.</p>
   </div>
@@ -402,6 +501,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
       
       
       <a href="https://arxiv.org/abs/2607.10427" target="_blank">arXiv</a>
+      <a href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/BOCCHI" data-loaded data-stars-updated="2026-12-09T01:18:24Z" aria-label="2 GitHub stars (last verified 2026-12-09T01:18:24Z)" title="2 GitHub stars · last verified 2026-12-09T01:18:24Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>2</span></span></a>
       
       
       
@@ -415,6 +515,12 @@ body.dark-mode .glass-more-panel{background:#25272c}
       <a href="https://youtu.be/_bdcb5HYrGU" target="_blank">Video</a>
       
       
+      <button type="button" data-research-bibtex="@inproceedings{chen2026bocchi,
+  title={{BOCCHI}: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with {MSDCT-UNet}},
+  author={Chen, Kuan-Lin and Lee, Yuan-Kang and Chiang, Cheng-Yuan and Ding, Jian-Jiun},
+  booktitle={Asian Conference on Computer Vision ({ACCV})},
+  year={2026}
+}" data-bibtex-paper="BOCCHI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present BOCCHI, a real-captured local motion blur detection benchmark of 633 pixel-annotated images featuring textured blurred regions that defeat gradient-based shortcuts. We also propose MSDCT-UNet, a frequency-aware encoder–decoder that reads blur in the DCT domain via multi-scale DCT attention and FiLM modulation.</p>
   </div>
@@ -459,6 +565,15 @@ body.dark-mode .glass-more-panel{background:#25272c}
       <a href="https://youtu.be/yvEoA_sdBEc?si=BBBE9nK9_eI41e1k" target="_blank">Video</a>
       
       
+      <button type="button" data-research-bibtex="@inproceedings{lee2026rl,
+  author    = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chia-Che and Liu, Yu-Lun},
+  title     = {{RL-AWB}: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Nighttime Scenes},
+  booktitle = {Computer Vision -- {ECCV} 2026},
+  year      = {2026},
+  pages     = {77--99},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-032-37032-7_5}
+}" data-bibtex-paper="RL-AWB" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present RL-AWB, a novel framework combining statistical methods with deep reinforcement learning for nighttime white balance. We also contribute LEVI, the first multi-sensor nighttime dataset for color constancy in this work.</p>
   </div>
@@ -490,6 +605,14 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
 
 
+      <button type="button" data-research-bibtex="@inproceedings{lee2025frieren,
+  title={{FRIEREN}: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness},
+  author={Lee, Yuan-Kang and Chen, Kuan-Lin and Ding, Jian-Jiun},
+  booktitle={2025 {IEEE} Asia Pacific Conference on Circuits and Systems ({APCCAS})},
+  pages={1--5},
+  year={2025},
+  organization={IEEE}
+}" data-bibtex-paper="FRIEREN" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">FRIEREN, a novel no-reference image quality assessment, effectively and accurately evaluates the face detail quality scaled by different interpolations with low computational complexity.</p>
   </div>
@@ -497,6 +620,19 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
       
     </ul>
+<dialog id="research-bibtex" class="research-bibtex" aria-labelledby="research-bibtex-title">
+  <div class="research-bibtex__header">
+    <h2 id="research-bibtex-title">BibTeX</h2>
+    <button type="button" data-bibtex-copy>Copy</button>
+    <form method="dialog">
+      <button type="submit" aria-label="Close BibTeX" autofocus>×</button>
+    </form>
+  </div>
+  <pre tabindex="0" aria-label="BibTeX citation"><code></code></pre>
+  <p class="research-bibtex__status" role="status"></p>
+</dialog>
+
+<script defer src="/js/research-bibtex.min.9bebcdb85bbada4747e7cac3711459611ef89d7f25598dee0ac5d504e38dd585.js"></script>
 
     
   </div>
