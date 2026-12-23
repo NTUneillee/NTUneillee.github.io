@@ -134,28 +134,37 @@ body.dark-mode .glass-more-panel{background:#25272c}
   }
 
   body.dark-mode {
-    --home-panel: #202020;
+    --home-panel: #252525;
     --home-panel-soft: #252525;
     --home-line: rgba(255, 255, 255, 0.12);
     --home-accent: #c5a78e;
-    --home-shadow: 0 18px 52px rgba(0, 0, 0, 0.22);
+    --home-shadow: 0 4px 14px #0002;
   }
 
-  body.dark-mode .personal-hero .hero-bio a {
+  body:not(.dark-mode) .news-summary-text a,
+  body:not(.dark-mode) .hero-affiliations .affil-item,
+  .personal-hero .hero-bio a {
     color: var(--home-accent) !important;
   }
+  body:not(.dark-mode) .home-news { --news-date-color: var(--day-muted); }
+  body:not(.dark-mode) :is(.news-summary-text, .hero-bio p) { color: #292622 !important; }
 
   body.dark-mode .glass-nav .glass-theme i {
     color: var(--home-accent);
   }
 
+  .home-section-gap { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .home-research-list, .home-project-list,
+  .home-research-list .research-item:last-child,
+  .home-project-list .project-item:last-child { margin-bottom: 0 !important; }
+  body.dark-mode .home-project-list .project-item { border-color: #ffffff0e; }
   .home-section-bar {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
+    margin-bottom: clamp(14px, 2vw, 18px);
+    padding-bottom: clamp(8px, 1vw, 12px);
     border-bottom: 1px solid var(--home-line);
   }
 
@@ -395,14 +404,12 @@ body.dark-mode .glass-more-panel{background:#25272c}
     border-radius: 12px !important;
   }
 
-  .home-research-list .research-item:hover,
-  .home-project-list .project-item:hover {
+    .home-project-list .project-item:hover {
     transform: translateY(-2px);
     border-color: rgba(169, 139, 115, 0.45);
     box-shadow: 0 20px 54px rgba(37, 29, 24, 0.11);
   }
 
-  body.dark-mode .home-research-list .research-item:hover,
   body.dark-mode .home-project-list .project-item:hover {
     box-shadow: 0 20px 54px rgba(0, 0, 0, 0.32);
   }
@@ -435,7 +442,8 @@ body.dark-mode .glass-more-panel{background:#25272c}
       display: block;
       position: relative;
       left: 50%;
-      width: calc(100vw - 20px);
+      width: calc(100vw - 2rem);
+      margin-bottom: 1.5rem;
       text-align: center;
       font-size: 0.95rem;
       transform: translateX(-50%);
@@ -450,18 +458,19 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
   }
 
-  @media (max-width: 360px) {
-    .personal-hero .hero-role {
-      margin-inline: -12px;
+  .hero-bio { max-width: 72ch; }
+  @media (max-width: 767px) { .hero-bio { margin-inline: auto; } }
+  .news-toggle { display: none; }
+  @media (max-width: 767.98px) {
+    .home-news .news-scroll-container { max-height: none; overflow: visible; }
+    .home-news .news-fade.has-more::after { display: none; }
+    .news-toggle:not([hidden]) {
+      display: block; padding: .5rem 0; min-height: 44px;
+      border: none; background: transparent; color: var(--home-accent);
+      font-weight: 600; cursor: pointer;
     }
-
-    .hero-profile-links {
-      width: calc(100vw - 8px);
-    }
-
-    .hero-profile-link ~ .hero-profile-link::before {
-      margin-inline: 0.12rem;
-    }
+    #news-list.is-short > li:nth-child(n+4) { display: none; }
+    .hero-profile-link ~ .hero-profile-link::before { margin-inline: .12rem; }
   }
 
   @media (min-width: 768px) {
@@ -475,9 +484,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   }
 
   @media (max-width: 575.98px) {
-    .home-news .news-scroll-container {
-      max-height: 60vh;
-    }
+
 
     .home-news .news-item {
       position: relative;
@@ -521,6 +528,17 @@ body.dark-mode .glass-more-panel{background:#25272c}
       var container = document.querySelector('.news-scroll-container');
       if (!container) return;
       var list = container.querySelector('#news-list');
+      var toggle = document.querySelector('.news-toggle');
+      if (list.children.length > 3) {
+        toggle.hidden = false;
+        list.classList.add('is-short');
+        toggle.addEventListener('click', function () {
+          var collapsed = list.classList.toggle('is-short');
+          toggle.setAttribute('aria-expanded', String(!collapsed));
+          toggle.textContent = collapsed ? 'Show more news' : 'Show less news';
+          if (collapsed) toggle.scrollIntoView({block: 'nearest'});
+        });
+      }
       function sizeFiveNews() {
         var height = Array.from(list.children).slice(0, 5).reduce(function (sum, item) {
           return sum + item.getBoundingClientRect().height;
@@ -568,21 +586,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
         
         
         <nav class="hero-profile-links" aria-label="Profile links">
-          
           <a class="hero-profile-link" href="mailto:yuankang.neillee@gmail.com" aria-label="Email">Email</a>
-          
           <a class="hero-profile-link" href="https://drive.google.com/file/d/1Lo5kSreG8SxKqzi5TTYDZR-Aw6QyIEnh/view?usp=sharing" aria-label="CV" target="_blank" rel="noopener">CV</a>
-          
           <a class="hero-profile-link" href="https://scholar.google.com/citations?user=CSHORSwAAAAJ&amp;hl=en" aria-label="Scholar" target="_blank" rel="noopener">Scholar</a>
-          
           <a class="hero-profile-link" href="https://github.com/NTUneillee" aria-label="GitHub" target="_blank" rel="noopener">GitHub</a>
-          
           <a class="hero-profile-link" href="https://www.linkedin.com/in/yuankanglee" aria-label="LinkedIn" target="_blank" rel="noopener">LinkedIn</a>
-          <br>
-          <a class="hero-profile-link" href="https://youtube.com/@yuankanglee?si=hhk37KUuTKCeLKNU" aria-label="YouTube" target="_blank" rel="noopener">YouTube</a>
-          
+          <br><a class="hero-profile-link" href="https://youtube.com/@yuankanglee?si=hhk37KUuTKCeLKNU" aria-label="YouTube" target="_blank" rel="noopener">YouTube</a>
           <a class="hero-profile-link" href="https://x.com/neillee0311?s=11&amp;t=0xAHp-4IzrKsJ5CV2VWzlQ" aria-label="X" target="_blank" rel="noopener">X</a>
-          
           <a class="hero-profile-link" href="https://ntuneillee.github.io/gallery/" aria-label="Gallery" target="_blank" rel="noopener">Gallery</a>
           
         </nav>
@@ -650,11 +660,12 @@ body.dark-mode .glass-more-panel{background:#25272c}
       <div class="col-12 mb-5 mb-lg-0">
 
         
-        <div class="row home-news" style="margin-bottom: 2rem;">
+        <div class="row home-news home-section-gap">
           <div class="col-12">
             
-            <h2 id="home-news" style="font-size: 1.83rem; margin-bottom: 0;">News</h2>
-            <hr style="border-top: 1px solid #dee2e6; margin-top: 0.5rem; margin-bottom: 1rem;">
+            <div class="home-section-bar">
+              <h2 id="home-news" style="font-size: 1.83rem; margin-bottom: 0;">News</h2>
+            </div>
             <div class="news-fade">
             <div class="news-scroll-container" tabindex="0" role="region" aria-labelledby="home-news">
               <ul class="list-unstyled" id="news-list">
@@ -762,17 +773,59 @@ body.dark-mode .glass-more-panel{background:#25272c}
               <div class="news-end" aria-hidden="true"></div>
             </div>
             </div>
+            <button type="button" class="news-toggle" aria-controls="news-list" aria-expanded="false" hidden>Show more news</button>
           </div>
         </div>
         
 
         
-        <div class="row" style="margin-bottom: 2rem;">
+        <div class="row home-section-gap">
           <div class="col-12">
             <div class="home-section-bar">
               <h2 id="home-research" style="font-size: 1.83rem; margin-bottom: 0;">Research</h2>
             </div>
-<style>
+            <style>
+  body:not(.dark-mode) {
+    --day-accent: #7a5c48;
+    --day-muted: #615951;
+  }
+  body:not(.dark-mode) .glass-nav {
+    background-color: rgba(252, 250, 247, .94);
+    border-color: #7a5c4829;
+  }
+  body:not(.dark-mode) .glass-nav :focus-visible { outline-color: var(--day-accent); }
+  body:not(.dark-mode) .glass-indicator,
+  body:not(.dark-mode) .glass-nav :is(a,button,summary):hover,
+  body:not(.dark-mode) .glass-more[open] summary { background-color: #7a5c481a; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    body:not(.dark-mode) .glass-nav { background-color: #fcfaf7; }
+  }
+  body:not(.dark-mode) :is(.research-item, .project-item) a.h5,
+  body:not(.dark-mode) .project-item .project-meta a,
+  body:not(.dark-mode) .glass-nav .glass-theme i,
+  body:not(.dark-mode) footer a { color: var(--day-accent) !important; }
+  body:not(.dark-mode) :is(.research-desc, .project-desc, .conference-name) { color: #292622 !important; }
+  body:not(.dark-mode) .research-authors a:hover { color: var(--day-accent) !important; }
+  .glass-nav { box-shadow: inset 0 1px 0 #ffffffa6, 0 5px 20px #00000012; }
+  body.dark-mode .glass-nav { box-shadow: inset 0 1px 0 #ffffff14, 0 5px 20px #0003; }
+  .glass-nav :is(a,button,summary):active { opacity: .72; }
+  .research-item.media {
+    align-items: flex-start;
+    padding: clamp(16px, 2vw, 20px);
+    border: 1px solid rgb(35 34 32 / 10%);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px #241b1208;
+    background: #fff;
+  }
+  body.dark-mode .research-item.media {
+    background: var(--home-panel, #252525);
+    border-color: #ffffff0e;
+    box-shadow: 0 4px 14px #0002;
+  }
+  .research-item .media-body { min-width: 0; max-width: 100%; }
+  .research-item.media :is(video,img) { border-radius: 12px !important; }
+  .research-item .media-body > div:first-child { margin-bottom: .35rem !important; }
+  .research-item .h5 { overflow-wrap: anywhere; }
   .research-teaser { position: relative; width: 200px; flex: 0 0 200px; align-self: flex-start; }
   .research-item .research-teaser video { display: block; width: 100% !important; margin: 0 !important; }
   .teaser-toggle { position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: rgba(9,13,21,.78); color: white; cursor: pointer; display: grid; place-items: center; }
@@ -805,36 +858,52 @@ body.dark-mode .glass-more-panel{background:#25272c}
   }
 
   .research-authors {
-    color: #5b8fc4 !important;
+    color: var(--day-muted) !important;
   }
   .research-authors a {
-    color: #5b8fc4 !important;
+    color: inherit !important;
     text-decoration: none;
   }
   .research-authors a:hover {
     text-decoration: underline;
   }
 
+  .research-item {
+    --action: var(--day-accent);
+    --action-border: var(--action);
+    --action-hover: #7a5c4814;
+  }
+  body.dark-mode .research-item {
+    --action: #d4d4d4;
+    --action-border: #a6a6a6;
+    --action-hover: #ffffff12;
+  }
   .research-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: .5rem;
+    margin-top: .75rem;
   }
   .research-links :is(a, button) {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
-    font-size: 0.87rem;
-    color: #5b8fc4 !important;
+    font-size: .87rem;
+    line-height: 1.4;
+    color: var(--action) !important;
+    background: transparent;
+    border: 1px solid var(--action-border);
+    border-radius: 7px;
+    padding: .24rem .6rem;
     text-decoration: none;
-    border: 1px solid #5b8fc4;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
-  .research-links :is(a, button):hover {
-    background-color: #5b8fc4;
-    color: white !important;
+  .research-links :is(a, button):hover { text-decoration: none; background: var(--action-hover); }
+  .research-links :is(a, button):active { opacity: .78; }
+  @media (pointer: coarse) {
+    .research-links :is(a, button) { min-height: 44px; }
   }
   .research-links i {
     margin-right: 0.25rem;
@@ -842,7 +911,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   }
   .research-links :is(a, button) { white-space: nowrap; }
   .research-links :is(a, button):focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--action);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -862,18 +931,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   body.dark-mode .research-authors a {
     color: #7ba5d1 !important;
   }
-  body.dark-mode .research-links :is(a, button) {
-    color: #b0b0b0 !important;
-    border-color: #b0b0b0;
-  }
-  body.dark-mode .research-links :is(a, button):hover {
-    background-color: #b0b0b0;
-    color: #000000 !important;
-  }
-  .research-links button { background: transparent; cursor: pointer; }
   .research-links button[hidden] { display: none; }
-  body:not(.dark-mode) .research-links button { color: #345b83 !important; border-color: #527aa4; }
-  body:not(.dark-mode) .research-links button:hover { background: #345b83; color: #fff !important; }
 
   html:has(.research-bibtex[open]) { overflow: hidden; }
   .research-bibtex {
@@ -962,9 +1020,9 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
 
     <div class="research-links">
-      <a href="/research/saki/">Project Page</a>
+      <a class="research-primary" href="/research/saki/">Project Page</a>
 
-      <a href="https://arxiv.org/abs/2612.09671" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://arxiv.org/abs/2612.09671" target="_blank">arXiv</a>
 
 
 
@@ -978,7 +1036,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   year={2026}
 }" data-bibtex-paper="SAKI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">SAKI automatically tunes ISP rendering and photo retouching parameters without reference images. Its distilled predictor produces scene-adaptive settings in one forward pass. Both modes outperform all evaluated baselines on all six full-reference and no-reference image quality metrics when averaged across domains.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">SAKI automatically tunes ISP rendering and photo retouching parameters without reference images. Its distilled predictor produces scene-adaptive settings in one forward pass. Both modes outperform all evaluated baselines on all six full-reference and no-reference image quality metrics when averaged across domains.</p>
   </div>
 </li>
 
@@ -1002,13 +1060,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">arXiv 2026</p>
     
     <div class="research-links">
-      <a href="https://ntuneillee.github.io/research/photoguider/">Project Page</a>
+      <a class="research-primary" href="https://ntuneillee.github.io/research/photoguider/">Project Page</a>
       
       
-      <a href="https://arxiv.org/abs/2611.02897" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://arxiv.org/abs/2611.02897" target="_blank">arXiv</a>
       
       
-      <a href="https://github.com/NTUneillee/PhotoGuider" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/PhotoGuider" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="42 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="42 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>42</span></span></a>
+      <a class="research-resource" href="https://github.com/NTUneillee/PhotoGuider" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/PhotoGuider" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="42 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="42 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>42</span></span></a>
       
       
       
@@ -1024,7 +1082,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   year={2026}
 }" data-bibtex-paper="PhotoGuider" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">PhotoGuider models a photographer’s framing process using four interpretable photographic tokens. These tokens drive a compact ranker for candidate selection, a gated refinement module, and an MLLM explainer providing grounded rationales. To our knowledge, PhotoGuider is the first method to combine explicit composition-based direction selection in 360° panoramas with refined framing, camera-parameter output, and measurement-conditioned explanations.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">PhotoGuider models a photographer’s framing process using four interpretable photographic tokens. These tokens drive a compact ranker for candidate selection, a gated refinement module, and an MLLM explainer providing grounded rationales. To our knowledge, PhotoGuider is the first method to combine explicit composition-based direction selection in 360° panoramas with refined framing, camera-parameter output, and measurement-conditioned explanations.</p>
   </div>
 </li>
 
@@ -1048,13 +1106,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">arXiv 2026</p>
 
     <div class="research-links">
-      <a href="https://brianchen1120.github.io/project/anon/" target="_blank" rel="noopener">Project Page</a>
+      <a class="research-primary" href="https://brianchen1120.github.io/project/anon/" target="_blank" rel="noopener">Project Page</a>
 
 
-      <a href="https://arxiv.org/abs/2611.37640" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://arxiv.org/abs/2611.37640" target="_blank">arXiv</a>
 
 
-      <a href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/ANON" data-loaded data-stars-updated="2026-12-01T11:15:00Z" aria-label="12 GitHub stars (last verified 2026-12-01T11:15:00Z)" title="12 GitHub stars · last verified 2026-12-01T11:15:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>12</span></span></a>
+      <a class="research-resource" href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/ANON" data-loaded data-stars-updated="2026-12-01T11:15:00Z" aria-label="12 GitHub stars (last verified 2026-12-01T11:15:00Z)" title="12 GitHub stars · last verified 2026-12-01T11:15:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>12</span></span></a>
 
 
 
@@ -1071,7 +1129,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   url={https://arxiv.org/abs/2611.37640}
 }" data-bibtex-paper="ANON" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present ANON, a fine-tuned vision-language model that reads a badly framed photo and decides how far to expand each of its four sides, with a short rationale explaining why; an interchangeable outpainter then fills the new canvas. It outperforms the strongest closed-source frontier VLM in canvas mIoU (0.797 vs. 0.748), and 74 user-study participants prefer its frames in 59% of trials.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">We present ANON, a fine-tuned vision-language model that reads a badly framed photo and decides how far to expand each of its four sides, with a short rationale explaining why; an interchangeable outpainter then fills the new canvas. It outperforms the strongest closed-source frontier VLM in canvas mIoU (0.797 vs. 0.748), and 74 user-study participants prefer its frames in 59% of trials.</p>
   </div>
 </li>
 
@@ -1095,11 +1153,11 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">arXiv 2026</p>
     
     <div class="research-links">
-      <a href="https://ntuneillee.github.io/research/safe/">Project Page</a>
+      <a class="research-primary" href="https://ntuneillee.github.io/research/safe/">Project Page</a>
       
       
-      <a href="https://arxiv.org/abs/2608.13967" target="_blank">arXiv</a>
-      <a href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/SAFE-ColorConstancy" data-loaded data-stars-updated="2026-12-07T03:52:25Z" aria-label="4 GitHub stars (last verified 2026-12-07T03:52:25Z)" title="4 GitHub stars · last verified 2026-12-07T03:52:25Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>4</span></span></a>
+      <a class="research-resource" href="https://arxiv.org/abs/2608.13967" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/SAFE-ColorConstancy" data-loaded data-stars-updated="2026-12-07T03:52:25Z" aria-label="4 GitHub stars (last verified 2026-12-07T03:52:25Z)" title="4 GitHub stars · last verified 2026-12-07T03:52:25Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>4</span></span></a>
       
       
       
@@ -1115,7 +1173,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   url     = {https://arxiv.org/abs/2608.13967}
 }" data-bibtex-paper="SAFE" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines.</p>
   </div>
 </li>
 
@@ -1139,11 +1197,11 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">ACCV 2026</p>
     
     <div class="research-links">
-      <a href="https://brianchen1120.github.io/project/bocchi/" target="_blank" rel="noopener">Project Page</a>
+      <a class="research-primary" href="https://brianchen1120.github.io/project/bocchi/" target="_blank" rel="noopener">Project Page</a>
       
       
-      <a href="https://arxiv.org/abs/2607.10427" target="_blank">arXiv</a>
-      <a href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/BOCCHI" data-loaded data-stars-updated="2026-12-09T01:18:24Z" aria-label="2 GitHub stars (last verified 2026-12-09T01:18:24Z)" title="2 GitHub stars · last verified 2026-12-09T01:18:24Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>2</span></span></a>
+      <a class="research-resource" href="https://arxiv.org/abs/2607.10427" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/BOCCHI" data-loaded data-stars-updated="2026-12-09T01:18:24Z" aria-label="2 GitHub stars (last verified 2026-12-09T01:18:24Z)" title="2 GitHub stars · last verified 2026-12-09T01:18:24Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>2</span></span></a>
       
       
       
@@ -1166,7 +1224,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
     pages     = {2060-2078}
 }" data-bibtex-paper="BOCCHI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present BOCCHI, a real-captured local motion blur detection benchmark of 633 pixel-annotated images featuring textured blurred regions that defeat gradient-based shortcuts. We also propose MSDCT-UNet, a frequency-aware encoder–decoder that reads blur in the DCT domain via multi-scale DCT attention and FiLM modulation.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">We present BOCCHI, a real-captured local motion blur detection benchmark of 633 pixel-annotated images featuring textured blurred regions that defeat gradient-based shortcuts. We also propose MSDCT-UNet, a frequency-aware encoder–decoder that reads blur in the DCT domain via multi-scale DCT attention and FiLM modulation.</p>
   </div>
 </li>
 
@@ -1190,13 +1248,13 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">ECCV 2026</p>
     
     <div class="research-links">
-      <a href="https://ntuneillee.github.io/research/rl-awb/">Project Page</a>
+      <a class="research-primary" href="https://ntuneillee.github.io/research/rl-awb/">Project Page</a>
       
       
-      <a href="https://arxiv.org/abs/2601.05249" target="_blank">arXiv</a>
+      <a class="research-resource" href="https://arxiv.org/abs/2601.05249" target="_blank">arXiv</a>
       
       
-      <a href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/RL-AWB" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="40 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="40 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>40</span></span></a>
+      <a class="research-resource" href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/RL-AWB" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="40 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="40 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>40</span></span></a>
       
       
       <a href="https://drive.google.com/drive/folders/1VeqcIhkr83gL_ZF5DMnvFsmXyC4QhSro" target="_blank">Dataset</a>
@@ -1219,7 +1277,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   doi       = {10.1007/978-3-032-37032-7_5}
 }" data-bibtex-paper="RL-AWB" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">We present RL-AWB, a novel framework combining statistical methods with deep reinforcement learning for nighttime white balance. We also contribute LEVI, the first multi-sensor nighttime dataset for color constancy in this work.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">We present RL-AWB, a novel framework combining statistical methods with deep reinforcement learning for nighttime white balance. We also contribute LEVI, the first multi-sensor nighttime dataset for color constancy in this work.</p>
   </div>
 </li>
 
@@ -1238,9 +1296,9 @@ body.dark-mode .glass-more-panel{background:#25272c}
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">IEEE APCCAS 2025</p>
 
     <div class="research-links">
-      <a href="https://ntuneillee.github.io/research/friereniqa/">Project Page</a>
+      <a class="research-primary" href="https://ntuneillee.github.io/research/friereniqa/">Project Page</a>
 
-      <a href="https://ieeexplore.ieee.org/document/11377160" target="_blank">Paper</a>
+      <a class="research-resource" href="https://ieeexplore.ieee.org/document/11377160" target="_blank">Paper</a>
 
 
 
@@ -1258,7 +1316,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
   organization={IEEE}
 }" data-bibtex-paper="FRIEREN" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
     </div>
-    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.5rem;">FRIEREN, a novel no-reference image quality assessment, effectively and accurately evaluates the face detail quality scaled by different interpolations with low computational complexity.</p>
+    <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">FRIEREN, a novel no-reference image quality assessment, effectively and accurately evaluates the face detail quality scaled by different interpolations with low computational complexity.</p>
   </div>
 </li>
 
