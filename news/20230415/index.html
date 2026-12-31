@@ -107,6 +107,70 @@ body.dark-mode .glass-more-panel{background:#25272c}
 @media(max-width:991px){.glass-actions .glass-theme,.glass-actions .glass-more summary{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.glass-actions .glass-more{flex-basis:40px}}
 @supports not (backdrop-filter:blur(1px)){.glass-nav{background:#f6f6f8}body.dark-mode .glass-nav{background:#25272c}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass-nav{background:#f6f6f8;backdrop-filter:none;-webkit-backdrop-filter:none}body.dark-mode .glass-nav{background:#25272c}}
+
+html body .glass-header .glass-nav {
+  position:relative;isolation:isolate;background:transparent;border-color:transparent;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  --pane:#fffdf9ba;--rim:#ffffffeb;--edge:#47332629;--depth:#32241617;
+  --lens:linear-gradient(150deg,#fffefaeb,#dec6a577 68%,#fff9eddb);
+  --disc:linear-gradient(145deg,#fffefadc,#e4dbd054);
+  --menu:#fffdf9ed;--solid:#fffdf9;
+}
+html body.dark-mode .glass-header .glass-nav {
+  --pane:#191a1ec4;--rim:#ffffff50;--edge:#ffffff1c;--depth:#0005;
+  --lens:linear-gradient(150deg,#ffecd842,#d9bf9926 62%,#fff3dc30);
+  --disc:linear-gradient(145deg,#ffffff19,#ffffff06);
+  --menu:#202125ec;--solid:#202125;
+}
+.glass-nav::before,.glass-header .glass-more-panel {
+  border:1px solid var(--edge);border-top-color:var(--rim);
+  box-shadow:inset 0 1px 2px #ffffff12,inset 0 -1px 1px #ffffff0d,0 6px 22px var(--depth);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);
+}
+.glass-nav::before {
+  content:"";position:absolute;inset:-1px;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:linear-gradient(115deg,#ffffff10,transparent 26% 76%,#ffe4c008),var(--pane);
+}
+html body .glass-header .glass-more-panel {
+  background:var(--menu)!important;border-radius:22px;top:calc(100% + 14px);
+  transform-origin:calc(100% - 22px) top;
+}
+html body .glass-nav .glass-indicator,
+html body .glass-nav .glass-links:not(.has-indicator) [aria-current],
+html body .glass-nav .glass-more[open] summary {
+  background:var(--lens);
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--edge),inset 0 -1px 3px #d9bf9926,0 2px 5px var(--depth);
+}
+.glass-links .glass-indicator{height:calc(100% - 4px);transition:none}
+html body .glass-header .glass-actions :is(summary,button) {
+  background:var(--disc)!important;box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--edge);
+  transition:transform .22s ease-out,box-shadow .2s;
+}
+html body .glass-header .glass-actions :is(summary,button):is(:hover,:active),
+html body .glass-header .glass-actions details[open] summary{background:var(--lens)!important}
+.glass-header .glass-actions{gap:5px}
+.glass-header .glass-more summary::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-7px 0,7px 0;transform:none}
+.glass-header .glass-more[open] summary::before{content:"";width:18px;height:18px;box-shadow:none;background:linear-gradient(45deg,transparent 45%,currentColor 46% 54%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 46% 54%,transparent 55%)}
+@media(prefers-reduced-motion:no-preference){
+  html body .glass-header .glass-actions :is(summary,button):active{transform:scale(.93);transition-duration:65ms}
+  .glass-more[open] .glass-more-panel{animation:glass-in .19s cubic-bezier(.2,.75,.3,1)}
+  @keyframes glass-in{from{opacity:0;transform:scale(.94) translateY(-5px)}}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass-nav::before,html body .glass-header .glass-more-panel{background:var(--solid)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#888}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass-nav::before{background:var(--solid)}
+}
+.glass-theme i::before{display:none}
+.glass-theme svg{display:block;width:21px;height:21px}
+.glass-theme .night,body.dark-mode .glass-theme .day{display:none}
+body.dark-mode .glass-theme .night{display:block}
+@media(max-width:410px){.glass-links a{padding-inline:7px}}
+html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!important}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html body.dark-mode .glass-header .glass-more-panel{background:var(--solid)!important}
+}
 </style>
 <span id="page-top" aria-hidden="true"></span>
 <header class="glass-header"><nav class="glass-nav" aria-label="Main navigation">
@@ -114,7 +178,11 @@ body.dark-mode .glass-more-panel{background:#25272c}
 <ul class="glass-links"><li><a data-home-section="about" href="/#home-about">About</a></li><li><a data-home-section="news" href="/#home-news" aria-current="page">News</a></li><li><a data-home-section="research" href="/#home-research">Research</a></li><li><a data-home-section="projects" href="/#home-projects">Projects</a></li><li><a href="/publications/">Publications</a></li><li><a href="/gallery/">Gallery</a></li></ul>
 <div class="glass-actions">
 <details class="glass-more"><summary aria-label="All pages" title="All pages"></summary><div class="glass-more-panel"><a href="/about/">About</a><a href="/news/" aria-current="page">News</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/publications/">Publications</a><a href="/gallery/">Gallery</a></div></details>
-<button class="glass-theme dark-mode-toggle-desktop" type="button" aria-label="Toggle color theme" title="Toggle color theme"><i class="ti-shine" aria-hidden="true"></i></button>
+<button class="glass-theme dark-mode-toggle-desktop" type="button" aria-label="Toggle color theme" title="Toggle color theme"><i class="ti-shine" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <g class="day"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+  <path class="night" d="M21 14a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/>
+</svg></i></button>
 </div>
 </nav></header>
 
@@ -334,7 +402,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.752c6fc76f1033035f85d5bb5064fe063a3b3f7f91bc84c8a8c005bc887db68b.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.20c6cf2daee2a49cf6fe7d05f63a0f5e227183f280eae9c95db58f1cbdbcb739.js" defer></script>
 
 
 
