@@ -106,4 +106,32 @@
   window.addEventListener('load', schedule);
   if (document.fonts) document.fonts.ready.then(schedule);
   update();
+  // A pseudo-element survives SAKI rebuilding its button children.
+  const groups = document.querySelectorAll('.seg,.segmented-control,.method-tabs,.results-tabs,.pg-segmented,.pg-filter-row,.pg-expl-controls');
+  for (const group of groups) {
+    let last, row;
+    function position() {
+      const active = group.querySelector('button:is(.on,.is-active,[aria-pressed=true],[aria-selected=true])');
+      if (!active || !active.offsetWidth) {
+        group.classList.remove('liquid-group');
+        last = null;
+        return;
+      }
+      group.classList.add('liquid-group');
+      const top = active.offsetTop;
+      group.classList.toggle('travel',!!last && row === top);
+      group.classList.toggle('swap',!!last && row !== top);
+      const values = {lx:active.offsetLeft+'px',ly:top+'px',lw:active.offsetWidth+'px',
+        lh:active.offsetHeight+'px',lr:getComputedStyle(active).borderRadius};
+      for (const [key,value] of Object.entries(values)) group.style.setProperty('--'+key,value);
+      last = active;
+      row = top;
+    }
+    new MutationObserver(records => {
+      if (records.some(r => r.type === 'childList' || r.target !== group)) position();
+    }).observe(group,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-selected','aria-pressed']});
+    if ('ResizeObserver' in window) new ResizeObserver(position).observe(group);
+    document.fonts?.ready.then(position);
+    position();
+  }
 })();

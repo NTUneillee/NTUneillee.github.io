@@ -12,12 +12,12 @@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image." />
+    <meta name="description" content="We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines." />
     
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes">
-  <meta property="og:description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image.">
+  <meta property="og:description" content="We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines.">
   <meta property="og:url" content="https://ntuneillee.github.io/research/safe/">
   <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes">
-  <meta name="twitter:description" content="SAFE estimates the illuminant from regional white points, even when a single surface color dominates the image.">
+  <meta name="twitter:description" content="We present SAFE, a color constancy method for scenes dominated by a single hue. We estimate candidate white points from regions at multiple scales, then use scene evidence from the image to refine and weight them. SAFE achieves a mean angular error of 1.75° on the PolyU-v2 pure color dataset, outperforming existing baselines.">
   <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
   <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
 
@@ -40,9 +40,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" />
-    <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/research-showcase.css?v=5f02cc1529fc8d643f8a56cb5f96bcb4c735f0858ba959acc32bacbe0927f67b" /><script defer src="https://ntuneillee.github.io/academic-assets/js/research-navigation.js?v=edge-28b36d59d547438dfe28b2893bc5e995a90ca6a6772be1711489db315b0e98e7"></script>
+    <link rel="stylesheet" href="https://ntuneillee.github.io/academic-assets/css/research-showcase.css?v=aa6793b63f7bdf9db06e287801d49475d702fc821c4b7b09f7a48c7b9741f8d2" /><script defer src="https://ntuneillee.github.io/academic-assets/js/research-navigation.js?v=edge-05581e6b59257ade0056c9e5102355a5f10d8bb3bb7f6e51f7f2eebd96d82344"></script>
 
     <script defer src="https://ntuneillee.github.io/academic-assets/js/rlawb-showcase.js?v=7"></script>
+
+
+<style>.github-stars{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;margin-left:4px;font-size:inherit;line-height:inherit;white-space:nowrap;visibility:hidden}.github-stars svg{flex-shrink:0;width:auto;height:.72em;height:1cap;aspect-ratio:20/19;transform:translateY(-.04em)}.github-stars [data-star-count]{min-width:2ch;text-align:left;font-variant-numeric:lining-nums tabular-nums}.github-stars[data-loaded]{visibility:visible}.showcase-links .github-stars{margin-left:-4px}</style>
+<script defer src="/js/github-stars.min.3cd4fdd063026e961277df9187ee85c68c97795d33fda3702b1756661f3f652e.js"></script>
+
     <style>.safe-content img,.safe-video{max-width:100%;height:auto}.safe-content{min-width:0}.safe-content figure{margin-inline:0}.safe-video{display:block;margin:1.5rem auto 0;width:min(100%,54rem);border-radius:12px}.safe-content .results-table th[scope=row]{position:sticky;left:0;background:white;text-align:left;font-weight:400;border-right:1px solid #374151;border-bottom-color:#d1d5db}.safe-content .ours-row th[scope=row]{font-weight:700}@media(max-width:760px){.safe-content .results-table th[scope=row]{white-space:normal;max-width:8rem}}</style>
     <style>
       .safe-content p.safe-table-note{margin-block:1.25rem}
@@ -56,8 +61,6 @@
       #safe-viewer img{display:block;width:min(1250px,88vw);max-width:none;height:auto}
       @media(max-width:760px){#safe-viewer img{width:900px}}
     </style>
-    <style>.github-stars{display:inline-flex;align-items:center;vertical-align:middle;gap:2px;margin-left:4px;font-size:inherit;line-height:inherit;white-space:nowrap;visibility:hidden}.github-stars svg{flex-shrink:0;width:auto;height:.72em;height:1cap;aspect-ratio:20/19;transform:translateY(-.04em)}.github-stars [data-star-count]{min-width:2ch;text-align:left;font-variant-numeric:lining-nums tabular-nums}.github-stars[data-loaded]{visibility:visible}.showcase-links .github-stars{margin-left:-4px}</style>
-    <script defer src="/js/github-stars.min.3cd4fdd063026e961277df9187ee85c68c97795d33fda3702b1756661f3f652e.js"></script>
   </head>
 
   <body>
@@ -121,9 +124,10 @@
         <div class="showcase-links" aria-label="Project resources">
           
           <a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i><span>arXiv</span></a>
+          
+          
           <a href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener"><svg class="svg-inline--fa" aria-hidden="true" focusable="false" viewBox="0 0 496 512" style="display:inline-block;height:1em;width:0.96875em;vertical-align:-.125em;overflow:visible" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" /></svg><span>Code</span><span class="github-stars" data-github-repo="NTUneillee/SAFE-ColorConstancy" data-loaded data-stars-updated="2026-12-07T03:52:25Z" aria-label="4 GitHub stars (last verified 2026-12-07T03:52:25Z)" title="4 GitHub stars · last verified 2026-12-07T03:52:25Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>4</span></span></a>
-          
-          
+
           
           
           
@@ -237,7 +241,7 @@
 
 <script defer src="/js/visitor-map.min.158e66e4f3db11480380baa12e7e4b080381b52d2f68dcc54326ceac0f50bf88.js"></script>
 
-      <div class="showcase-shell"><span>SAFE · arXiv 2026</span><a href="https://ntuneillee.github.io/">Yuan-Kang Lee</a></div>
+      <div class="showcase-shell"><span>SAFE · arXiv 2026</span><a href="https://ntuneillee.github.io">Yuan-Kang Lee</a></div>
 </footer>
     <dialog id="safe-viewer" aria-label="Enlarged research figure"><button type="button" autofocus>Close</button><div class="viewport" tabindex="0"><img alt=""></div></dialog>
     <script>

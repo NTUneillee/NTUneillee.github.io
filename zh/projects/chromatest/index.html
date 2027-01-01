@@ -15,13 +15,33 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Imatest 與 iQ-Analyzer 色差和彩度差異演算法的實作細節與比較。">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yuan-Kang Lee">
+  <meta property="og:title" content="色差與彩度差算法分析">
+  <meta property="og:description" content="Imatest 與 iQ-Analyzer 色差和彩度差異演算法的實作細節與比較。">
+  <meta property="og:url" content="https://ntuneillee.github.io/zh/projects/chromatest/">
+  <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="色差與彩度差算法分析">
+  <meta name="twitter:description" content="Imatest 與 iQ-Analyzer 色差和彩度差異演算法的實作細節與比較。">
+  <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
+  <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+
   <meta name="author" content="Neil Lee">
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+
+
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+
   
   
   <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
@@ -38,7 +58,10 @@
   <link rel="stylesheet" href="https://ntuneillee.github.io/scss/style.min.css" media="screen">
 
   <!--Favicon-->
-  <link rel="icon" href="/images/optimized/fujisan-96.png?v=6" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/optimized/fuji-site-icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
 
   <!-- google analytics -->
   
@@ -52,22 +75,27 @@
       },
     };
   </script>
-  <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js" integrity="sha256-qoRlVrS5NAnXSSSiMfFXwK8C9obG11Iybe4h2+bQYR4=" crossorigin="anonymous"></script>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Yuan-Kang Lee">
-  <meta property="og:title" content="色差與彩度差算法分析">
-  <meta property="og:description" content="Imatest 與 iQ-Analyzer 色差和彩度差異演算法的實作細節與比較。">
-  <meta property="og:url" content="https://ntuneillee.github.io/zh/projects/chromatest/">
-  <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="色差與彩度差算法分析">
-  <meta name="twitter:description" content="Imatest 與 iQ-Analyzer 色差和彩度差異演算法的實作細節與比較。">
-  <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
-  <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+
+
+
+
+  <link id="project-math" rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js" integrity="sha256-qoRlVrS5NAnXSSSiMfFXwK8C9obG11Iybe4h2&#43;bQYR4=" crossorigin="anonymous" fetchpriority="low">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loadMath = () => {
+        const source = document.getElementById('project-math');
+        const script = document.createElement('script');
+        script.id = 'MathJax-script';
+        script.integrity = source.integrity;
+        script.crossOrigin = 'anonymous';
+        script.src = source.href;
+        document.head.appendChild(script);
+      };
+      if (location.hash || document.hidden) loadMath();
+      else requestAnimationFrame(() => requestAnimationFrame(loadMath));
+    }, {once:true});
+  </script>
+
   
 
   
@@ -256,7 +284,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     border: 1px solid rgba(var(--accent-rgb, 169, 139, 115), 0.38);
     border-radius: 999px;
     background: rgba(var(--accent-rgb, 169, 139, 115), 0.07);
-    box-shadow: 0 2px 8px rgba(66, 49, 37, 0.06);
+    box-shadow: inset 0 1px 2px #ffffff54,0 3px 9px #42312512;
   }
   .proj-language-option {
     display: inline-flex;
@@ -280,8 +308,8 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   }
   .proj-language-option.is-active {
     color: #fff;
-    background: var(--accent, #A98B73);
-    box-shadow: 0 2px 7px rgba(112, 82, 60, 0.22);
+    background:linear-gradient(150deg,#926c50,#684936);
+    box-shadow:inset 0 1px 1px #ffffff87,0 2px 6px #70523c36;
   }
   .proj-language-option.is-unavailable {
     color: #a8a09a;
@@ -294,7 +322,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   }
   body.dark-mode .proj-language-option { color: #ffffff; }
   body.dark-mode .proj-language-option.is-active, body.dark-mode .proj-links a:hover { color: #19191b; }
-  body.dark-mode .proj-language-option.is-active { color: #fff; }
+  body.dark-mode .proj-language-option.is-active { background:linear-gradient(150deg,#f9e5c6,var(--accent)); }
+  @media (prefers-reduced-motion:no-preference) {
+    a.proj-language-option:active { transform:scale(.96); }
+  }
   body.dark-mode .proj-language-option.is-unavailable { color: #ffffff; }
 
   .proj-links {
@@ -846,7 +877,7 @@ $$</p>
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 border-top py-4 text-center">
-        | © <span data-copyright-year>2026</span> Yuan Kang Lee All Rights Reserved  |
+        | © <span data-copyright-year>2027</span> Yuan Kang Lee All Rights Reserved  |
       </div>
     </div>
   </div>

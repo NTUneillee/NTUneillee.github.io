@@ -907,7 +907,47 @@ input:focus-visible {
 }
 
 .results-tabs button.is-active::after {
-  background: var(--blue-strong);
+  background: transparent;
+}
+
+/* One highlight per group; the actual controls never change position. */
+.results-tabs button { font-weight:600; border-radius:12px; }
+.liquid-group { position:relative; isolation:isolate; }
+.liquid-group::before {
+  content:""; position:absolute; top:0; left:0; pointer-events:none; z-index:-1;
+  width:var(--lw); height:var(--lh); transform:translate(var(--lx),var(--ly));
+  border-radius:var(--lr); background:linear-gradient(155deg,#fff,#e2edf7 72%,#f6faff);
+  box-shadow:inset 0 1px 1px #fff, inset 0 0 0 1px #43658830,0 2px 4px #18223418;
+}
+.liquid-group:is(.dark,.pg-expl-controls,.pg-filter-row)::before {
+  background:linear-gradient(145deg,#35475e,#142036 70%,#24304a);
+  box-shadow:inset 0 1px 1px #ffffff65,0 2px 4px #18223424;
+}
+html body .liquid-group > button:is(.on,.is-active,[aria-pressed=true],[aria-selected=true]) {
+  background:transparent; color:#132238; box-shadow:none; border-color:transparent;
+}
+html body .liquid-group:is(.dark,.pg-expl-controls,.pg-filter-row) > button:is(.on,.is-active,[aria-pressed=true]) { color:#fff; }
+.liquid-group > button:focus-visible { outline:2px solid #418ac6; outline-offset:-3px; }
+body .showcase-links a[href]:not([aria-disabled=true]) {
+  background-image:linear-gradient(145deg,#ffffff18,transparent 68%,#ffffff09);
+  box-shadow:inset 0 1px 1px #ffffff42,0 3px 10px #08142318;
+}
+body .image-compare__divider span,body .cmp-line span {
+  background:linear-gradient(150deg,#fff,#edf5ffbd);
+  box-shadow:inset 0 1px 1px white,inset 0 0 0 1px #ffffff98,0 3px 16px #0006;
+  transition:scale .16s ease;
+}
+body .cmp-line span { width:44px;height:44px;margin:-22px 0 0 -22px; }
+@media (prefers-reduced-motion:no-preference) {
+  .liquid-group.travel::before { transition:transform .26s cubic-bezier(.2,.78,.22,1),width .22s ease; }
+  .liquid-group.swap::before { animation:select-row .16s ease-out; }
+  @keyframes select-row { from {opacity:.45} }
+  .showcase-links a[href]:not([aria-disabled=true]):active { transform:scale(.97); }
+  .image-compare:active .image-compare__divider span,.cmp:active .cmp-line span,.traj-view:active .cmp-line span { scale:1.09; }
+}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .liquid-group::before { outline:2px solid #567697; outline-offset:-2px; }
+  body .image-compare__divider span,body .cmp-line span { background:white; }
 }
 
 .results-content > .has-text-centered {

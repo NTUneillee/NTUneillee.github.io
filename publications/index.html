@@ -15,35 +15,7 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Computer Vision Researcher @ MediaTek">
-  <meta name="author" content="Neil Lee">
-  <meta name="generator" content="Hugo 0.111.3">
 
-  <!-- plugins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
-  
-  
-  <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
-  
-  
-  
-  <link rel="preload" href="https://ntuneillee.github.io/plugins/themify-icons/themify-icons.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://ntuneillee.github.io/plugins/themify-icons/themify-icons.css"></noscript>
-  
-  
-
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://ntuneillee.github.io/scss/style.min.css" media="screen">
-
-  <!--Favicon-->
-  <link rel="icon" href="/images/optimized/fujisan-96.png?v=6" type="image/png">
-
-  <!-- google analytics -->
-  
-
-  <!-- MathJax -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="Publications">
@@ -59,6 +31,42 @@
   <meta name="twitter:description" content="Computer Vision Researcher @ MediaTek">
   <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
   <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+
+  <meta name="author" content="Neil Lee">
+  <meta name="generator" content="Hugo 0.111.3">
+
+  <!-- plugins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+  
+  
+
+  <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
+  
+  
+  
+  <link rel="preload" href="https://ntuneillee.github.io/plugins/themify-icons/themify-icons.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://ntuneillee.github.io/plugins/themify-icons/themify-icons.css"></noscript>
+  
+  
+
+  <!-- Main Stylesheet -->
+  
+  <link rel="stylesheet" href="https://ntuneillee.github.io/scss/style.min.css" media="screen">
+
+  <!--Favicon-->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/optimized/fuji-site-icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+
+  <!-- google analytics -->
+  
+
+  <!-- MathJax -->
   
 
   
@@ -187,110 +195,775 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 </nav></header>
 
 
+
+
 <style>
-  .publications-section {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-  }
-  .year-title {
-    font-size: 1.58rem;
-    font-weight: 600;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: var(--accent, #A98B73);
-  }
-  .year-title:first-of-type {
-    margin-top: 0;
-  }
-  .publications-content p {
-    margin-bottom: 1rem !important;
-  }
-  .publications-content ol li,
-  .publications-content ul li {
-    margin-bottom: 1rem !important;
-  }
-  .publications-content * {
-    font-size: 1.04rem !important;
-  }
-  .publications-content strong {
-    font-weight: 700;
-  }
-  .publications-content em {
-    font-style: italic;
-  }
-  .publications-content a {
-    font-size: 1.04rem !important;
-  }
-   
-  .publications-content li,
-  .publications-content li p {
-    line-height: 1.6 !important;
-    margin-bottom: 0 !important;    
-  }
-  .publications-content ul li,
-  .publications-content ol li {
-    margin-bottom: 1rem !important;   
-  }
+.pubs{--title:#76533b;--authors:#38597b;--muted:#606268;--rule:#20253523;--tint:#94705012;--lens:linear-gradient(145deg,#fff,#f5eadc);--ink:#292622;padding-block:2rem 4rem}
+body.dark-mode .pubs{--title:var(--accent,#d9bf99);--authors:#a6c5e5;--muted:#c5c6ce;--rule:#ffffff23;--tint:#d9bf9916;--lens:linear-gradient(145deg,#514943,#302e30);--ink:#f5f5f7}
+.pub-head,.pub-group h3,.pub-resources,.pub-meta{display:flex;align-items:center}
+.pub-head{justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:2.2rem}
+.pub-head h2{margin:0}
+.pub-filter:not([hidden]){display:grid;position:relative;grid-template-columns:repeat(var(--count),minmax(76px,1fr));isolation:isolate;padding:4px;border:1px solid var(--rule);border-radius:28px;background:var(--tint);max-width:100%;overflow:auto;scrollbar-width:none;box-shadow:inset 0 1px 1px #ffffff24}
+.pub-filter::before{content:"";position:absolute;inset:4px auto 4px 4px;width:max(76px,calc((100% - 8px)/var(--count)));border-radius:22px;background:var(--lens);box-shadow:0 2px 6px #17120e16,inset 0 1px 1px #ffffff80;transform:translateX(calc(var(--slot,0)*100%));z-index:-1}
+@media(prefers-reduced-motion:no-preference){.pub-filter::before{transition:transform .26s cubic-bezier(.2,.8,.2,1)}}
+.pub-filter button,.pub-resources button{cursor:pointer;background:none;border:none;font:inherit;color:var(--ink);padding:0}
+.pub-filter button{height:40px;font-weight:600;padding-inline:12px;white-space:nowrap;border-radius:24px}
+.pub-filter small{font:500 .78em system-ui;color:var(--muted);vertical-align:1px;margin-left:3px}
+.pub-filter [aria-pressed=true]{color:var(--title)}
+.pubs :focus-visible{outline:2px solid var(--authors);outline-offset:1px}
+.pub-group h3{line-height:1.2;margin:1.6rem 0 .2rem;gap:18px;font-size:1.53rem;font-weight:600}
+.pub-group h3::after{content:"";height:1px;flex:1;background:var(--rule)}
+.pub-row{display:grid;grid-template-columns:160px 1fr;gap:26px;padding:24px 0 18px}
+.pub-row+.pub-row{border-top:1px solid var(--rule)}
+.pub-meta{flex-direction:column;align-items:flex-start;gap:8px;color:var(--muted);font-size:.93rem}
+.pub-tag,.pub-award{border:1px solid var(--rule);border-radius:8px;padding:4px 10px;font-size:.87rem;font-weight:600;line-height:1.5;background:var(--tint);color:var(--title)}
+.pub-tag.preprint{background:#8592a012;color:var(--muted)}
+.pub-info{min-width:0}
+body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
+.pub-authors sup{position:relative;vertical-align:baseline;top:-.12em;font-size:1em;font-weight:600;line-height:0}
+.pub-resources :is(a:not(.pub-award),button){text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px}
+.pub-info h4,.pub-info h4 a{color:var(--title)!important;font-size:1.19rem;font-weight:650;line-height:1.38;margin:0 0 6px;text-wrap:pretty}
+.pub-authors,.pub-authors a{color:var(--authors)!important;font-size:1.04rem;line-height:1.55}
+.pub-authors strong{color:inherit!important;white-space:nowrap}
+.pub-venue{font-size:.98rem;color:var(--muted);line-height:1.5;margin-top:4px}
+.pub-resources{flex-wrap:wrap;gap:0 20px;margin-top:5px}
+.pub-resources :is(a,button){font-size:.94rem;line-height:1.4;color:var(--ink)!important;font-weight:600;padding-block:8px}
+.pub-info :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.pub-resources a.pub-award{color:var(--title)!important;display:inline-flex;gap:6px;align-items:center;padding-block:5px;font-size:.87rem}
+@media(max-width:767px){
+ .pub-head{margin-bottom:1.6rem}
+ .pub-filter{width:100%;font-size:.88rem}
+ .pub-filter button{padding-inline:2px;height:44px}
+ .pub-row{grid-template-columns:1fr;gap:12px;padding:20px 0 12px}
+ .pub-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+ .pub-info h4,.pub-info h4 a{font-size:1.09rem}
+ .pub-resources{column-gap:15px}
+ .pub-resources :is(a,button){font-size:.87rem;padding-block:11px}
+}
+@media(prefers-contrast:more){.pub-filter [aria-pressed=true]{outline:2px solid currentColor}}
 </style>
 
-<section class="section publications-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <h2 class="mb-4">Publications</h2>
-
-        
-
-        
-        <h3 class="year-title">2026</h3>
-        <div class="content text-left publications-content">
-          <ul>
-<li>Chih-Heng Chang, <strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, and Jian-Jiun Ding, &ldquo;<strong>SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching</strong>&rdquo;, <em>arXiv preprint arXiv:2612.09671</em>, 2026 <a href="https://arxiv.org/abs/2612.09671">[Paper]</a></li>
-<li><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, Chia-Che Chang, and Yu-Lun Liu, &ldquo;<strong>PhotoGuider: Composition-Aware Cropping and 360° View Framing with Explainable Photographic Assessments</strong>&rdquo;, <em>arXiv preprint arXiv:2611.02897</em>, 2026 <a href="https://arxiv.org/abs/2611.02897">[Paper]</a></li>
-<li>Kuan-Lin Chen, <strong>Yuan-Kang Lee</strong>, Chia-Che Chang, Chih-Heng Chang, and Yu-Lun Liu, &ldquo;<strong>ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair</strong>&rdquo;, <em>arXiv preprint arXiv:2611.37640</em>, 2026 <a href="https://arxiv.org/abs/2611.37640">[Paper]</a></li>
-<li><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, Chih-Heng Chang, and Jian-Jiun Ding, &ldquo;<strong>SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</strong>&rdquo;, <em>arXiv preprint arXiv:2608.13967</em>, 2026 <a href="https://arxiv.org/abs/2608.13967">[Paper]</a></li>
-<li><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, Chia-Che Chang, and Yu-Lun Liu, &ldquo;<strong>RL-AWB: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Night-time Scenes</strong>&rdquo;, <em>European Conference on Computer Vision (ECCV)</em>, Malmö, Sweden, 2026 <a href="https://arxiv.org/abs/2601.05249">[Paper]</a></li>
-<li>Kuan-Lin Chen, <strong>Yuan-Kang Lee</strong>, Cheng-Yuan Chiang, and Jian-Jiun Ding, &ldquo;<strong>BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet</strong>&rdquo;, <em>Asian Conference on Computer Vision (ACCV)</em>, Osaka, Japan, 2026 <a href="https://arxiv.org/abs/2607.10427">[Paper]</a></li>
-<li><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, and Jian-Jiun Ding, &ldquo;<strong>No-reference Quality Assessment For Camera Noisy Images Using Information Capacity, Noise Estimation, and Naturalness Measurements</strong>&rdquo;, <em>IEEE Asia Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)</em>, Bangkok, Thailand, 2026</li>
-</ul>
-
-        </div>
-        
-        <h3 class="year-title">2025</h3>
-        <div class="content text-left publications-content">
-          <ul>
-<li><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, and Jian-Jiun Ding, &ldquo;<strong>FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness</strong>&rdquo;, <em>IEEE Asia Pacific Conference on Circuits and Systems 2025 (IEEE APCCAS 2025)</em>, Busan, South Korea, 2025 <a href="https://ieeexplore.ieee.org/document/11377160">[Paper]</a></li>
-</ul>
-
-        </div>
-        
-        <h3 class="year-title">2024</h3>
-        <div class="content text-left publications-content">
-          <ul>
-<li>
-<p><strong>Yuan-Kang Lee</strong>, Yu-Chieh Yu, and Jian-Jiun Ding, &ldquo;<strong>Efficient Motion Blur Detection and Extraction from A Single Image in HVS-based Gradient Domain</strong>&rdquo;, <em>IEEE Global Conference on Consumer Electronics (IEEE GCCE)</em>, Kokura, Japan, 2024 <a href="https://drive.google.com/file/d/14dWAAqUCOe_xICJRNNryOYzfippeDmcC/view">[Best Presentation Award]</a> <a href="https://ieeexplore.ieee.org/abstract/document/10761002">[Paper]</a></p>
-</li>
-<li>
-<p><strong>Yuan-Kang Lee</strong> and Jian-Jiun Ding, &ldquo;<strong>Efficient Color Image Denoising using DWT-based Noise Estimation and Adaptive Wiener Filter</strong>&rdquo;, <em>International Conference on Imaging, Signal Processing and Communications (ICISPC)</em>, Fukuoka, Japan, 2024 <a href="https://drive.google.com/file/d/1GmAJZV15DfG6kM-mO6pSRIItnf4lVGYh/view?usp=sharing">[Best Presentation Award]</a> <a href="https://ieeexplore.ieee.org/abstract/document/10677706">[Paper]</a></p>
-</li>
-<li>
-<p><strong>Yuan-Kang Lee</strong> and Jian-Jiun Ding, &ldquo;<strong>A Novel DWT-based Method for Image Sharpness Measure using Edge-related Frequency Components</strong>&rdquo;, <em>International Conference in Central Europe on Computer Graphics, Visualization and Computer Vision (WSCG)</em>, Prague, Czech Republic, 2024 <a href="https://naos-be.zcu.cz/server/api/core/bitstreams/9e3da08e-1290-4d3d-9c44-c2f71a5ffd85/content">[Paper]</a></p>
-</li>
-<li>
-<p>Kuan-Yu Chen, Jian-Jiun Ding, <strong>Yuan-kang Lee</strong>, &ldquo;<strong>Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information</strong>&rdquo;, <em>International Conference on Graphics and Signal Processing (ICGSP)</em>, Tokyo, Japan, 2024 <a href="https://dl.acm.org/doi/10.1145/3694875.3694881">[Paper]</a></p>
-</li>
-<li>
-<p><strong>Yuan-Kang Lee</strong> and Jian-Jiun Ding, &ldquo;<strong>Efficient and Accurate DWT-based Image Noise Estimation using Edge, Skewness, and Statistical Information&rdquo;</strong>, <em>International Conference on Graphics and Signal Processing (ICGSP)</em>, Tokyo, Japan, 2024 <a href="https://dl.acm.org/doi/10.1145/3694875.3694880">[Paper]</a></p>
-</li>
-</ul>
-
-        </div>
-        
-      </div>
+<section class="container pubs">
+  <div class="pub-head">
+    <h2>Publications</h2>
+    <div class="pub-filter" style="--count:4" role="group" aria-label="Filter by publication year" hidden>
+      <button type="button" data-year="all" aria-pressed="true">All <small>13</small></button>
+      <button type="button" data-year="2026" aria-pressed="false">2026 <small>7</small></button><button type="button" data-year="2025" aria-pressed="false">2025 <small>1</small></button><button type="button" data-year="2024" aria-pressed="false">2024 <small>5</small></button>
     </div>
   </div>
-</section>
 
+
+
+  <section class="pub-group" id="year-2026">
+    <h3>2026</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag preprint">arXiv 2026</span>
+
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2612.09671" target="_blank" rel="noopener">SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching</a></h4>
+          <div class="pub-authors"><a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang<sup title="Equal contribution">*</sup></a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong><sup title="Equal contribution">*</sup></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
+          <div class="pub-venue">arXiv preprint · 2612.09671</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2612.09671" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="/research/saki/">Project Page</a>
+
+
+
+
+
+
+
+
+
+<button type="button" data-research-bibtex="@article{chang2026saki,
+  title={{SAKI}: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching},
+  author={Chang, Chih-Heng and Lee, Yuan-Kang and Chen, Kuan-Lin and Ding, Jian-Jiun},
+  journal={arXiv preprint arXiv:2612.09671},
+  year={2026}
+}" data-bibtex-paper="SAKI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag preprint">arXiv 2026</span>
+
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2611.02897" target="_blank" rel="noopener">PhotoGuider: Composition-Aware Cropping and 360° View Framing with Explainable Photographic Assessments</a></h4>
+          <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
+          <div class="pub-venue">arXiv preprint · 2611.02897</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2611.02897" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="/research/photoguider/">Project Page</a>
+              <a href="https://github.com/NTUneillee/PhotoGuider" target="_blank" rel="noopener">Code</a>
+
+
+
+<button type="button" data-research-bibtex="@article{lee2026photoguider,
+  title={{PhotoGuider}: Composition-Aware Cropping and 360$^{\circ}$ View Framing with Explainable Photographic Assessments},
+  author={Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chia-Che and Liu, Yu-Lun},
+  journal={{arXiv} preprint {arXiv}:2611.02897},
+  year={2026}
+}" data-bibtex-paper="PhotoGuider" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag preprint">arXiv 2026</span>
+
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2611.37640" target="_blank" rel="noopener">ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair</a></h4>
+          <div class="pub-authors"><a href="https://brianchen1120.github.io/" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=zh-TW&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
+          <div class="pub-venue">arXiv preprint · 2611.37640</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2611.37640" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="https://brianchen1120.github.io/project/anon/">Project Page</a>
+              <a href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener">Code</a>
+
+
+
+<button type="button" data-research-bibtex="@article{chen2026anon,
+  title={{ANON}: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair},
+  author={Chen, Kuan-Lin and Lee, Yuan-Kang and Chang, Chia-Che and Chang, Chih-Heng and Liu, Yu-Lun},
+  journal={{arXiv} preprint {arXiv}:2611.37640},
+  year={2026},
+  url={https://arxiv.org/abs/2611.37640}
+}" data-bibtex-paper="ANON" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag preprint">arXiv 2026</span>
+
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener">SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</a></h4>
+          <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
+          <div class="pub-venue">arXiv preprint · 2608.13967</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="/research/safe/">Project Page</a>
+              <a href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener">Code</a>
+
+
+
+<button type="button" data-research-bibtex="@article{lee2026safe,
+  author  = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chih-Heng and Ding, Jian-Jiun},
+  title   = {{SAFE}: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes},
+  journal = {arXiv preprint arXiv:2608.13967},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.13967}
+}" data-bibtex-paper="SAFE" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">ECCV 2026</span>
+          <span>Malmö, Sweden</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2601.05249" target="_blank" rel="noopener">RL-AWB: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Night-time Scenes</a></h4>
+          <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong><sup title="Equal contribution">*</sup></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen<sup title="Equal contribution">*</sup></a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
+          <div class="pub-venue">European Conference on Computer Vision (ECCV)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2601.05249" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="/research/rl-awb/">Project Page</a>
+              <a href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2026rl,
+  author    = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chia-Che and Liu, Yu-Lun},
+  title     = {{RL-AWB}: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Nighttime Scenes},
+  booktitle = {Computer Vision -- {ECCV} 2026},
+  year      = {2026},
+  pages     = {77--99},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-032-37032-7_5}
+}" data-bibtex-paper="RL-AWB" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">ACCV 2026</span>
+          <span>Osaka, Japan</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://arxiv.org/abs/2607.10427" target="_blank" rel="noopener">BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet</a></h4>
+          <div class="pub-authors"><a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, Cheng-Yuan Chiang, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
+          <div class="pub-venue">Asian Conference on Computer Vision (ACCV)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://arxiv.org/abs/2607.10427" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="https://brianchen1120.github.io/project/bocchi/">Project Page</a>
+              <a href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code</a>
+
+
+
+<button type="button" data-research-bibtex="@InProceedings{Chen_2026_ACCV,
+    author    = {Chen, Kuan-Lin and Lee, Yuan-Kang and Chiang, Cheng-Yuan and Ding, Jian-Jiun},
+    title     = {BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
+    month     = {December},
+    year      = {2026},
+    pages     = {2060-2078}
+}" data-bibtex-paper="BOCCHI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">APSIPA ASC 2026</span>
+          <span>Bangkok, Thailand</span>
+        </div>
+        <div class="pub-info">
+          <h4>No-reference Quality Assessment For Camera Noisy Images Using Information Capacity, Noise Estimation, and Naturalness Measurements</h4>
+          <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, Jian-Jiun Ding</div>
+          <div class="pub-venue">IEEE Asia Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)</div>
+
+          <div class="pub-resources">
+            <span class="pub-venue">Coming soon</span>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+  </section>
+
+
+  <section class="pub-group" id="year-2025">
+    <h3>2025</h3>
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">IEEE APCCAS 2025</span>
+          <span>Busan, South Korea</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://ieeexplore.ieee.org/document/11377160" target="_blank" rel="noopener">FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness</a></h4>
+          <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
+          <div class="pub-venue">IEEE Asia Pacific Conference on Circuits and Systems (IEEE APCCAS)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://ieeexplore.ieee.org/document/11377160" target="_blank" rel="noopener">Paper</a>
+
+
+              <a href="/research/friereniqa/">Project Page</a>
+
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2025frieren,
+  title={{FRIEREN}: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness},
+  author={Lee, Yuan-Kang and Chen, Kuan-Lin and Ding, Jian-Jiun},
+  booktitle={2025 {IEEE} Asia Pacific Conference on Circuits and Systems ({APCCAS})},
+  pages={1--5},
+  year={2025},
+  organization={IEEE}
+}" data-bibtex-paper="FRIEREN" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+  </section>
+
+
+  <section class="pub-group" id="year-2024">
+    <h3>2024</h3>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">IEEE GCCE 2024</span>
+          <span>Kokura, Japan</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://ieeexplore.ieee.org/abstract/document/10761002" target="_blank" rel="noopener">Efficient Motion Blur Detection and Extraction from A Single Image in HVS-based Gradient Domain</a></h4>
+          <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Yu-Chieh Yu, Jian-Jiun Ding</div>
+          <div class="pub-venue">IEEE Global Conference on Consumer Electronics (IEEE GCCE)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://ieeexplore.ieee.org/abstract/document/10761002" target="_blank" rel="noopener">Paper</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2024motion,
+  title={Efficient Motion Blur Detection and Extraction from A Single Image in {HVS}-based Gradient Domain},
+  author={Lee, Yuan-Kang and Yu, Yu-Chieh and Ding, Jian-Jiun},
+  booktitle={2024 IEEE 13th Global Conference on Consumer Electronics (GCCE)},
+  year={2024},
+  pages={860--861},
+  doi={10.1109/GCCE62371.2024.10761002}
+}" data-bibtex-paper="Efficient Motion Blur Detection and Extraction from A Single Image in HVS-based Gradient Domain" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+            <a class="pub-award" href="https://drive.google.com/file/d/14dWAAqUCOe_xICJRNNryOYzfippeDmcC/view" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Best Presentation Award</a>
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">ICISPC 2024</span>
+          <span>Fukuoka, Japan</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://ieeexplore.ieee.org/abstract/document/10677706" target="_blank" rel="noopener">Efficient Color Image Denoising using DWT-based Noise Estimation and Adaptive Wiener Filter</a></h4>
+          <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
+          <div class="pub-venue">International Conference on Imaging, Signal Processing and Communications (ICISPC)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://ieeexplore.ieee.org/abstract/document/10677706" target="_blank" rel="noopener">Paper</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2024denoising,
+  title={Efficient Color Image Denoising using {DWT}-based Noise Estimation and Adaptive Wiener Filter},
+  author={Lee, Yuan-Kang and Ding, Jian-Jiun},
+  booktitle={2024 8th International Conference on Imaging, Signal Processing and Communications (ICISPC)},
+  year={2024},
+  pages={47--51},
+  doi={10.1109/ICISPC63824.2024.00016}
+}" data-bibtex-paper="Efficient Color Image Denoising using DWT-based Noise Estimation and Adaptive Wiener Filter" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+            <a class="pub-award" href="https://drive.google.com/file/d/1GmAJZV15DfG6kM-mO6pSRIItnf4lVGYh/view?usp=sharing" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Best Presentation Award</a>
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">WSCG 2024</span>
+          <span>Prague, Czech Republic</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://naos-be.zcu.cz/server/api/core/bitstreams/9e3da08e-1290-4d3d-9c44-c2f71a5ffd85/content" target="_blank" rel="noopener">A Novel DWT-based Method for Image Sharpness Measure using Edge-related Frequency Components</a></h4>
+          <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
+          <div class="pub-venue">International Conference in Central Europe on Computer Graphics, Visualization and Computer Vision (WSCG)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://naos-be.zcu.cz/server/api/core/bitstreams/9e3da08e-1290-4d3d-9c44-c2f71a5ffd85/content" target="_blank" rel="noopener">Paper</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2024sharpness,
+  title={A Novel {DWT}-based Method for Image Sharpness Measure using Edge-related Frequency Components},
+  author={Lee, Yuan-Kang and Ding, Jian-Jiun},
+  booktitle={Computer Science Research Notes, WSCG 2024},
+  year={2024},
+  doi={10.24132/csrn.3401.40}
+}" data-bibtex-paper="A Novel DWT-based Method for Image Sharpness Measure using Edge-related Frequency Components" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">ICGSP 2024</span>
+          <span>Tokyo, Japan</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://dl.acm.org/doi/10.1145/3694875.3694881" target="_blank" rel="noopener">Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information</a></h4>
+          <div class="pub-authors">Kuan-Yu Chen, Jian-Jiun Ding, <strong>Yuan-Kang Lee</strong></div>
+          <div class="pub-venue">International Conference on Graphics and Signal Processing (ICGSP)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://dl.acm.org/doi/10.1145/3694875.3694881" target="_blank" rel="noopener">Paper</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{chen2024mixed,
+  title={Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information},
+  author={Chen, Kuan-Yu and Ding, Jian-Jiun and Lee, Yuan-Kang},
+  booktitle={Proceedings of the 8th International Conference on Graphics and Signal Processing},
+  year={2024},
+  pages={30--35},
+  doi={10.1145/3694875.3694881}
+}" data-bibtex-paper="Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+
+
+
+
+
+      <article class="pub-row">
+        <div class="pub-meta">
+          <span class="pub-tag">ICGSP 2024</span>
+          <span>Tokyo, Japan</span>
+        </div>
+        <div class="pub-info">
+          <h4><a href="https://dl.acm.org/doi/10.1145/3694875.3694880" target="_blank" rel="noopener">Efficient and Accurate DWT-based Image Noise Estimation using Edge, Skewness, and Statistical Information</a></h4>
+          <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
+          <div class="pub-venue">International Conference on Graphics and Signal Processing (ICGSP)</div>
+
+          <div class="pub-resources">
+
+            <a href="https://dl.acm.org/doi/10.1145/3694875.3694880" target="_blank" rel="noopener">Paper</a>
+
+
+
+<button type="button" data-research-bibtex="@inproceedings{lee2024noise,
+  title={Efficient and Accurate {DWT}-based Image Noise Estimation using Edge, Skewness, and Statistical Information},
+  author={Lee, Yuan-Kang and Ding, Jian-Jiun},
+  booktitle={Proceedings of the 8th International Conference on Graphics and Signal Processing},
+  year={2024},
+  pages={24--29},
+  doi={10.1145/3694875.3694880}
+}" data-bibtex-paper="Efficient and Accurate DWT-based Image Noise Estimation using Edge, Skewness, and Statistical Information" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
+
+
+
+          </div>
+
+        </div>
+      </article>
+
+  </section>
+
+  <style>
+  html:has(.research-bibtex[open]) { overflow: hidden; }
+  .research-bibtex {
+    --bib-panel: #fcfbfa;
+    --bib-code: #f2efeb;
+    --bib-ink: #252321;
+    --bib-border: #d4c8bf;
+    width: min(660px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: clamp(14px, 3vw, 24px);
+    color: var(--bib-ink);
+    background: var(--bib-panel);
+    border: 1px solid var(--bib-border);
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgb(25 18 14 / 24%);
+  }
+  .research-bibtex::backdrop { background: rgb(18 16 15 / 64%); }
+  body.dark-mode .research-bibtex {
+    --bib-panel: #272523;
+    --bib-code: #1b1918;
+    --bib-ink: #f5eeea;
+    --bib-border: #62564e;
+  }
+  .research-bibtex__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .research-bibtex__header h2 {
+    margin: 0;
+    color: var(--bib-ink);
+    font-size: clamp(1rem, 3vw, 1.26rem);
+    overflow-wrap: anywhere;
+  }
+  .research-bibtex__header button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--bib-ink);
+    background: var(--bib-code);
+    border: 1px solid var(--bib-border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .research-bibtex__header form button { font-size: 1.35rem; border-radius:50%; width:44px; }
+  dialog.research-bibtex {
+    border-radius:22px;
+    box-shadow:inset 0 1px #ffffff52,0 24px 70px #0004;
+  }
+  .research-bibtex__header button {
+    background-image:linear-gradient(145deg,#ffffff21,transparent);
+    box-shadow:inset 0 1px #ffffff45;
+    border-radius:22px;
+  }
+  .research-bibtex__header button:hover { border-color:var(--bib-ink); }
+  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+    @media not all and (prefers-reduced-transparency:reduce) {
+      dialog.research-bibtex {
+        background:color-mix(in srgb,var(--bib-panel) 89%,transparent);
+        backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      }
+    }
+  }
+  @media (max-width:640px) {
+    dialog.research-bibtex {
+      margin:auto auto 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;
+      padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));--rise:28px;
+    }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .research-bibtex[open] { animation:bib-in .2s ease-out; }
+    @keyframes bib-in { from { opacity:0; transform:translateY(var(--rise,6px)) scale(.99); } }
+  }
+  .research-bibtex :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .research-bibtex pre {
+    max-height: 60dvh;
+    margin: 0;
+    padding: clamp(12px, 2.8vw, 18px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--bib-ink);
+    background: var(--bib-code);
+    border: 1px solid var(--bib-border);
+    border-radius: 8px;
+  }
+  .research-bibtex pre code { color: inherit; }
+  .research-bibtex__status { margin: 8px 0 0; color: var(--bib-ink); font-size: 0.86rem; }
+  .research-bibtex__status:empty { margin: 0; }
+</style>
+<dialog id="research-bibtex" class="research-bibtex" aria-labelledby="research-bibtex-title">
+  <div class="research-bibtex__header">
+    <h2 id="research-bibtex-title">BibTeX</h2>
+    <button type="button" data-bibtex-copy>Copy</button>
+    <form method="dialog">
+      <button type="submit" aria-label="Close BibTeX" autofocus>×</button>
+    </form>
+  </div>
+  <pre tabindex="0" aria-label="BibTeX citation"><code></code></pre>
+  <p class="research-bibtex__status" role="status"></p>
+</dialog>
+
+<script defer src="/js/research-bibtex.min.9bd5213bd5d626d2bcac35cf199ae7d394c67754ab03c50c6a3bc84191c4a425.js"></script>
+
+</section>
+<script>
+(() => {
+  const bar = document.querySelector('.pub-filter');
+  const tabs = [...bar.querySelectorAll('button')];
+  const groups = document.querySelectorAll('.pub-group');
+  bar.hidden = false;
+  bar.addEventListener('click', event => {
+    const active = event.target.closest('button');
+    if (!active) return;
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', tab === active));
+    groups.forEach(group => group.hidden = active.dataset.year !== 'all' && group.id !== 'year-' + active.dataset.year);
+    bar.style.setProperty('--slot',tabs.indexOf(active));
+    active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  });
+})();
+</script>
 
 
 <footer class="text-capitalize">
@@ -317,7 +990,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 border-top py-4 text-center">
-        | © <span data-copyright-year>2026</span> Yuan Kang Lee All Rights Reserved  |
+        | © <span data-copyright-year>2027</span> Yuan Kang Lee All Rights Reserved  |
       </div>
     </div>
   </div>
