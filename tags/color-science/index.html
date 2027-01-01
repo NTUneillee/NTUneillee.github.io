@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw"><head>
+<html lang="en"><head>
   <style>
   @media (max-width: 767px) {
     :root {
@@ -15,13 +15,35 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Computer Vision Researcher @ MediaTek">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yuan-Kang Lee">
+  <meta property="og:title" content="Color Science">
+  <meta property="og:description" content="Computer Vision Researcher @ MediaTek">
+  <meta property="og:url" content="https://ntuneillee.github.io/tags/color-science/">
+  <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color Science">
+  <meta name="twitter:description" content="Computer Vision Researcher @ MediaTek">
+  <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
+  <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
+
   <meta name="author" content="Neil Lee">
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+
+  <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+    @font-face{font-family:RalewayFallback;src:local(Arial);size-adjust:103%}
+    body :is(a,button,summary,input,select,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
+    body .glass-links a:focus-visible{outline-offset:-3px}
+  </style>
   
   
   <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
@@ -38,27 +60,15 @@
   <link rel="stylesheet" href="https://ntuneillee.github.io/scss/style.min.css" media="screen">
 
   <!--Favicon-->
-  <link rel="icon" href="/images/optimized/fujisan-96.png?v=6" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/images/optimized/fuji-site-icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
 
   <!-- google analytics -->
   
 
   <!-- MathJax -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Yuan-Kang Lee">
-  <meta property="og:title" content="Color Science">
-  <meta property="og:description" content="Computer Vision Researcher @ MediaTek">
-  <meta property="og:url" content="https://ntuneillee.github.io/tags/color-science/">
-  <meta property="og:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Color Science">
-  <meta name="twitter:description" content="Computer Vision Researcher @ MediaTek">
-  <meta name="twitter:image" content="https://ntuneillee.github.io/images/gallery/responsive/meiji-jingu-gaien-share.jpg">
-  <meta name="twitter:image:alt" content="Meiji Jingu Gaien Ginkgo Avenue, Tokyo">
   
 
   
@@ -188,6 +198,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 
 
+
 <section class="section-sm">
   <div class="container">
     <div class="row">
@@ -233,7 +244,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
           
           <li class="media mb-4">
     
-    <img src="https://ntuneillee.github.io/academic-assets/images/FRIERENlogo.webp" width="6000" height="3375" class="mr-3" alt="FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness" style="width: 100px; height: auto;">
+    <img src="https://ntuneillee.github.io/academic-assets/images/FRIERENlogo.webp" class="mr-3" alt="FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness" style="width: 100px; height: auto;">
     
     <div class="media-body">
         <div class="d-flex align-items-center justify-content-between mb-2">
@@ -251,7 +262,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
           
           <li class="media mb-4">
     
-    <img src="https://ntuneillee.github.io/images/post/cameratuning.jpg" width="699" height="387" class="mr-3" alt="Color and Chroma Difference Algorithm" style="width: 100px; height: auto;">
+    <img src="https://ntuneillee.github.io/images/post/cameratuning.jpg" class="mr-3" alt="Color and Chroma Difference Algorithm" style="width: 100px; height: auto;">
     
     <div class="media-body">
         <div class="d-flex align-items-center justify-content-between mb-2">
@@ -305,7 +316,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-12 border-top py-4 text-center">
-        | © <span data-copyright-year>2026</span> Yuan Kang Lee All Rights Reserved  |
+        | © <span data-copyright-year>2027</span> Yuan Kang Lee All Rights Reserved  |
       </div>
     </div>
   </div>
@@ -334,7 +345,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.b0777023cfbab0a67786429752337fe20851d667532118c8bfec1599558c74b1.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
 
 
 

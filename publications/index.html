@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw"><head>
+<html lang="en"><head>
   <style>
   @media (max-width: 767px) {
     :root {
@@ -36,14 +36,16 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+  <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+    @font-face{font-family:RalewayFallback;src:local(Arial);size-adjust:103%}
+    body :is(a,button,summary,input,select,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
+    body .glass-links a:focus-visible{outline-offset:-3px}
+  </style>
   
   
-
   <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
   
   
@@ -197,6 +199,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 
 
+
 <style>
 .pubs{--title:#76533b;--authors:#38597b;--muted:#606268;--rule:#20253523;--tint:#94705012;--lens:linear-gradient(145deg,#fff,#f5eadc);--ink:#292622;padding-block:2rem 4rem}
 body.dark-mode .pubs{--title:var(--accent,#d9bf99);--authors:#a6c5e5;--muted:#c5c6ce;--rule:#ffffff23;--tint:#d9bf9916;--lens:linear-gradient(145deg,#514943,#302e30);--ink:#f5f5f7}
@@ -318,7 +321,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 
 
-        
+
 
 
 
@@ -367,7 +370,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 
 
-        
+
 
 
 
@@ -465,7 +468,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 
 
-        
+
 
 
 
@@ -516,7 +519,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 
 
-        
+
 
 
 
@@ -954,12 +957,18 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
   const tabs = [...bar.querySelectorAll('button')];
   const groups = document.querySelectorAll('.pub-group');
   bar.hidden = false;
-  bar.addEventListener('click', event => {
-    const active = event.target.closest('button');
-    if (!active) return;
+  function selectYear(active) {
     tabs.forEach(tab => tab.setAttribute('aria-pressed', tab === active));
     groups.forEach(group => group.hidden = active.dataset.year !== 'all' && group.id !== 'year-' + active.dataset.year);
     bar.style.setProperty('--slot',tabs.indexOf(active));
+  }
+  const saved = tabs.find(tab => tab.dataset.year === history.state?.pubYear);
+  if (saved) selectYear(saved);
+  bar.addEventListener('click', event => {
+    const active = event.target.closest('button');
+    if (!active) return;
+    selectYear(active);
+    history.replaceState({...history.state,pubYear:active.dataset.year},'');
     active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   });
 })();
@@ -1019,7 +1028,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.b0777023cfbab0a67786429752337fe20851d667532118c8bfec1599558c74b1.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
 
 
 

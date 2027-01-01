@@ -25,7 +25,6 @@
   ];
   const fmt = (v, d) => (v === null || v === undefined) ? '—' : Number(v).toFixed(d);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const preload = src => { const i = new Image(); i.src = src; return i; };
   const thumb = (src, [width, height], i) => `<button type="button" data-i="${i}" aria-label="Sample ${i + 1}"><img src="${src}" alt="" width="${width}" height="${height}" loading="lazy"></button>`;
 
   /* ================================================================ chrome */
@@ -114,10 +113,19 @@
     D.hero.forEach(x => (groups[x.task + '/' + x.test] = groups[x.task + '/' + x.test] || []).push(x));
     const G0 = Object.values(groups), pool = [];
     for (let i = 0; pool.length < D.hero.length; i++) G0.forEach(g => { if (g[i]) pool.push(g[i]); });
+    // Load both faces before a moving tile enters the visible part of the wall.
+    const nearby = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        nearby.unobserve(target);
+        target.querySelectorAll('img').forEach(img => { img.src = img.dataset.src; });
+      }
+    }, {root:$('#hero-wall'), rootMargin:'80px'});
     const tile = (x, c, r) => {
       const [w, hh] = x.size, t = h('div', { class: 'tile' + (x.gal ? ' go' : ''), style: `--ar:${w} / ${hh}` });
-      t.innerHTML = `<div class="f"><img src="${x.thumb[0]}" alt=""><span class="t">before SAKI</span></div>` +
-                    `<div class="b"><img src="${x.thumb[1]}" alt=""><span class="t">after SAKI</span></div>`;
+      t.innerHTML = `<div class="f"><img data-src="${x.thumb[0]}" alt=""><span class="t">before SAKI</span></div>` +
+                    `<div class="b"><img data-src="${x.thumb[1]}" alt=""><span class="t">after SAKI</span></div>`;
+      nearby.observe(t);
       t._c = c; t._r = r;
       if (x.gal) t.addEventListener('click', () => galOpen(uniq.find(s => s.task === x.task && s.test === x.test && s.sid === x.sid)));
       return t;
@@ -155,8 +163,8 @@
         b.setAttribute('aria-pressed', String(active));
       });
       $('#iqa-pair').innerHTML =
-        `<figure><img src="assets/fig/iqa/${p.k}_plausible.webp" alt="expert retouch" style="height:280px;object-fit:contain;background:var(--bg2)"><figcaption>Expert retouch</figcaption></figure>` +
-        `<figure><img src="assets/fig/iqa/${p.k}_broken.webp" alt="broken render" style="height:280px;object-fit:contain;background:var(--bg2)"><figcaption>Infinite-ISP render</figcaption></figure>`;
+        `<figure><img loading="lazy" src="assets/fig/iqa/${p.k}_plausible.webp" alt="expert retouch" style="height:280px;object-fit:contain;background:var(--bg2)"><figcaption>Expert retouch</figcaption></figure>` +
+        `<figure><img loading="lazy" src="assets/fig/iqa/${p.k}_broken.webp" alt="broken render" style="height:280px;object-fit:contain;background:var(--bg2)"><figcaption>Infinite-ISP render</figcaption></figure>`;
       const lo = Math.min(p.e, p.b), hi = Math.max(p.e, p.b), base = lo - (hi - lo) * 1.6;
       const row = (lab, v, win, col) => `<div class="iqa-row"><span>${lab}</span><div class="track"><span style="width:0;background:${col}" data-w="${100 * (v - base) / (hi - base)}"></span></div><span class="v">${v.toFixed(3)}${win ? ' ✓' : ''}</span></div>`;
       const bWins = p.up ? p.b > p.e : p.b < p.e;
@@ -407,9 +415,8 @@
   function trSample() {
     const s = trList()[T.idx], K = D.K[s.task];
     $$('#tr-thumbs button').forEach(b => b.classList.toggle('on', +b.dataset.i === T.idx));
-    preload(s.panels.gt.img);
     // one decoded layer per saved render; scrubbing only changes opacity, never src
-    $('#tr-stack').innerHTML = s.traj.map((f, k) => `<img src="${f.img}" alt="" decoding="sync" style="opacity:${k ? 0 : 1}">`).join('');
+    $('#tr-stack').innerHTML = s.traj.map((f, k) => `<img loading="lazy" src="${f.img}" alt="" decoding="async" style="opacity:${k ? 0 : 1}">`).join('');
     const [w, hh] = s.size, v = $('#tr-view');
     v.style.aspectRatio = `${w} / ${hh}`; v.style.maxWidth = `calc(70vh * ${w / hh})`; v.style.margin = '0 auto';
     const rf = $('#tr-ref'); rf.style.aspectRatio = `${w} / ${hh}`; rf.style.maxWidth = v.style.maxWidth;
@@ -425,7 +432,10 @@
     // input: input left, SAKI right; ground truth: SAKI left, ground truth right (both views)
     $('#tr-pair').classList.toggle('sbs', sbs); $('#tr-pair').classList.toggle('ref-left', T.mode === 'input'); v._refLeft = T.mode === 'input';
     v.classList.toggle('cmp-on', T.mode !== 'off' && !sbs);
-    $('#tr-gt').src = ref; $('#tr-ref img').src = ref;
+    for (const image of [$('#tr-gt'), $('#tr-ref img')]) {
+      image.loading = 'lazy';
+      image.src = ref;
+    }
     const saki = `<span class="nm"><span>SAKI</span><i class="spin" aria-hidden="true"></i></span><span class="sub" id="tr-stepb"></span><span class="st"><span id="tr-st"></span> <small>PSNR</small></span>`;
     const rf = T.mode === 'gt' ? `<span class="nm">Ground truth</span><span class="sub">Expert reference</span><span class="st">— <small>PSNR</small></span>`
       : `<span class="nm">Input</span><span class="sub">Step 0</span><span class="st">${s.traj[0].m.psnr_raw_db.toFixed(2)} dB <small>PSNR</small></span>`;

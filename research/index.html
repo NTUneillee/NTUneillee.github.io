@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw"><head>
+<html lang="en"><head>
   <style>
   @media (max-width: 767px) {
     :root {
@@ -36,14 +36,16 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap">
+  <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+    @font-face{font-family:RalewayFallback;src:local(Arial);size-adjust:103%}
+    body :is(a,button,summary,input,select,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
+    body .glass-links a:focus-visible{outline-offset:-3px}
+  </style>
   
   
-
   <link rel="stylesheet" href="https://ntuneillee.github.io/plugins/bootstrap/bootstrap.min.css">
   
   
@@ -197,6 +199,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 </svg></i></button>
 </div>
 </nav></header>
+
 
 
 <style>
@@ -470,7 +473,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
 
   <div class="research-teaser mr-3">
-  <video src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser.mp4?v=isp-three-cases" data-teaser-src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser.mp4" poster="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+
+
+
+  <video src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4?v=isp-three-cases" data-teaser-src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4" poster="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -525,7 +531,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
-  <video src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser.mp4?v=20261102-signal-hill" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+
+
+
+  <video src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4?v=20261102-signal-hill" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4" poster="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="PhotoGuider: Composition-Aware Cropping and 360° View Framing with Explainable Photographic Assessments"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -557,7 +566,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
         <a href="https://huggingface.co/spaces/NeilLeeNTU/PhotoGuider" target="_blank" rel="noopener">Model</a>
 
-      
+
 
       
       
@@ -581,6 +590,9 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
 
   <div class="research-teaser mr-3">
+
+
+
   <video src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
@@ -638,6 +650,9 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
+
+
+
   <video src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/SAFEteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
@@ -668,7 +683,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
       
 
-      
+
 
       
       
@@ -693,6 +708,9 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
+
+
+
   <video src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4?v=20261023-input-first" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
@@ -755,6 +773,9 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
+
+
+
   <video src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="RL-AWB: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Night-time Scenes"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
@@ -1033,7 +1054,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.b0777023cfbab0a67786429752337fe20851d667532118c8bfec1599558c74b1.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
 
 
 

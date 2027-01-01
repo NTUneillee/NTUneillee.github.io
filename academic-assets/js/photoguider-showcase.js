@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        if (entry.isIntersecting) visibleVideos.add(video);
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) visibleVideos.add(video);
         else { visibleVideos.delete(video); video.pause(); }
         if (video.hasAttribute('data-hero-video')) updateHero(video);
       });

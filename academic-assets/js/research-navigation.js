@@ -1,6 +1,36 @@
 (() => {
   const nav = document.querySelector('.project-nav');
   if (!nav) return;
+  // Scope experiment choices to this history entry, not future independent visits.
+  const controls = [
+    ...['dataset-mode','process-scene','method','results-tab','benchmark','expl-scene','scene-filter']
+      .map(key => 'button[data-' + key + ']'),
+    ...['iqa-seg','tr-task','tr-thumbs','tr-view-mode','tr-cmp','gal-task','gal-pair','gal-thumbs',
+        'res-task','res-metric','bars-task','bars-met','nr-task','abl-seg','us-seg']
+      .map(id => '#' + id + ' button')
+  ];
+  const active = button => button.matches('.on,.is-active,[aria-pressed="true"],[aria-selected="true"]');
+  // Run after the project-specific document listeners have wired the controls.
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = history.state?.experiments || {};
+    // Re-query after each task selection because dependent sample lists are rebuilt.
+    for (const selector of controls) {
+      const index = saved[selector];
+      if (!Number.isInteger(index)) continue;
+      const button = document.querySelectorAll(selector)[index];
+      if (button && !active(button)) button.click();
+    }
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !controls.some(selector => button.matches(selector))) return;
+      const experiments = {};
+      for (const selector of controls) {
+        const index = [...document.querySelectorAll(selector)].findIndex(active);
+        if (index >= 0) experiments[selector] = index;
+      }
+      history.replaceState({...history.state, experiments}, '');
+    });
+  }, {once:true});
   const entries = [...nav.querySelectorAll('.project-nav__links a[href^="#"]')]
     .map(link => ({link, section: document.getElementById(link.hash.slice(1))}))
     .filter(entry => entry.section);
@@ -80,7 +110,7 @@
     event.preventDefault();
     cancel();
     select(item);
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    if (location.hash !== link.hash) history.pushState(history.state,'',link.hash);
     const from = scrollY;
     const destination = () => home ? 0 : Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,
       scrollY+item.section.getBoundingClientRect().top-nav.offsetHeight-10));
@@ -91,7 +121,16 @@
       const t = motion.matches ? 1 : Math.max(0,Math.min(1,(now-start)/duration));
       window.scrollTo({top:from+(destination()-from)*t*t*(3-2*t),behavior:'instant'});
       trip = t < 1 ? requestAnimationFrame(tick) : 0;
-      if (!trip) schedule();
+      if (!trip) {
+        schedule();
+        if (event.detail === 0) {
+          const heading = home ? document.querySelector('h1') : item.section;
+          if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({preventScroll:true});
+          }
+        }
+      }
     }
     trip = requestAnimationFrame(tick);
   });
