@@ -6,32 +6,100 @@
     .filter(entry => entry.section);
   const strip = nav.querySelector('.project-nav__links');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let queued = false, previous;
+  if (!entries.length) return;
+  const lens = document.createElement('span');
+  lens.className = 'project-nav__lens';
+  lens.setAttribute('aria-hidden','true');
+  strip.prepend(lens);
+  let queued = false, previous, trip = 0, frame = 0, last;
+  const left = {v:0}, width = {v:0};
+  function draw(now) {
+    const dt = Math.min(40,now-last)/1000;
+    last = now;
+    let moving = false;
+    for (const axis of [left,width]) {
+      const delta = axis.x-axis.to;
+      const impulse = axis.v + 24*delta;
+      const decay = Math.exp(-24*dt);
+      axis.x = axis.to + (delta+impulse*dt)*decay;
+      axis.v = (axis.v-24*impulse*dt)*decay;
+      if (motion.matches || (Math.abs(axis.x-axis.to)<.1 && Math.abs(axis.v)<2)) {
+        axis.x = axis.to;
+        axis.v = 0;
+      } else moving = true;
+    }
+    lens.style.transform = 'translate('+left.x+'px,-50%)';
+    lens.style.width = width.x+'px';
+    frame = moving ? requestAnimationFrame(draw) : 0;
+  }
+  function select(current) {
+    const link = current.link;
+    const x = link.offsetLeft-8, w = link.offsetWidth+16;
+    if (current === previous && x === left.to && w === width.to) return;
+    previous?.link.removeAttribute('aria-current');
+    previous = current;
+    link.setAttribute('aria-current','location');
+    left.to = x;
+    width.to = w;
+    if (!frame) {
+      left.x ??= x;
+      width.x ??= w;
+      last = performance.now();
+      draw(last);
+    }
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({left:x-(strip.clientWidth-w)/2,behavior:motion.matches?'instant':'smooth'});
+    }
+  }
   function update() {
     queued = false;
+    if (trip) return;
     const edge = Math.max(nav.getBoundingClientRect().bottom + 24, window.innerHeight * 0.3);
-    let current = null;
+    let current = entries[0];
     entries.forEach(entry => {
       if (entry.section.getBoundingClientRect().top <= edge) current = entry;
     });
     if (window.scrollY > 0 && Math.ceil(window.scrollY + innerHeight) >= document.documentElement.scrollHeight) current = entries[entries.length - 1];
-    if (current === previous) return;
-    previous?.link.removeAttribute('aria-current');
-    previous = current;
-    if (!current) return;
-    current.link.setAttribute('aria-current', 'location');
-    if (strip.scrollWidth <= strip.clientWidth) return;
-    const tab = current.link.getBoundingClientRect(), view = strip.getBoundingClientRect();
-    const shift = current === entries[entries.length - 1] ? tab.right - view.right
-      : tab.left < view.left ? tab.left - view.left : Math.max(0, tab.right - view.right);
-    if (Math.abs(shift) > 0.5) {
-      strip.scrollBy({left: shift,
-        behavior: motion.matches ? 'instant' : 'smooth'});
-    }
+    select(current);
   }
   function schedule() {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
+    if (!trip && !queued) { queued = true; requestAnimationFrame(update); }
   }
+  function cancel() {
+    if (!trip) return;
+    cancelAnimationFrame(trip);
+    trip = 0;
+    schedule();
+  }
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const home = link.hash === '#top';
+    const item = home ? entries[0] : entries.find(e => e.link === link);
+    if (!item) return;
+    event.preventDefault();
+    cancel();
+    select(item);
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    const from = scrollY;
+    const destination = () => home ? 0 : Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,
+      scrollY+item.section.getBoundingClientRect().top-nav.offsetHeight-10));
+    const duration = Math.min(680,240+6*Math.sqrt(Math.abs(destination()-from)));
+    const start = performance.now();
+    // Re-read the target as lazy figures above it acquire their final size.
+    function tick(now) {
+      const t = motion.matches ? 1 : Math.max(0,Math.min(1,(now-start)/duration));
+      window.scrollTo({top:from+(destination()-from)*t*t*(3-2*t),behavior:'instant'});
+      trip = t < 1 ? requestAnimationFrame(tick) : 0;
+      if (!trip) schedule();
+    }
+    trip = requestAnimationFrame(tick);
+  });
+  for (const type of ['wheel','touchstart','pointerdown','popstate'])
+    window.addEventListener(type,cancel,{passive:true});
+  window.addEventListener('keydown',e => {
+    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) cancel();
+  });
   window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', schedule);
   window.addEventListener('hashchange', schedule);

@@ -94,14 +94,22 @@ input:focus-visible {
 }
 
 .project-nav {
+  --lens-color: var(--accent, var(--pg-blue, var(--blue)));
   position: sticky;
   z-index: 50;
   top: 0;
-  color: rgba(255, 255, 255, 0.72);
-  background: rgba(9, 13, 21, 0.88);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  color: rgba(255,255,255,.86);
+  background: linear-gradient(165deg,#ffffff0e,transparent 50%,#ffffff06),rgba(9,13,21,.78);
+  border-bottom: 1px solid #ffffff29;
+  box-shadow: inset 0 1px #ffffff17,0 4px 16px #00000012;
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .project-nav { background:var(--night); backdrop-filter:none; -webkit-backdrop-filter:none; color:white; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .project-nav { background:var(--night); }
 }
 
 .project-nav__inner {
@@ -150,6 +158,9 @@ input:focus-visible {
 }
 
 .project-nav__links {
+  position:relative;
+  min-height:44px;
+  padding-inline: 8px;
   display: flex;
   align-items: center;
   gap: 28px;
@@ -158,6 +169,10 @@ input:focus-visible {
 }
 
 .project-nav__links a {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:44px;
   transition: color 160ms ease;
 }
 
@@ -167,9 +182,23 @@ input:focus-visible {
 
 .project-nav__links a[aria-current="location"] {
   color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 7px;
-  text-decoration-thickness: 2px;
+  text-shadow:0 1px 3px #0004;
+}
+.project-nav__lens {
+  position:absolute;
+  left:0;
+  top:50%;
+  height:36px;
+  border-radius:22px;
+  pointer-events:none;
+  background:#ffffff21;
+  background:linear-gradient(155deg,#ffffff1f,transparent 60%,#ffffff0d),
+    color-mix(in srgb,var(--lens-color) 24%,transparent);
+  box-shadow:inset 0 1px 1px #ffffff66,inset 0 0 0 1px #ffffff29,0 2px 4px #0002;
+}
+.project-nav__links a:active { color:white; opacity:.8; }
+@media (prefers-contrast:more) {
+  .project-nav__links a[aria-current] { text-decoration:underline; }
 }
 
 .showcase-hero {
@@ -1236,7 +1265,7 @@ input:focus-visible {
     gap: 18px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-right: 0;
+    padding-right: 8px;
     font-size: 0.87rem;
     white-space: nowrap;
     scrollbar-width: none;

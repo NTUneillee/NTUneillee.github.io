@@ -429,7 +429,91 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <section class="section" style="padding-top: 24px;">
   <div class="container">
-    <ul class="list-unstyled">
+    <style>
+  .frost-list .research-item,
+  .frost-list .project-item {
+    align-items: flex-start;
+    border:1px solid transparent;
+    margin-bottom: 16px !important;
+    padding: 20px;
+    border-radius: 16px;
+    transition: transform 180ms ease, box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .frost-list .research-item img,
+  .frost-list .research-item video,
+  .frost-list .project-item img {
+    border-radius: 12px !important;
+  }
+
+
+  html body ul.frost-list > :is(.research-item,.project-item).media {
+    --frost:linear-gradient(125deg,#fffefa 0%,#f3f5f8e6 50%,#fbf7f1ed 100%);
+    --rim:#a8978038 #8b929c30 #8689923b #d5c4af70;
+    --glint:#fff;
+    --depth:#3c302516;
+    --reflection:#ffffffad;
+    --pressed:#71553512;
+    background:var(--frost) !important;
+    border-color:var(--rim) !important;
+    box-shadow:inset 1px 1px 1px var(--glint),inset 0 -1px 1px #ffffff24,0 6px 16px -4px var(--depth);
+  }
+  html body.dark-mode ul.frost-list > :is(.research-item,.project-item).media {
+    --frost:linear-gradient(125deg,#2b3039ed,#1d2027f5 47%,#19191ef5 84%,#232329e6);
+    --rim:#ffffff42 #ffffff17 #ffffff12 #ffffff27;
+    --card-solid:#19191b;
+    --glint:#ffffff12;
+    --depth:#0007;
+    --reflection:#ffffff14;
+    --pressed:#ffffff10;
+  }
+  .frost-list .research-item .research-links :is(a,button) {
+    background-image:linear-gradient(155deg,var(--reflection),transparent 75%);
+    box-shadow:inset 0 1px var(--reflection);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html body .frost-list > :is(.research-item,.project-item):hover {
+      box-shadow:inset 1px 1px 2px var(--glint),inset 0 0 0 1px var(--reflection),0 10px 24px -4px var(--depth);
+    }
+    .frost-list .research-item .research-links :is(a,button):hover { background-color:var(--pressed); }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    html body .frost-list > :is(.research-item,.project-item):hover { transform:translateY(-2px); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .frost-list .research-links :is(a,button):active { transform:scale(.97); }
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+    html body ul.frost-list > :is(.research-item,.project-item).media {
+      background:var(--card-solid,white) !important;
+      border-color:#888 !important;
+      --frost:var(--card-solid,white);
+      --rim:#888;
+      --reflection:transparent;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .frost-list .research-item,
+    .frost-list .project-item {
+      padding: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .frost-list .research-item,
+    .frost-list .project-item {
+      transition: none;
+    }
+  }
+  body:not(.dark-mode) .frost-list .project-item a.h5 { color:#7a5c48 !important; }
+  body:not(.dark-mode) .frost-list .project-item .project-desc { color:#292622 !important; }
+  body.dark-mode .frost-list .project-item .project-desc { color:#f5f5f7 !important; }
+  body.dark-mode .frost-list .project-item a.h5 { color:var(--accent) !important; }
+  body.dark-mode .frost-list .project-item a.h5:hover { color:var(--accent-hover) !important; }
+  body.dark-mode .frost-list .project-item .project-meta .project-date { color:#d4d4d8; }
+</style>
+    <ul class="list-unstyled frost-list">
       
       
       <li class="media mb-3 research-item">
@@ -678,24 +762,30 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     
     <div class="research-links">
       <a class="research-primary" href="https://ntuneillee.github.io/research/rl-awb/">Project Page</a>
-      
-      
+
+
       <a class="research-resource" href="https://arxiv.org/abs/2601.05249" target="_blank">arXiv</a>
-      
-      
+
+
       <a class="research-resource" href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/RL-AWB" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="40 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="40 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>40</span></span></a>
-      
-      
-      <a href="https://drive.google.com/drive/folders/1VeqcIhkr83gL_ZF5DMnvFsmXyC4QhSro" target="_blank">Dataset</a>
-      
-      
-      <a href="https://drive.google.com/file/d/1l5bt23WyXrWULRXGSYd9pTJaHzxRaHz3/view?usp=sharing" target="_blank">Poster</a>
-      
-      
-      
-      <a href="https://youtu.be/yvEoA_sdBEc?si=BBBE9nK9_eI41e1k" target="_blank">Video</a>
-      
-      
+
+
+
+        <a href="https://huggingface.co/NeilLeeNTU/RL-AWB" target="_blank" rel="noopener">Model</a>
+
+
+
+        <a href="https://huggingface.co/datasets/NeilLeeNTU/LEVI" target="_blank" rel="noopener">Dataset</a>
+
+
+
+        <a href="https://youtu.be/yvEoA_sdBEc?si=BBBE9nK9_eI41e1k" target="_blank" rel="noopener">Video</a>
+
+
+
+
+
+
       <button type="button" data-research-bibtex="@inproceedings{lee2026rl,
   author    = {Lee, Yuan-Kang and Chen, Kuan-Lin and Chang, Chia-Che and Liu, Yu-Lun},
   title     = {{RL-AWB}: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Nighttime Scenes},
@@ -705,6 +795,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   publisher = {Springer},
   doi       = {10.1007/978-3-032-37032-7_5}
 }" data-bibtex-paper="RL-AWB" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
+
     </div>
     <p class="mb-0 research-desc" style="font-size: 1.04rem; line-height: 1.5; margin-top: 0.75rem;">We present RL-AWB, a novel framework combining statistical methods with deep reinforcement learning for nighttime white balance. We also contribute LEVI, the first multi-sensor nighttime dataset for color constancy in this work.</p>
   </div>
