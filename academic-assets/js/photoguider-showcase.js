@@ -93,17 +93,14 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       benchmarkImages.forEach((image) => {
-        image.classList.add("is-switching");
-        window.setTimeout(() => {
+        window.swapResearchImage(image,image.dataset[benchmark],() => {
           const card = image.closest("[data-benchmark-card]");
           const name = card?.querySelector("[data-benchmark-name]");
           const iou = card?.querySelector("[data-benchmark-iou]");
-          image.src = image.dataset[benchmark];
           image.alt = `${benchmark.toUpperCase()} crop comparison with PhotoGuider in orange and ground truth in green`;
           if (name) name.textContent = benchmark.toUpperCase();
           if (iou && card) iou.textContent = card.dataset[`${benchmark}Iou`];
-          image.classList.remove("is-switching");
-        }, 90);
+        });
       });
     });
   });

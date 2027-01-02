@@ -1,3 +1,19 @@
+.project-nav__links.fade-start{--left-stop:16px}
+.project-nav__links.fade-end{--right-stop:16px}
+.project-nav__links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
+@media(prefers-reduced-motion:no-preference){.project-nav__links a:active{scale:.96;transition:scale 80ms ease-out}}
+html:has(.figure-zoom[open]){overflow:hidden}
+dialog.figure-zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#090a0c;color:white;overflow:hidden}
+.figure-scroll{height:calc(100% - 88px - env(safe-area-inset-bottom));display:flex;overflow:auto;overscroll-behavior:contain}
+.figure-scroll img{margin:auto;flex:none;height:auto;max-width:none;max-height:none}
+.figure-tools{display:flex;position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:4px;border:1px solid #ffffff40;border-radius:32px;background:linear-gradient(145deg,#393d45,#16171c);box-shadow:inset 0 1px #ffffff25,0 4px 14px #0005}
+.figure-tools button{display:grid;place-items:center;background:none;color:white;border:0;padding:0;width:44px;height:44px;font:22px system-ui;cursor:pointer;border-radius:50%}
+.figure-tools button:nth-child(2){font-size:14px;width:60px}
+.figure-tools button:disabled{opacity:.45}
+.figure-tools button:hover{background:#ffffff20}
+@media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
+ body .image-compare__divider span,body .cmp-line span{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+}
 /* Shared research-page foundation. Preserve cascade order in both showcase templates. */
 @font-face{font-family:Academicons;src:url('/fonts/academicons/academicons.ttf') format('truetype');font-display:swap}
 .ai-arxiv{display:inline-block;font:normal 1em/1 Academicons;width:1em;text-align:center}

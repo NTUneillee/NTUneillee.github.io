@@ -31,10 +31,90 @@
       history.replaceState({...history.state, experiments}, '');
     });
   }, {once:true});
+  // Keep the last decoded image while a different result loads.
+  const requests = new WeakMap();
+  window.swapResearchImage = async (img,src,commit) => {
+    const next = new Image();
+    requests.set(img,next);
+    next.src=src;
+    try { await next.decode(); } catch { return; }
+    if(requests.get(img)!==next || !img.isConnected)return;
+    img.src=src;
+    commit();
+    if(!motion.matches)img.animate([{opacity:.65},{opacity:1}],{duration:140});
+  };
+  let viewer;
+  function openFigure(src,alt,pdf){
+    if(!viewer){
+      viewer=document.createElement('dialog');
+      viewer.className='figure-zoom';
+      viewer.setAttribute('aria-label','Enlarged figure');
+      viewer.innerHTML='<div class="figure-scroll"><img alt=""></div><div class="figure-tools"><button aria-label="Zoom out">−</button><button aria-label="Fit image">100%</button><button aria-label="Zoom in">+</button><button aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>';
+      document.body.append(viewer);
+      const box=viewer.firstElementChild, img=box.firstElementChild;
+      const [minus,reset,plus,close]=viewer.querySelectorAll('button');
+      let scale=1;
+      function fit(value){
+        const midX=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth;
+        const midY=(box.scrollTop+box.clientHeight/2)/box.scrollHeight;
+        scale=Math.min(6,Math.max(1,value));
+        img.style.width=Math.min(box.clientWidth,box.clientHeight*img.naturalWidth/img.naturalHeight)*scale+'px';
+        box.scrollLeft=midX*box.scrollWidth-box.clientWidth/2;
+        box.scrollTop=midY*box.scrollHeight-box.clientHeight/2;
+        reset.textContent=Math.round(scale*100)+'%';
+        minus.disabled=scale===1;plus.disabled=scale===6;
+      }
+      img.onload=()=>fit(1);
+      minus.onclick=()=>fit(scale/1.5);plus.onclick=()=>fit(scale*1.5);
+      reset.onclick=()=>fit(1);close.onclick=()=>viewer.close();
+      box.onclick=e=>{if(e.target===box)viewer.close()};
+      window.addEventListener('resize',()=>{if(viewer.open)fit(scale)});
+      viewer.onclose=()=>img.removeAttribute('src');
+    }
+    viewer.querySelector('.figure-tools a')?.remove();
+    if(pdf){
+      const link=document.createElement('a');
+      link.href=pdf;link.textContent='PDF';link.target='_blank';link.rel='noopener';
+      link.style.cssText='color:white;align-self:center;padding:0 10px;font:600 14px system-ui;text-decoration:underline';
+      viewer.querySelector('.figure-tools').append(link);
+    }
+    const img=viewer.querySelector('img');
+    img.alt=alt||'Research figure';img.src=src;
+    viewer.showModal();
+  }
+  window.openResearchFigure=openFigure;
+  for(const pdf of document.querySelectorAll('.pg-paper-figure a[href$=".pdf"]')){
+    const image=pdf.querySelector('img');
+    if(!image)continue;
+    pdf.setAttribute('aria-label','Enlarge figure with PDF option: '+image.alt);
+    pdf.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();openFigure(image.currentSrc||image.src,image.alt,pdf.href);
+    });
+  }
+  const figures='main figure img,main [data-benchmark-card] img,main .dataset-gallery img';
+  for(const img of document.querySelectorAll(figures)){
+    if(img.closest('button,a,.image-compare,.hero-wall,.cmp,[data-full],.zoomable,.iqa-pair'))continue;
+    img.tabIndex=0;img.setAttribute('role','button');img.style.cursor='zoom-in';
+    img.setAttribute('aria-label','Enlarge: '+(img.alt||'figure'));
+    img.addEventListener('click',()=>openFigure(img.currentSrc||img.src,img.alt));
+    img.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}});
+  }
   const entries = [...nav.querySelectorAll('.project-nav__links a[href^="#"]')]
     .map(link => ({link, section: document.getElementById(link.hash.slice(1))}))
     .filter(entry => entry.section);
   const strip = nav.querySelector('.project-nav__links');
+  function followEdges(el) {
+    if(!el) return;
+    const paint = () => {
+      el.classList.toggle('fade-start', el.scrollLeft > 1);
+      el.classList.toggle('fade-end', el.scrollWidth - el.clientWidth - el.scrollLeft > 1);
+    };
+    el.addEventListener('scroll',paint,{passive:true});
+    new ResizeObserver(paint).observe(el);
+    document.fonts.ready.then(()=>requestAnimationFrame(paint));
+  }
+  followEdges(strip);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!entries.length) return;
   const lens = document.createElement('span');
@@ -58,7 +138,8 @@
         axis.v = 0;
       } else moving = true;
     }
-    lens.style.transform = 'translate('+left.x+'px,-50%)';
+    const stretch = motion.matches ? 0 : Math.min(.09,Math.abs(left.v)/12000);
+    lens.style.transform = 'translate('+left.x+'px,-50%) scaleX('+(1+stretch)+')';
     lens.style.width = width.x+'px';
     frame = moving ? requestAnimationFrame(draw) : 0;
   }

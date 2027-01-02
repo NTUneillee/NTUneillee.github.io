@@ -21,12 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       datasetImages.forEach((image) => {
-        image.classList.add("is-switching");
-        window.setTimeout(() => {
-          image.src = image.dataset[mode];
+        window.swapResearchImage(image,image.dataset[mode],()=>{
           image.alt = mode === "mask" ? "ColorChecker mask annotation" : "LEVI nighttime input sample";
-          image.classList.remove("is-switching");
-        }, 90);
+        });
       });
     });
   });
@@ -43,16 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
         item.setAttribute("aria-pressed", String(active));
       });
 
-      processImages.forEach((image) => image.classList.add("is-switching"));
-      window.setTimeout(() => {
-        processImages.forEach((image) => {
-          const stage = image.dataset.processStage;
-          const label = image.closest(".process-stage")?.querySelector("figcaption")?.textContent.trim() || `Stage ${stage}`;
-          image.src = `${image.dataset.base}scene-${scene}-stage-${stage}.webp?v=5`;
-          image.alt = `${label} for RL-AWB adaptive-process scene ${scene}`;
-          image.classList.remove("is-switching");
+      processImages.forEach(image=>{
+        const stage=image.dataset.processStage;
+        const label=image.closest(".process-stage")?.querySelector("figcaption")?.textContent.trim() || "Stage "+stage;
+        window.swapResearchImage(image,image.dataset.base+"scene-"+scene+"-stage-"+stage+".webp?v=5",()=>{
+          image.alt=label+" for RL-AWB adaptive-process scene "+scene;
         });
-      }, 90);
+      });
     });
   });
 
@@ -74,11 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const scene = sceneBlock.dataset.qualScene;
       const output = sceneBlock.querySelector(".qualitative-output");
       const label = sceneBlock.querySelector(".qualitative-output-label");
-      if (output) {
-        output.src = `${output.dataset.base}scene-${scene}-${activeMethod}.webp?v=3`;
-        output.alt = `${methodLabels[activeMethod]} output for qualitative scene ${scene}`;
-      }
-      if (label) label.textContent = methodLabels[activeMethod];
+      const method=activeMethod;
+      if(output)window.swapResearchImage(output,output.dataset.base+"scene-"+scene+"-"+method+".webp?v=3",()=>{
+        output.alt=methodLabels[method]+" output for qualitative scene "+scene;
+        if(label)label.textContent=methodLabels[method];
+      });
     });
   };
 

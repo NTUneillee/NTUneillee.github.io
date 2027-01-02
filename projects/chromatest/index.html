@@ -15,7 +15,7 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Implementation details of color and chroma difference algorithms in Imatest and iQ-Analyzer.">
-
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="Color and Chroma Difference Algorithm">
@@ -36,7 +36,7 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-
+  
   <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <style>
     @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
@@ -77,10 +77,10 @@
       },
     };
   </script>
-
-
-
-
+  
+  
+  
+  
   <link id="project-math" rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js" integrity="sha256-qoRlVrS5NAnXSSSiMfFXwK8C9obG11Iybe4h2&#43;bQYR4=" crossorigin="anonymous" fetchpriority="low">
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -92,7 +92,7 @@
         script.onload = async () => {
           const math = window.MathJax;
           await math.startup.promise;
-
+          
           while (blocks.length) {
             await math.typesetPromise(blocks.splice(0, 4));
             if (blocks.length) await new Promise(resolve => setTimeout(resolve, 0));
@@ -108,7 +108,7 @@
       else requestAnimationFrame(() => requestAnimationFrame(loadMath));
     }, {once:true});
   </script>
-
+  
   
 
   
@@ -157,7 +157,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 @media(max-width:991px){.glass-actions .glass-theme,.glass-actions .glass-more summary{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.glass-actions .glass-more{flex-basis:40px}}
 @supports not (backdrop-filter:blur(1px)){.glass-nav{background:#f6f6f8}body.dark-mode .glass-nav{background:#25272c}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass-nav{background:#f6f6f8;backdrop-filter:none;-webkit-backdrop-filter:none}body.dark-mode .glass-nav{background:#25272c}}
-
+ 
 html body .glass-header .glass-nav {
   position:relative;isolation:isolate;background:transparent;border-color:transparent;
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -220,6 +220,13 @@ body.dark-mode .glass-theme .night{display:block}
 html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!important}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   html body.dark-mode .glass-header .glass-more-panel{background:var(--solid)!important}
+}
+.glass-links.fade-start{--left-stop:16px}
+.glass-links.fade-end{--right-stop:16px}
+.glass-links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
+@media(prefers-reduced-motion:no-preference){.glass-links a:active{scale:.96;transition:scale 80ms ease-out}}
+@media(prefers-reduced-motion:no-preference){
+  body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item){transition:color .18s,background-color .18s,border-color .18s!important}
 }
 </style>
 <span id="page-top" aria-hidden="true"></span>
@@ -471,7 +478,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   body.dark-mode .proj-content img { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4); }
 
    
-  .proj-wrap { overflow-x: hidden; }
+  .proj-wrap { overflow-x: clip; }
   .proj-content { min-width: 0; max-width: 100%; }
 
    
@@ -873,6 +880,66 @@ $$</p>
 
   </div>
 </section>
+<style>
+.proj-toc #TableOfContents a[aria-current],.reading-dock a[aria-current]{background:rgba(183,149,102,.18);box-shadow:0 0 0 4px rgba(183,149,102,.18);border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reading-dock{display:none}
+@media(max-width:991px){
+.reading-dock:not([hidden]){position:fixed;display:block;bottom:calc(14px + env(safe-area-inset-bottom));right:4vw;z-index:985;width:min(92vw,390px);background:#fffcf6f5;color:#302921;border:1px solid #8885;border-radius:23px;box-shadow:0 5px 22px #0002;overflow:hidden}
+body.dark-mode .reading-dock{background:#262629f5;color:#fff}
+.reading-dock.small:not(.expanded){width:48px}
+.reading-dock button{display:flex;align-items:center;gap:10px;font-weight:600;font-family:inherit;font-size:.88rem;border:none;width:100%;height:48px;background:transparent;color:inherit;padding:0 15px;white-space:nowrap}
+.reading-dock button span{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.reading-dock.small:not(.expanded) button span{display:none}
+.reading-dock nav{max-height:min(52dvh,420px);overflow:auto;overscroll-behavior:contain;padding:12px 18px 0}
+.reading-dock nav a{display:block;color:inherit;padding:10px 6px;font-size:.88rem;line-height:1.45}
+.reading-dock:after{content:"";display:block;height:3px;background:#c69e66;transform-origin:left;transform:scaleX(var(--read,0))}
+@media(prefers-reduced-motion:no-preference){.reading-dock nav:not([hidden]){animation:toc-in .16s ease-out}@keyframes toc-in{from{opacity:0;transform:translateY(8px)}}}
+@media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){.reading-dock{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+}
+</style>
+<script>
+(()=>{
+  const toc=document.querySelector('.proj-toc'), article=document.querySelector('.proj-content');
+  const items=[...toc.querySelectorAll('a[href^="#"]')].map(link=>({link,heading:document.getElementById(decodeURIComponent(link.hash.slice(1)))})).filter(i=>i.heading);
+  if(!items.length)return;
+  const dock=document.createElement('div');
+  dock.className='reading-dock';dock.hidden=true;
+  dock.innerHTML='<nav id="chapter-list" hidden></nav><button type="button" aria-expanded="false" aria-controls="chapter-list">☰ <span></span></button>';
+  const nav=dock.querySelector('nav'), btn=dock.querySelector('button'), label=btn.querySelector('span');
+  const title=toc.querySelector('.toc-title').textContent;
+  nav.setAttribute('aria-label',title);
+  for(const item of items){item.copy=item.link.cloneNode(true);nav.append(item.copy)}
+  document.body.append(dock);
+  let last=scrollY,selected,scheduled=false;
+  function expand(open){
+    nav.hidden=!open;dock.classList.toggle('expanded',open);btn.setAttribute('aria-expanded',String(open));
+    if(open)nav.scrollTop=Math.max(0,selected.copy.offsetTop-nav.clientHeight/2);
+  }
+  btn.onclick=()=>expand(nav.hidden);
+  nav.onclick=e=>{if(e.target.closest('a'))expand(false)};
+  document.addEventListener('pointerdown',e=>{if(!nav.hidden&&!dock.contains(e.target))expand(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){expand(false);btn.focus()}});
+  function update(){
+    scheduled=false;
+    const bounds=article.getBoundingClientRect();
+    const current=items.filter(i=>i.heading.getBoundingClientRect().top<innerHeight*.28).pop()||items[0];
+    if(current!==selected){
+      for(const i of items)for(const a of [i.link,i.copy])if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+      selected=current;label.textContent=current.link.textContent;btn.setAttribute('aria-label',title+': '+label.textContent);
+    }
+    const hidden=innerWidth>991||toc.getBoundingClientRect().bottom>84||bounds.bottom<94;
+    if(!hidden && dock.hidden){last=scrollY;dock.classList.remove('small')}
+    if(hidden&&!nav.hidden)expand(false);
+    dock.hidden=hidden;
+    if(hidden)return;
+    if(Math.abs(scrollY-last)>75){dock.classList.toggle('small',scrollY>last);last=scrollY}
+    dock.style.setProperty('--read',Math.min(1,Math.max(0,(100-bounds.top)/Math.max(1,bounds.height-innerHeight+100))));
+  }
+  function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+  new ResizeObserver(queue).observe(article);queue();
+})();
+</script>
 
 
 
@@ -929,7 +996,7 @@ $$</p>
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.ad86ad7c2c2e15148b236d551f72b8a7bc8cc8bc4a88003d09bef4c0d232b581.js" defer></script>
 
 
 

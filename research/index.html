@@ -15,7 +15,7 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Image Engineer Yuan-Kang Lee&#39;s Research">
-
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="Research">
@@ -36,7 +36,7 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-
+  
   <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <style>
     @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
@@ -121,7 +121,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 @media(max-width:991px){.glass-actions .glass-theme,.glass-actions .glass-more summary{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.glass-actions .glass-more{flex-basis:40px}}
 @supports not (backdrop-filter:blur(1px)){.glass-nav{background:#f6f6f8}body.dark-mode .glass-nav{background:#25272c}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass-nav{background:#f6f6f8;backdrop-filter:none;-webkit-backdrop-filter:none}body.dark-mode .glass-nav{background:#25272c}}
-
+ 
 html body .glass-header .glass-nav {
   position:relative;isolation:isolate;background:transparent;border-color:transparent;
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -184,6 +184,13 @@ body.dark-mode .glass-theme .night{display:block}
 html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!important}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   html body.dark-mode .glass-header .glass-more-panel{background:var(--solid)!important}
+}
+.glass-links.fade-start{--left-stop:16px}
+.glass-links.fade-end{--right-stop:16px}
+.glass-links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
+@media(prefers-reduced-motion:no-preference){.glass-links a:active{scale:.96;transition:scale 80ms ease-out}}
+@media(prefers-reduced-motion:no-preference){
+  body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item){transition:color .18s,background-color .18s,border-color .18s!important}
 }
 </style>
 <span id="page-top" aria-hidden="true"></span>
@@ -360,7 +367,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   .research-links button[hidden] { display: none; }
 
 
-
+   
   html body.dark-mode .personal-hero .hero-bio a { color:var(--accent) !important; }
   html body.dark-mode .personal-hero .hero-bio a:hover { color:var(--accent-hover) !important; }
   html body.dark-mode { background:#0d0d0f !important; --home-accent:var(--accent); --home-panel:#19191b; --home-panel-soft:#19191b; color:#f5f5f7 !important; }
@@ -401,7 +408,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     border-radius: 12px !important;
   }
 
-
+   
   html body ul.frost-list > :is(.research-item,.project-item).media {
     --frost:linear-gradient(125deg,#fffefa 0%,#f3f5f8e6 50%,#fbf7f1ed 100%);
     --rim:#a8978038 #8b929c30 #8689923b #d5c4af70;
@@ -471,47 +478,47 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     <ul class="list-unstyled frost-list">
       
       <li class="media mb-3 research-item">
-
+  
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4?v=isp-three-cases" data-teaser-src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4" poster="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4?v=isp-three-cases" data-teaser-src="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-card.mp4" loading="lazy" poster="https://ntuneillee.github.io/research/saki/teaser/SAKIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
-
+  
   <div class="media-body">
     <div style="margin-bottom: 0.15rem;">
       <a href="/research/saki/" class="h5 mb-0" style="font-size: 1.14rem;">SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching</a>
     </div>
-
+    
     <p class="mb-0 research-authors" style="margin-bottom: 0.75rem; font-size: 1.04rem; line-height: 1.5;"><a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank">Chih-Heng Chang</a><sup aria-label="Equal contribution">*</sup>, <strong><a href="https://ntuneillee.github.io/" target="_blank">Yuan-Kang Lee</a></strong><sup aria-label="Equal contribution">*</sup>, <a href="https://brianchen1120.github.io" target="_blank">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank">Jian-Jiun Ding</a></p>
-
-
+    
+    
     <div class="research-links">
       <a class="research-primary" href="/research/saki/">Project Page</a>
-
-
+      
+      
       <a class="research-resource" href="https://arxiv.org/abs/2612.09671" target="_blank">arXiv</a>
+      
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
+  
+    
+  
 
 
 <button type="button" data-research-bibtex="@article{chang2026saki,
@@ -527,14 +534,14 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   </div>
 </li>
 
-
+      
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4?v=20261102-signal-hill" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4" poster="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4?v=20261102-signal-hill" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-card.mp4" loading="lazy" poster="https://ntuneillee.github.io/academic-assets/images/PhotoGuiderteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="PhotoGuider: Composition-Aware Cropping and 360° View Framing with Explainable Photographic Assessments"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -559,18 +566,18 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <a class="research-resource" href="https://github.com/NTUneillee/PhotoGuider" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/PhotoGuider" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="42 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="42 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>42</span></span></a>
       
       
-
+        
       
-
+        
       
-
+        
         <a href="https://huggingface.co/spaces/NeilLeeNTU/PhotoGuider" target="_blank" rel="noopener">Model</a>
-
-
-
+        
+      
+        
       
       
-
+      
 
 
 <button type="button" data-research-bibtex="@article{lee2026photoguider,
@@ -586,50 +593,50 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   </div>
 </li>
 
-
+      
       <li class="media mb-3 research-item">
-
+  
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser.mp4" loading="lazy" poster="https://ntuneillee.github.io/academic-assets/images/ANONshowcase-teaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
-
+  
   <div class="media-body">
     <div style="margin-bottom: 0.15rem;">
       <a href="https://brianchen1120.github.io/project/anon/" target="_blank" rel="noopener" class="h5 mb-0" style="font-size: 1.14rem;">ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair</a>
     </div>
-
+    
     <p class="mb-0 research-authors" style="margin-bottom: 0.75rem; font-size: 1.04rem; line-height: 1.5;"><a href="https://brianchen1120.github.io/" target="_blank">Kuan-Lin Chen</a>, <strong><a href="https://ntuneillee.github.io/" target="_blank">Yuan-Kang Lee</a></strong>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank">Chia-Che Chang</a>, <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=zh-TW&amp;oi=sra" target="_blank">Chih-Heng Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank">Yu-Lun Liu</a></p>
-
-
+    
+    
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">arXiv 2026</p>
-
+    
     <div class="research-links">
       <a class="research-primary" href="https://brianchen1120.github.io/project/anon/" target="_blank" rel="noopener">Project Page</a>
-
-
+      
+      
       <a class="research-resource" href="https://arxiv.org/abs/2611.37640" target="_blank">arXiv</a>
-
-
+      
+      
       <a class="research-resource" href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/ANON" data-loaded data-stars-updated="2026-12-01T11:15:00Z" aria-label="12 GitHub stars (last verified 2026-12-01T11:15:00Z)" title="12 GitHub stars · last verified 2026-12-01T11:15:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>12</span></span></a>
-
-
-
-
-
-
-
+      
+      
+        
+      
+        
+      
+        
         <a href="https://huggingface.co/BrianChen54923/ANON" target="_blank" rel="noopener">Model</a>
-
-
-
-
-
-
+        
+      
+        
+      
+      
+      
 
 
 <button type="button" data-research-bibtex="@article{chen2026anon,
@@ -650,10 +657,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/SAFEteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/SAFEteaser.mp4" loading="lazy" poster="https://ntuneillee.github.io/academic-assets/images/SAFEteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -673,21 +680,21 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       
       
       <a class="research-resource" href="https://arxiv.org/abs/2608.13967" target="_blank">arXiv</a>
-
-
+      
+      
       <a class="research-resource" href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="NTUneillee/SAFE-ColorConstancy" data-loaded data-stars-updated="2026-12-07T03:52:25Z" aria-label="4 GitHub stars (last verified 2026-12-07T03:52:25Z)" title="4 GitHub stars · last verified 2026-12-07T03:52:25Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>4</span></span></a>
       
       
-
+        
       
-
+        
       
-
-
-
+        
+      
+        
       
       
-
+      
 
 
 <button type="button" data-research-bibtex="@article{lee2026safe,
@@ -708,10 +715,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4?v=20261023-input-first" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4?v=20261023-input-first" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser.mp4" loading="lazy" poster="https://ntuneillee.github.io/academic-assets/images/BOCCHIteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -736,19 +743,19 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <a class="research-resource" href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/BOCCHI" data-loaded data-stars-updated="2026-12-09T01:18:24Z" aria-label="2 GitHub stars (last verified 2026-12-09T01:18:24Z)" title="2 GitHub stars · last verified 2026-12-09T01:18:24Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>2</span></span></a>
       
       
-
+        
         <a href="https://huggingface.co/datasets/BrianChen54923/BOCCHI" target="_blank" rel="noopener">Dataset</a>
-
+        
       
-
+        
       
-
+        
         <a href="https://huggingface.co/BrianChen54923/msdct-unet" target="_blank" rel="noopener">Model</a>
-
+        
       
-
+        
         <a href="https://youtu.be/_bdcb5HYrGU" target="_blank" rel="noopener">Video</a>
-
+        
       
       
       
@@ -773,10 +780,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       <li class="media mb-3 research-item">
   
   <div class="research-teaser mr-3">
-
-
-
-  <video src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" poster="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
+  
+  
+  
+  <video src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" data-teaser-src="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser.mp4" loading="lazy" poster="https://ntuneillee.github.io/academic-assets/images/RLAWBteaser-poster.webp?v=20261111-selected" class="mr-3" preload="none" controls loop muted playsinline
          width="1600" height="900" style="width: 200px; height: auto; aspect-ratio: 16 / 9; border-radius: 8px;" aria-label="RL-AWB: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Night-time Scenes"></video>
     <button class="teaser-toggle" type="button" hidden aria-label="Play teaser"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="teaser-play" d="M8 5v14l11-7z"/><path class="teaser-pause" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
   </div>
@@ -793,28 +800,28 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     
     <div class="research-links">
       <a class="research-primary" href="https://ntuneillee.github.io/research/rl-awb/">Project Page</a>
-
-
+      
+      
       <a class="research-resource" href="https://arxiv.org/abs/2601.05249" target="_blank">arXiv</a>
-
-
+      
+      
       <a class="research-resource" href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code<span class="github-stars" data-github-repo="BrianChen1120/RL-AWB" data-loaded data-stars-updated="2026-11-04T05:42:00Z" aria-label="40 GitHub stars (last verified 2026-11-04T05:42:00Z)" title="40 GitHub stars · last verified 2026-11-04T05:42:00Z"><svg viewBox="2 2 20 19" width="20" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg><span data-star-count>40</span></span></a>
-
-
-
+      
+      
+        
         <a href="https://huggingface.co/NeilLeeNTU/RL-AWB" target="_blank" rel="noopener">Model</a>
-
-
-
+        
+      
+        
         <a href="https://huggingface.co/datasets/NeilLeeNTU/LEVI" target="_blank" rel="noopener">Dataset</a>
-
-
-
+        
+      
+        
         <a href="https://youtu.be/yvEoA_sdBEc?si=BBBE9nK9_eI41e1k" target="_blank" rel="noopener">Video</a>
-
-
-
-
+        
+      
+      
+      
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2026rl,
@@ -833,40 +840,40 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   </div>
 </li>
 
-
+      
       <li class="media mb-3 research-item">
-
-
+  
+  
   <img src="https://ntuneillee.github.io/academic-assets/images/FRIERENlogo.webp" width="6000" height="3375" class="mr-3" alt="FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness" style="width: 200px; height: auto; border-radius: 8px;" loading="lazy">
-
+  
   <div class="media-body">
     <div style="margin-bottom: 0.15rem;">
       <a href="https://ntuneillee.github.io/research/friereniqa/" class="h5 mb-0" style="font-size: 1.14rem;">FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness</a>
     </div>
-
+    
     <p class="mb-0 research-authors" style="margin-bottom: 0.75rem; font-size: 1.04rem; line-height: 1.5;"><strong><a href="https://ntuneillee.github.io/" target="_blank">Yuan-Kang Lee</a></strong>, <a href="https://brianchen1120.github.io" target="_blank">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank">Jian-Jiun Ding</a></p>
-
-
+    
+    
     <p class="mb-0 font-weight-bold conference-name" style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.04rem; line-height: 1.5;">IEEE APCCAS 2025</p>
-
+    
     <div class="research-links">
       <a class="research-primary" href="https://ntuneillee.github.io/research/friereniqa/">Project Page</a>
-
+      
       <a class="research-resource" href="https://ieeexplore.ieee.org/document/11377160" target="_blank">Paper</a>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+      
+      
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2025frieren,
@@ -980,20 +987,30 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   .research-bibtex pre code { color: inherit; }
   .research-bibtex__status { margin: 8px 0 0; color: var(--bib-ink); font-size: 0.86rem; }
   .research-bibtex__status:empty { margin: 0; }
+.research-bibtex__header form button{display:grid;place-items:center;padding:0}
+  .bib-grip{display:none}
+  @media(max-width:640px){
+    .bib-grip{display:grid;place-items:center;height:30px;touch-action:none;cursor:grab;margin:-12px 0 2px}
+    .bib-grip::before{content:"";width:38px;height:5px;border-radius:4px;background:var(--bib-ink);opacity:.35}
+    dialog.research-bibtex{--rise:100%;max-height:92dvh}
+    .research-bibtex__header{touch-action:pan-x}
+  }
+  @media(prefers-contrast:more),(prefers-reduced-transparency:reduce){dialog.research-bibtex{background:var(--bib-panel);backdrop-filter:none}}
 </style>
 <dialog id="research-bibtex" class="research-bibtex" aria-labelledby="research-bibtex-title">
+  <div class="bib-grip" aria-hidden="true"></div>
   <div class="research-bibtex__header">
     <h2 id="research-bibtex-title">BibTeX</h2>
     <button type="button" data-bibtex-copy>Copy</button>
     <form method="dialog">
-      <button type="submit" aria-label="Close BibTeX" autofocus>×</button>
+      <button type="submit" aria-label="Close BibTeX" autofocus><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
     </form>
   </div>
   <pre tabindex="0" aria-label="BibTeX citation"><code></code></pre>
   <p class="research-bibtex__status" role="status"></p>
 </dialog>
 
-<script defer src="/js/research-bibtex.min.9bd5213bd5d626d2bcac35cf199ae7d394c67754ab03c50c6a3bc84191c4a425.js"></script>
+<script defer src="/js/research-bibtex.min.a343d572a9b49b558298af8e09b37ea8f3ec2e6520f0bf84d3f845c830340fd6.js"></script>
 
 
   </div>
@@ -1054,7 +1071,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.ad86ad7c2c2e15148b236d551f72b8a7bc8cc8bc4a88003d09bef4c0d232b581.js" defer></script>
 
 
 

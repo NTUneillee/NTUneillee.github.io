@@ -15,7 +15,7 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Computer Vision Researcher @ MediaTek">
-
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="Publications">
@@ -36,7 +36,7 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-
+  
   <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <style>
     @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
@@ -117,7 +117,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 @media(max-width:991px){.glass-actions .glass-theme,.glass-actions .glass-more summary{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.glass-actions .glass-more{flex-basis:40px}}
 @supports not (backdrop-filter:blur(1px)){.glass-nav{background:#f6f6f8}body.dark-mode .glass-nav{background:#25272c}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass-nav{background:#f6f6f8;backdrop-filter:none;-webkit-backdrop-filter:none}body.dark-mode .glass-nav{background:#25272c}}
-
+ 
 html body .glass-header .glass-nav {
   position:relative;isolation:isolate;background:transparent;border-color:transparent;
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -180,6 +180,13 @@ body.dark-mode .glass-theme .night{display:block}
 html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!important}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   html body.dark-mode .glass-header .glass-more-panel{background:var(--solid)!important}
+}
+.glass-links.fade-start{--left-stop:16px}
+.glass-links.fade-end{--right-stop:16px}
+.glass-links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
+@media(prefers-reduced-motion:no-preference){.glass-links a:active{scale:.96;transition:scale 80ms ease-out}}
+@media(prefers-reduced-motion:no-preference){
+  body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item){transition:color .18s,background-color .18s,border-color .18s!important}
 }
 </style>
 <span id="page-top" aria-hidden="true"></span>
@@ -244,6 +251,10 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
  .pub-resources :is(a,button){font-size:.87rem;padding-block:11px}
 }
 @media(prefers-contrast:more){.pub-filter [aria-pressed=true]{outline:2px solid currentColor}}
+.pubs .pub-filter.pub-dock:not([hidden]){position:fixed;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:990;width:min(360px,94vw);background:#fffef9ed;box-shadow:0 5px 18px #0002;backdrop-filter:blur(12px)}
+body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#242426f5}
+@media(prefers-reduced-motion:no-preference){.pub-dock:not([hidden]){animation:pub-arrive .16s ease-out}@keyframes pub-arrive{from{opacity:0;translate:0 -6px}}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.pubs .pub-filter.pub-dock:not([hidden]){backdrop-filter:none;background:white}body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#222}}
 </style>
 
 <section class="container pubs">
@@ -254,48 +265,48 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
       <button type="button" data-year="2026" aria-pressed="false">2026 <small>7</small></button><button type="button" data-year="2025" aria-pressed="false">2025 <small>1</small></button><button type="button" data-year="2024" aria-pressed="false">2024 <small>5</small></button>
     </div>
   </div>
-
-
-
+  
+  
+  
   <section class="pub-group" id="year-2026">
     <h3>2026</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag preprint">arXiv 2026</span>
-
+          
         </div>
         <div class="pub-info">
           <h4><a href="https://arxiv.org/abs/2612.09671" target="_blank" rel="noopener">SAKI: A Zero-Reference Scene-Adaptive Auto-Tuning Framework for Image Signal Processing and Photo Retouching</a></h4>
           <div class="pub-authors"><a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang<sup title="Equal contribution">*</sup></a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong><sup title="Equal contribution">*</sup></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
           <div class="pub-venue">arXiv preprint · 2612.09671</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2612.09671" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="/research/saki/">Project Page</a>
+              
+              
 
-
-
-
-
-
-
+  
+  
+    
+  
 
 
 <button type="button" data-research-bibtex="@article{chang2026saki,
@@ -306,44 +317,44 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="SAKI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag preprint">arXiv 2026</span>
-
+          
         </div>
         <div class="pub-info">
           <h4><a href="https://arxiv.org/abs/2611.02897" target="_blank" rel="noopener">PhotoGuider: Composition-Aware Cropping and 360° View Framing with Explainable Photographic Assessments</a></h4>
           <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
           <div class="pub-venue">arXiv preprint · 2611.02897</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2611.02897" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="/research/photoguider/">Project Page</a>
               <a href="https://github.com/NTUneillee/PhotoGuider" target="_blank" rel="noopener">Code</a>
-
+              
 
 
 <button type="button" data-research-bibtex="@article{lee2026photoguider,
@@ -354,44 +365,44 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="PhotoGuider" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag preprint">arXiv 2026</span>
-
+          
         </div>
         <div class="pub-info">
           <h4><a href="https://arxiv.org/abs/2611.37640" target="_blank" rel="noopener">ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair</a></h4>
           <div class="pub-authors"><a href="https://brianchen1120.github.io/" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=zh-TW&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
           <div class="pub-venue">arXiv preprint · 2611.37640</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2611.37640" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="https://brianchen1120.github.io/project/anon/">Project Page</a>
               <a href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener">Code</a>
-
+              
 
 
 <button type="button" data-research-bibtex="@article{chen2026anon,
@@ -403,44 +414,44 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="ANON" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag preprint">arXiv 2026</span>
-
+          
         </div>
         <div class="pub-info">
           <h4><a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener">SAFE: Scene-Aware Feature Modulation for Color Constancy with Learned Color Space in Pure-Color Scenes</a></h4>
           <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://scholar.google.com/citations?user=ZJFH87AAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Chih-Heng Chang</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
           <div class="pub-venue">arXiv preprint · 2608.13967</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2608.13967" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="/research/safe/">Project Page</a>
               <a href="https://github.com/NTUneillee/SAFE-ColorConstancy" target="_blank" rel="noopener">Code</a>
-
+              
 
 
 <button type="button" data-research-bibtex="@article{lee2026safe,
@@ -452,26 +463,26 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="SAFE" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">ECCV 2026</span>
@@ -481,15 +492,15 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://arxiv.org/abs/2601.05249" target="_blank" rel="noopener">RL-AWB: Deep Reinforcement Learning for Auto White Balance Correction in Low-Light Night-time Scenes</a></h4>
           <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong><sup title="Equal contribution">*</sup></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen<sup title="Equal contribution">*</sup></a>, <a href="https://scholar.google.com.tw/citations?user=FK1RcpoAAAAJ" target="_blank" rel="noopener">Chia-Che Chang</a>, <a href="https://yulunalexliu.github.io" target="_blank" rel="noopener">Yu-Lun Liu</a></div>
           <div class="pub-venue">European Conference on Computer Vision (ECCV)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2601.05249" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="/research/rl-awb/">Project Page</a>
               <a href="https://github.com/BrianChen1120/RL-AWB" target="_blank" rel="noopener">Code</a>
-
+              
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2026rl,
@@ -503,26 +514,26 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="RL-AWB" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
+      
+      
+        
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">ACCV 2026</span>
@@ -532,15 +543,15 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://arxiv.org/abs/2607.10427" target="_blank" rel="noopener">BOCCHI: A More Realistic and Challenging Benchmark for Local Motion Blur Detection with MSDCT-UNet</a></h4>
           <div class="pub-authors"><a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, Cheng-Yuan Chiang, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
           <div class="pub-venue">Asian Conference on Computer Vision (ACCV)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://arxiv.org/abs/2607.10427" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="https://brianchen1120.github.io/project/bocchi/">Project Page</a>
               <a href="https://github.com/BrianChen1120/BOCCHI" target="_blank" rel="noopener">Code</a>
-
+              
 
 
 <button type="button" data-research-bibtex="@InProceedings{Chen_2026_ACCV,
@@ -553,18 +564,18 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="BOCCHI" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">APSIPA ASC 2026</span>
@@ -574,37 +585,37 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4>No-reference Quality Assessment For Camera Noisy Images Using Information Capacity, Noise Estimation, and Naturalness Measurements</h4>
           <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Kuan-Lin Chen, Jian-Jiun Ding</div>
           <div class="pub-venue">IEEE Asia Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)</div>
-
+          
           <div class="pub-resources">
             <span class="pub-venue">Coming soon</span>
-
-
-
-
+            
+            
+            
+            
           </div>
-
+          
         </div>
       </article>
-
+    
   </section>
-
-
+  
+  
   <section class="pub-group" id="year-2025">
     <h3>2025</h3>
-
-
-
+    
+      
+      
         
-
-
-
-
-
-
-
-
-
-
+        
+      
+      
+      
+      
+        
+        
+        
+        
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">IEEE APCCAS 2025</span>
@@ -614,15 +625,15 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://ieeexplore.ieee.org/document/11377160" target="_blank" rel="noopener">FRIEREN: A Lightweight System for Face Resizing Image Detail Quality Evaluation via Robust Estimation of Image Naturalness</a></h4>
           <div class="pub-authors"><a href="https://ntuneillee.github.io/" target="_blank" rel="noopener"><strong>Yuan-Kang Lee</strong></a>, <a href="https://brianchen1120.github.io" target="_blank" rel="noopener">Kuan-Lin Chen</a>, <a href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=942019" target="_blank" rel="noopener">Jian-Jiun Ding</a></div>
           <div class="pub-venue">IEEE Asia Pacific Conference on Circuits and Systems (IEEE APCCAS)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://ieeexplore.ieee.org/document/11377160" target="_blank" rel="noopener">Paper</a>
-
-
+            
+            
               <a href="/research/friereniqa/">Project Page</a>
-
-
+              
+              
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2025frieren,
@@ -635,24 +646,24 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="FRIEREN" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
+    
   </section>
-
-
+  
+  
   <section class="pub-group" id="year-2024">
     <h3>2024</h3>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">IEEE GCCE 2024</span>
@@ -662,11 +673,11 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://ieeexplore.ieee.org/abstract/document/10761002" target="_blank" rel="noopener">Efficient Motion Blur Detection and Extraction from A Single Image in HVS-based Gradient Domain</a></h4>
           <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Yu-Chieh Yu, Jian-Jiun Ding</div>
           <div class="pub-venue">IEEE Global Conference on Consumer Electronics (IEEE GCCE)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://ieeexplore.ieee.org/abstract/document/10761002" target="_blank" rel="noopener">Paper</a>
-
+            
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2024motion,
@@ -679,19 +690,19 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="Efficient Motion Blur Detection and Extraction from A Single Image in HVS-based Gradient Domain" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
+            
             <a class="pub-award" href="https://drive.google.com/file/d/14dWAAqUCOe_xICJRNNryOYzfippeDmcC/view" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Best Presentation Award</a>
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">ICISPC 2024</span>
@@ -701,11 +712,11 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://ieeexplore.ieee.org/abstract/document/10677706" target="_blank" rel="noopener">Efficient Color Image Denoising using DWT-based Noise Estimation and Adaptive Wiener Filter</a></h4>
           <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
           <div class="pub-venue">International Conference on Imaging, Signal Processing and Communications (ICISPC)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://ieeexplore.ieee.org/abstract/document/10677706" target="_blank" rel="noopener">Paper</a>
-
+            
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2024denoising,
@@ -718,19 +729,19 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="Efficient Color Image Denoising using DWT-based Noise Estimation and Adaptive Wiener Filter" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
+            
             <a class="pub-award" href="https://drive.google.com/file/d/1GmAJZV15DfG6kM-mO6pSRIItnf4lVGYh/view?usp=sharing" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Best Presentation Award</a>
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">WSCG 2024</span>
@@ -740,11 +751,11 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://naos-be.zcu.cz/server/api/core/bitstreams/9e3da08e-1290-4d3d-9c44-c2f71a5ffd85/content" target="_blank" rel="noopener">A Novel DWT-based Method for Image Sharpness Measure using Edge-related Frequency Components</a></h4>
           <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
           <div class="pub-venue">International Conference in Central Europe on Computer Graphics, Visualization and Computer Vision (WSCG)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://naos-be.zcu.cz/server/api/core/bitstreams/9e3da08e-1290-4d3d-9c44-c2f71a5ffd85/content" target="_blank" rel="noopener">Paper</a>
-
+            
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2024sharpness,
@@ -756,18 +767,18 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="A Novel DWT-based Method for Image Sharpness Measure using Edge-related Frequency Components" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">ICGSP 2024</span>
@@ -777,11 +788,11 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://dl.acm.org/doi/10.1145/3694875.3694881" target="_blank" rel="noopener">Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information</a></h4>
           <div class="pub-authors">Kuan-Yu Chen, Jian-Jiun Ding, <strong>Yuan-Kang Lee</strong></div>
           <div class="pub-venue">International Conference on Graphics and Signal Processing (ICGSP)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://dl.acm.org/doi/10.1145/3694875.3694881" target="_blank" rel="noopener">Paper</a>
-
+            
 
 
 <button type="button" data-research-bibtex="@inproceedings{chen2024mixed,
@@ -794,18 +805,18 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="Mixed Music Instrument Classification Based on Instantaneous Frequency Analysis and Time-Variant Spectrum Information" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
-
-
-
-
-
+    
+      
+      
+      
+      
+      
       <article class="pub-row">
         <div class="pub-meta">
           <span class="pub-tag">ICGSP 2024</span>
@@ -815,11 +826,11 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
           <h4><a href="https://dl.acm.org/doi/10.1145/3694875.3694880" target="_blank" rel="noopener">Efficient and Accurate DWT-based Image Noise Estimation using Edge, Skewness, and Statistical Information</a></h4>
           <div class="pub-authors"><strong>Yuan-Kang Lee</strong>, Jian-Jiun Ding</div>
           <div class="pub-venue">International Conference on Graphics and Signal Processing (ICGSP)</div>
-
+          
           <div class="pub-resources">
-
+            
             <a href="https://dl.acm.org/doi/10.1145/3694875.3694880" target="_blank" rel="noopener">Paper</a>
-
+            
 
 
 <button type="button" data-research-bibtex="@inproceedings{lee2024noise,
@@ -832,15 +843,15 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 }" data-bibtex-paper="Efficient and Accurate DWT-based Image Noise Estimation using Edge, Skewness, and Statistical Information" aria-haspopup="dialog" aria-controls="research-bibtex" hidden>BibTeX</button>
 
 
-
-
+            
+            
           </div>
-
+          
         </div>
       </article>
-
+    
   </section>
-
+  
   <style>
   html:has(.research-bibtex[open]) { overflow: hidden; }
   .research-bibtex {
@@ -935,20 +946,30 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
   .research-bibtex pre code { color: inherit; }
   .research-bibtex__status { margin: 8px 0 0; color: var(--bib-ink); font-size: 0.86rem; }
   .research-bibtex__status:empty { margin: 0; }
+.research-bibtex__header form button{display:grid;place-items:center;padding:0}
+  .bib-grip{display:none}
+  @media(max-width:640px){
+    .bib-grip{display:grid;place-items:center;height:30px;touch-action:none;cursor:grab;margin:-12px 0 2px}
+    .bib-grip::before{content:"";width:38px;height:5px;border-radius:4px;background:var(--bib-ink);opacity:.35}
+    dialog.research-bibtex{--rise:100%;max-height:92dvh}
+    .research-bibtex__header{touch-action:pan-x}
+  }
+  @media(prefers-contrast:more),(prefers-reduced-transparency:reduce){dialog.research-bibtex{background:var(--bib-panel);backdrop-filter:none}}
 </style>
 <dialog id="research-bibtex" class="research-bibtex" aria-labelledby="research-bibtex-title">
+  <div class="bib-grip" aria-hidden="true"></div>
   <div class="research-bibtex__header">
     <h2 id="research-bibtex-title">BibTeX</h2>
     <button type="button" data-bibtex-copy>Copy</button>
     <form method="dialog">
-      <button type="submit" aria-label="Close BibTeX" autofocus>×</button>
+      <button type="submit" aria-label="Close BibTeX" autofocus><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
     </form>
   </div>
   <pre tabindex="0" aria-label="BibTeX citation"><code></code></pre>
   <p class="research-bibtex__status" role="status"></p>
 </dialog>
 
-<script defer src="/js/research-bibtex.min.9bd5213bd5d626d2bcac35cf199ae7d394c67754ab03c50c6a3bc84191c4a425.js"></script>
+<script defer src="/js/research-bibtex.min.a343d572a9b49b558298af8e09b37ea8f3ec2e6520f0bf84d3f845c830340fd6.js"></script>
 
 </section>
 <script>
@@ -961,7 +982,35 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
     tabs.forEach(tab => tab.setAttribute('aria-pressed', tab === active));
     groups.forEach(group => group.hidden = active.dataset.year !== 'all' && group.id !== 'year-' + active.dataset.year);
     bar.style.setProperty('--slot',tabs.indexOf(active));
+    dock.style.setProperty('--slot',tabs.indexOf(active));
+    dock.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.year===active.dataset.year));
   }
+  
+  const dock=bar.cloneNode(true);
+  dock.classList.add('pub-dock');
+  dock.hidden=true;
+  bar.closest('.pubs').append(dock);
+  let lastY=scrollY, below=false;
+  function updateDock(){
+    const distance=scrollY-lastY;
+    if(Math.abs(distance)<8)return;
+    lastY=scrollY;
+    if(!below || dock.contains(document.activeElement) && dock.matches(':focus-within') && document.activeElement.matches(':focus-visible'))return;
+    dock.hidden=distance>0;
+  }
+  new IntersectionObserver(([entry])=>{
+    below=entry.boundingClientRect.bottom<86;
+    dock.hidden=!below;
+    lastY=scrollY;
+  },{rootMargin:'-86px 0px 0px'}).observe(bar);
+  addEventListener('scroll',updateDock,{passive:true});
+  dock.onclick=e=>{
+    const tab=e.target.closest('button');
+    if(!tab)return;
+    tabs.find(b=>b.dataset.year===tab.dataset.year).click();
+    window.scrollTo({top:0,behavior:'instant'});
+    dock.hidden=true;
+  };
   const saved = tabs.find(tab => tab.dataset.year === history.state?.pubYear);
   if (saved) selectYear(saved);
   bar.addEventListener('click', event => {
@@ -1028,7 +1077,7 @@ body.dark-mode .pub-info h4,body.dark-mode .pub-info h4 a{color:#fff!important}
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.ad86ad7c2c2e15148b236d551f72b8a7bc8cc8bc4a88003d09bef4c0d232b581.js" defer></script>
 
 
 

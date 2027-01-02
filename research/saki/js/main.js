@@ -57,10 +57,11 @@
     p.style.setProperty('--mx', (e.clientX - r.left) + 'px'); p.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
-  const lb = $('#lightbox');
-  $$('.zoomable img').forEach(img => img.addEventListener('click', () => { $('img', lb).src = img.src; lb.classList.add('on'); }));
-  lb.addEventListener('click', () => lb.classList.remove('on'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+  $$('.zoomable img').forEach(img => {
+    img.tabIndex=0;img.setAttribute('role','button');
+    img.onclick=()=>window.openResearchFigure(img.src,img.alt);
+    img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
+  });
 
   // one record per (task, test, sid) for things that do not depend on the train set
   const uniq = [];
@@ -223,13 +224,12 @@
       .map(([k, n]) => `<span><i class="dot k-${k}"></i>${n}</span>`).join('');
     $('#gal-thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { G.idx = +b.dataset.i; galSample(); } });
     addEventListener('keydown', e => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest('input,select')) return;
+      if (document.querySelector('dialog[open]') || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest('input,select')) return;
       const r = $('#gal').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const n = galSamplesFor(G.pair).length; G.idx = (G.idx + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; galSample(); e.preventDefault();
     });
     $('#gal-list').addEventListener('click', e => {
-      const p = e.target.closest('.g4-p'); if (!p) return;
-      $('img', lb).src = p.dataset.full; lb.classList.add('on');
+      const p = e.target.closest('.g4-p'); if(p)window.openResearchFigure(p.dataset.full,p.innerText);
     });
     galPairs();
   }
@@ -259,13 +259,25 @@
     $('#gal-thumbs').innerHTML = galSamplesFor(G.pair).map((s, i) => thumb(s.panels.ours_gd.img, s.size, i)).join('');
     galSample();
   }
+  let galleryVersion=0;
   function galSample() {
+    const version=++galleryVersion;
     const s = galSamplesFor(G.pair)[G.idx], rk = ranksFor(s), [w, hh] = s.size;
     $$('#gal-thumbs button').forEach(b => b.classList.toggle('on', +b.dataset.i === G.idx));
-    $('#gal-list').innerHTML = `<div class="g4"><div class="g4-grid" style="--ar:${w} / ${hh}">` +
+    const list=$('#gal-list');
+    const markup = `<div class="g4"><div class="g4-grid" style="--ar:${w} / ${hh}">` +
       panel4(s, 'input', rk, 'in') + panel4(s, 'gt', rk, 'gt') +
       ['ours_gd', 'ours_pred'].map(k => panel4(s, k, rk)).join('') +
       S04[s.task].map(k => panel4(s, k, rk, 'baseline')).join('') + '</div></div>';
+    if(!list.firstElementChild){list.innerHTML=markup;return}
+    const holder=document.createElement('div');
+    holder.innerHTML=markup;
+    const images=[...holder.querySelectorAll('img')];
+    Promise.allSettled(images.map(img=>{img.loading='eager';return img.decode()})).then(()=>{
+      if(version!==galleryVersion)return;
+      list.replaceChildren(holder.firstElementChild);
+      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)list.animate([{opacity:.7},{opacity:1}],{duration:140});
+    });
   }
 
   /* ================================================================ training-set sensitivity (05) */
@@ -285,8 +297,7 @@
       `<div class="sx-in">${img(r, 'input', `Input · ${DS[r.test]}`)}</div>` +
       card(r, r.method, M[r.method].name, false) + card(r, 'ours_pred', 'SAKI predictor', true) + '</div>').join('');
     $('#sens').addEventListener('click', e => {
-      const p = e.target.closest('.sx-img'); if (!p) return;
-      $('img', lb).src = p.dataset.full; lb.classList.add('on');
+      const p = e.target.closest('.sx-img'); if(p)window.openResearchFigure(p.dataset.full,p.innerText);
     });
   }
 

@@ -15,7 +15,7 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="description" content="Computer Vision Researcher @ MediaTek">
-
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yuan-Kang Lee">
   <meta property="og:title" content="Paper Acceptance">
@@ -36,7 +36,7 @@
   <meta name="generator" content="Hugo 0.111.3">
 
   <!-- plugins -->
-
+  
   <link rel="preload" as="font" href="/fonts/raleway/raleway-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <style>
     @font-face{font-family:Raleway;src:url(/fonts/raleway/raleway-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
@@ -117,7 +117,7 @@ body.dark-mode .glass-more-panel{background:#25272c}
 @media(max-width:991px){.glass-actions .glass-theme,.glass-actions .glass-more summary{width:40px;height:40px;min-width:40px;max-width:40px;flex-basis:40px}.glass-actions .glass-more{flex-basis:40px}}
 @supports not (backdrop-filter:blur(1px)){.glass-nav{background:#f6f6f8}body.dark-mode .glass-nav{background:#25272c}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass-nav{background:#f6f6f8;backdrop-filter:none;-webkit-backdrop-filter:none}body.dark-mode .glass-nav{background:#25272c}}
-
+ 
 html body .glass-header .glass-nav {
   position:relative;isolation:isolate;background:transparent;border-color:transparent;
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -180,6 +180,13 @@ body.dark-mode .glass-theme .night{display:block}
 html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!important}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
   html body.dark-mode .glass-header .glass-more-panel{background:var(--solid)!important}
+}
+.glass-links.fade-start{--left-stop:16px}
+.glass-links.fade-end{--right-stop:16px}
+.glass-links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
+@media(prefers-reduced-motion:no-preference){.glass-links a:active{scale:.96;transition:scale 80ms ease-out}}
+@media(prefers-reduced-motion:no-preference){
+  body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item){transition:color .18s,background-color .18s,border-color .18s!important}
 }
 </style>
 <span id="page-top" aria-hidden="true"></span>
@@ -413,7 +420,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.c79d003a9e85501e9d230e978c71fec2b356acadff5f115c872778e386b333ad.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.ad86ad7c2c2e15148b236d551f72b8a7bc8cc8bc4a88003d09bef4c0d232b581.js" defer></script>
 
 
 
