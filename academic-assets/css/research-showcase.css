@@ -11,6 +11,36 @@ dialog.figure-zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;
 .figure-tools button:nth-child(2){font-size:14px;width:60px}
 .figure-tools button:disabled{opacity:.45}
 .figure-tools button:hover{background:#ffffff20}
+.figure-scroll{touch-action:none;user-select:none}
+.figure-scroll img{-webkit-user-drag:none;cursor:grab}
+.figure-tools.quiet{opacity:0;pointer-events:none} 
+@media(prefers-reduced-motion:no-preference){.figure-tools{transition:opacity .15s}}
+@media not all and (prefers-reduced-transparency:reduce){
+  @supports(backdrop-filter:blur(12px)){
+    .figure-tools{background:#222630dd;backdrop-filter:blur(12px)}
+  }
+}
+@media(prefers-contrast:more){.figure-tools{background:#141519;border-color:white}}
+.reading-progress{position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--lens-color,#84bce9);pointer-events:none;transform:scaleX(0);transform-origin:left}
+:is(.table-scroll,.pg-table-wrap,.pg-study-table-scroll).fade-end{
+  mask-image:linear-gradient(to left,transparent,#000 14px)
+}
+:is(.table-scroll,.pg-table-wrap,.pg-study-table-scroll):is(.fade-start,.fade-end)
+:is(thead tr:first-child,tbody tr)>:first-child:not([colspan]){
+  position:sticky;left:0;z-index:2;
+}
+:is(.table-scroll,.pg-table-wrap,.pg-study-table-scroll).fade-start
+:is(thead tr:first-child,tbody tr)>:first-child:not([colspan]){
+  box-shadow:5px 0 8px -5px #15243855;
+}
+.table-scroll:is(.fade-start,.fade-end) :is(.tbl,.results-table) tbody tr>td:first-child,
+.table-scroll:is(.fade-start,.fade-end) .tbl thead tr:first-child>th:first-child,
+.pg-study-table-scroll:is(.fade-start,.fade-end) tr>:first-child{background-color:#fff}
+@media(max-width:600px){
+ .table-scroll:is(.fade-start,.fade-end) :is(.tbl,.results-table) tr>:first-child:not([colspan]){
+   min-width:min(32vw,135px);max-width:34vw;white-space:normal;overflow-wrap:break-word
+ }
+}
 @media(prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
  body .image-compare__divider span,body .cmp-line span{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 }

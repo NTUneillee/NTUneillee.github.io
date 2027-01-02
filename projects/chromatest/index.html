@@ -226,7 +226,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 .glass-links:is(.fade-start,.fade-end){mask-image:linear-gradient(to right,transparent,#000 var(--left-stop,0px),#000 calc(100% - var(--right-stop,0px)),transparent)}
 @media(prefers-reduced-motion:no-preference){.glass-links a:active{scale:.96;transition:scale 80ms ease-out}}
 @media(prefers-reduced-motion:no-preference){
-  body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item){transition:color .18s,background-color .18s,border-color .18s!important}
+  body.switching-theme .glass-nav::before,body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item,.project-item,.pub-row,.pub-filter,.hero-profile-link span){transition:color .18s,background-color .18s,border-color .18s!important}
 }
 </style>
 <span id="page-top" aria-hidden="true"></span>
