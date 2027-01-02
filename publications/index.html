@@ -882,6 +882,8 @@ body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#242426f5}
     grid-template-columns: minmax(0, 1fr) auto auto auto;
     gap: 8px;
     align-items: center;
+    touch-action: pan-x;
+    cursor: grab;
     margin-bottom: 14px;
   }
   .research-bibtex__header h2 {
@@ -950,11 +952,14 @@ body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#242426f5}
   .research-bibtex__status:empty { margin: 0; }
 .research-bibtex__header form button{display:grid;place-items:center;padding:0}
   .bib-grip{display:none}
+  .research-bibtex__header:active{cursor:grabbing}
+  .research-bibtex__header h2{user-select:none;-webkit-user-select:none}
+  .research-bibtex__header [data-bibtex-download]{padding-inline:6px}
   @media(max-width:640px){
     .bib-grip{display:grid;place-items:center;height:30px;touch-action:none;cursor:grab;margin:-12px 0 2px}
     .bib-grip::before{content:"";width:38px;height:5px;border-radius:4px;background:var(--bib-ink);opacity:.35}
     dialog.research-bibtex{--rise:100%;max-height:92dvh}
-    .research-bibtex__header{touch-action:pan-x;grid-template-columns:1fr auto auto}
+    .research-bibtex__header{grid-template-columns:minmax(0,1fr) auto auto}
     .research-bibtex__header h2{grid-column:1/3}
     .research-bibtex__header form{grid-row:1;grid-column:3}
     .research-bibtex__header [data-bibtex-download]{grid-column:1/2}
@@ -966,7 +971,7 @@ body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#242426f5}
   <div class="bib-grip" aria-hidden="true"></div>
   <div class="research-bibtex__header">
     <h2 id="research-bibtex-title">BibTeX</h2>
-    <button type="button" data-bibtex-download aria-label="Download .bib" title="Download .bib">.bib ↓</button>
+    <button type="button" data-bibtex-download aria-label="Download .bib" title="Download .bib">Download .bib</button>
     <button type="button" data-bibtex-copy>Copy</button>
     <form method="dialog">
       <button type="submit" aria-label="Close BibTeX" autofocus><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
@@ -976,7 +981,7 @@ body.dark-mode .pubs .pub-filter.pub-dock:not([hidden]){background:#242426f5}
   <p class="research-bibtex__status" role="status"></p>
 </dialog>
 
-<script defer src="/js/research-bibtex.min.7c7782f27947319e8f6c498eea0e52d4c7e46a324dd0f0415fffc8df389222a9.js"></script>
+<script defer src="/js/research-bibtex.min.3989d42be47b863a3adf4e2fb5d5b5dd807855695ad4d2be07e90266c7cac299.js"></script>
 
 </section>
 <script>
