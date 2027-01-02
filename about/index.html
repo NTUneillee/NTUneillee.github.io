@@ -188,6 +188,11 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 @media(prefers-reduced-motion:no-preference){
   body.switching-theme .glass-nav::before,body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item,.project-item,.pub-row,.pub-filter,.hero-profile-link span){transition:color .18s,background-color .18s,border-color .18s!important}
 }
+@media(max-width:767px){
+  .glass-header.compact:not(:focus-within):not(:has(details[open])) .glass-nav{transform:translateY(-8px)}
+  .glass-header.compact:not(:focus-within):not(:has(details[open])) .glass-nav::before{inset-block:4px}
+  @media(prefers-reduced-motion:no-preference){.glass-nav{transition:transform .18s ease-out}}
+}
 </style>
 <span id="page-top" aria-hidden="true"></span>
 <header class="glass-header"><nav class="glass-nav" aria-label="Main navigation">
@@ -455,7 +460,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.508756a24b1c1879e33a2892e99ca194be4c9be524561a49ec2a5934b14a581a.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.70a9dfe8d33054c18eaa753c69211dc71586eb740904ca61636ee4ede5d85e9c.js" defer></script>
 
 
 

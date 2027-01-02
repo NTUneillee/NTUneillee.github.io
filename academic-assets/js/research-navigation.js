@@ -1,6 +1,54 @@
 (() => {
   const nav = document.querySelector('.project-nav');
   if (!nav) return;
+  function notifyAction(text){
+    const host=document.querySelector('dialog[open]')||document.body;
+    let note=host.querySelector('.action-note');
+    if(!note){
+      note=document.createElement('div');
+      note.className='action-note';
+      note.setAttribute('role','status');
+      note.style.cssText='position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:28px;background:#202227f5;color:white;padding:11px 18px;box-shadow:0 3px 18px #0003;border:1px solid #ffffff38;font:500 15px system-ui;pointer-events:none;z-index:9999';
+      host.append(note);
+    }
+    note.textContent=text;
+    clearTimeout(note.timer);
+    note.timer=setTimeout(()=>note.remove(),1850);
+  }
+  async function copyValue(value,label){
+    try{
+      if(navigator.clipboard && isSecureContext)await navigator.clipboard.writeText(value);
+      else{
+        const field=document.createElement('textarea');
+        field.value=value;
+        field.style.cssText='position:fixed;top:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try{if(!document.execCommand('copy'))throw Error()}finally{field.remove()}
+      }
+      notifyAction('✓ '+label+' copied');
+    }catch{prompt('Copy '+label,value)}
+  }
+  const share=document.createElement('button');
+  share.type='button';
+  share.className='section-share';
+  share.setAttribute('aria-label','Share current section');
+  share.title='Share current section';
+  share.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/></svg>';
+  nav.querySelector('.project-nav__inner')?.append(share);
+  share.onclick=async()=>{
+    const hash=scrollY<50?'':nav.querySelector('a[aria-current="location"]')?.hash||'';
+    const url=location.origin+location.pathname+hash;
+    if(navigator.share && matchMedia('(pointer:coarse)').matches){
+      try{await navigator.share({title:document.title,url});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
+    await copyValue(url,'Link');
+  };
+  const copied=document.querySelector('.copy-status');
+  if(copied)new MutationObserver(()=>{
+    if(/copied/i.test(copied.textContent))notifyAction('✓ BibTeX copied');
+  }).observe(copied,{childList:true,subtree:true,characterData:true});
   // Scope experiment choices to this history entry, not future independent visits.
   const controls = [
     ...['dataset-mode','process-scene','method','results-tab','benchmark','expl-scene','scene-filter']
@@ -176,6 +224,28 @@
   followEdges(strip);
   for(const wrap of document.querySelectorAll('.table-scroll,.pg-table-wrap,.pg-study-table-scroll')){
     followEdges(wrap);
+    let lastCell,marked=[];
+    function clear(){
+      marked.forEach(el=>el.classList.remove('reading-cell'));
+      marked=[];lastCell=null;
+    }
+    function mark(e){
+      const cell=e.target.closest('tbody td');
+      if(!cell||cell===lastCell)return;
+      clear();
+      lastCell=cell;
+      const table=cell.closest('table');
+      const col=cell.cellIndex;
+      for(const row of table.rows){
+        if(row.cells.length===cell.parentNode.cells.length && row.cells[col])marked.push(row.cells[col]);
+      }
+      marked.push(...cell.parentNode.cells);
+      marked.forEach(el=>el.classList.add('reading-cell'));
+    }
+    wrap.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')mark(e)});
+    wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
+    wrap.addEventListener('click',mark);
+    document.addEventListener('pointerdown',e=>{if(lastCell&&!wrap.contains(e.target))clear()},{passive:true});
 
   }
   const progress=nav.querySelector('.nav-progress')?null:document.createElement('span');

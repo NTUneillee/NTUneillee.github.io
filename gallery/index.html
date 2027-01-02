@@ -188,6 +188,11 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 @media(prefers-reduced-motion:no-preference){
   body.switching-theme .glass-nav::before,body.switching-theme,body.switching-theme :is(.glass-nav,h1,h2,h3,h4,p,a,.research-item,.gallery-item,.project-item,.pub-row,.pub-filter,.hero-profile-link span){transition:color .18s,background-color .18s,border-color .18s!important}
 }
+@media(max-width:767px){
+  .glass-header.compact:not(:focus-within):not(:has(details[open])) .glass-nav{transform:translateY(-8px)}
+  .glass-header.compact:not(:focus-within):not(:has(details[open])) .glass-nav::before{inset-block:4px}
+  @media(prefers-reduced-motion:no-preference){.glass-nav{transition:transform .18s ease-out}}
+}
 </style>
 <span id="page-top" aria-hidden="true"></span>
 <header class="glass-header"><nav class="glass-nav" aria-label="Main navigation">
@@ -577,6 +582,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   }
   #photo-view button {border:none;background:none;padding:0;color:white;width:44px;height:44px;
     display:grid;place-items:center;cursor:pointer;border-radius:50%;font:24px/1 system-ui}
+  #photo-view button:disabled{opacity:.35;cursor:default}
   #photo-view button:is(:hover,:focus-visible) {background-color:#ffffff21}
   #photo-view button:focus-visible,.gallery-image-wrapper:focus-visible {outline:3px solid #87beee;outline-offset:-3px}
   #photo-view .exit {top:calc(14px + env(safe-area-inset-top));right:16px;line-height:0}
@@ -632,7 +638,23 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     tools.forEach(el=>el.classList.toggle('quiet',hide));
     if(!hide && details.hidden) timer=setTimeout(()=>controls(true),3200);
   }
-  let pending;
+  let pending,preloadTimer,adjacent=[];
+  function warmNeighbors(){
+    clearTimeout(preloadTimer);
+    adjacent=[];
+    if(navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType))return;
+    preloadTimer=setTimeout(()=>{
+      if(!dialog.open||document.hidden)return;
+      for(const i of [index-1,index+1]){
+        const t=thumbs[i];
+        if(!t||t.complete)continue;
+        const img=new Image();
+        img.fetchPriority='low';img.decoding='async';
+        img.sizes=t.sizes;img.srcset=t.srcset;img.src=t.src;
+        adjacent.push(img);
+      }
+    },350);
+  }
   function cancelFull(){
     if(pending) pending.removeAttribute('src');
     pending=null;
@@ -659,7 +681,10 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
   }
   function show(i){
     cancelFull();
-    index=(i+thumbs.length)%thumbs.length;
+    index=Math.max(0,Math.min(thumbs.length-1,i));
+    warmNeighbors();
+    dialog.querySelector('[data-step="-1"]').disabled=index===0;
+    dialog.querySelector('[data-step="1"]').disabled=index===thumbs.length-1;
     const thumb=thumbs[index];
     dialog.querySelector('.count').textContent=(index+1)+' / '+thumbs.length;
     photo.getAnimations().forEach(a=>a.cancel());
@@ -738,7 +763,8 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     const p=pose();
     if(multi)dialog.style.removeProperty('--shade');
     if(!multi && origin.scale===1){
-      const dx=p.u-origin.u,dy=p.v-origin.v;
+      let dx=p.u-origin.u,dy=p.v-origin.v;
+      if((index===0&&dx>0)||(index===thumbs.length-1&&dx<0))dx=dx/(1+Math.abs(dx)/48);
       if(!axis && Math.hypot(dx,dy)>9)axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
       if(axis==='y' && !reduce.matches){
         dialog.classList.add('tracking');
@@ -750,6 +776,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     scale=Math.min(5,Math.max(1,origin.scale*p.d/origin.d));
     x=p.u-(origin.u-origin.x)*scale/origin.scale;
     y=p.v-(origin.v-origin.y)*scale/origin.scale;
+    if(scale>1&&!quiet)controls(true);
     render();
   };
   stage.onpointerup=stage.onpointercancel=e=>{
@@ -762,6 +789,9 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
     const dist=Math.hypot(dx,dy), elapsed=Math.max(1,e.timeStamp-downAt);
     const from=photo.style.transform;
     if(scale===1 && axis==='y' && (dy>110 || dy>36 && dy/elapsed>.6)){dismiss();return}
+    if(scale===1 && axis==='x' && ((index===0&&dx>0)||(index===thumbs.length-1&&dx<0))){
+      render();animate(photo,{transform:from},{transform:photo.style.transform},180);return;
+    }
     if(scale===1 && axis==='x' && (Math.abs(dx)>52 || Math.abs(dx)>18 && Math.abs(dx)/elapsed>.5)){
       show(index-Math.sign(dx));
       animate(photo,{transform:'translateX('+(dx-Math.sign(dx)*stage.clientWidth)+'px)'},{transform:photo.style.transform},190);
@@ -769,12 +799,12 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
       if(lastTap && e.timeStamp-lastTap.timeStamp<300 && Math.hypot(e.clientX-lastTap.clientX,e.clientY-lastTap.clientY)<35){
         scale=scale===1?2.5:1;
         x=(stage.clientWidth/2-e.clientX)*(scale-1);y=(stage.clientHeight/2-e.clientY)*(scale-1);
-        lastTap=null;render();controls();animate(photo,{transform:from},{transform:photo.style.transform});
+        lastTap=null;render();controls(scale>1);animate(photo,{transform:from},{transform:photo.style.transform});
       }else{lastTap=e;controls(!quiet)}
     }else if(scale===1){render();animate(photo,{transform:from},{transform:photo.style.transform},170)}
   };
   window.addEventListener('resize',()=>{if(dialog.open)render()});
-  dialog.onclose=()=>{lastTap=null;details.hidden=true;info.setAttribute('aria-expanded','false');clearTimeout(timer);cancelFull();points.clear();photo.removeAttribute('src');opener?.focus({preventScroll:true})};
+  dialog.onclose=()=>{clearTimeout(preloadTimer);adjacent=[];lastTap=null;details.hidden=true;info.setAttribute('aria-expanded','false');clearTimeout(timer);cancelFull();points.clear();photo.removeAttribute('src');opener?.focus({preventScroll:true})};
 })();
 </script>
 
@@ -834,7 +864,7 @@ html body.dark-mode .glass-header .glass-more-panel{background:var(--menu)!impor
 
 <!-- Main Script -->
 
-<script src="https://ntuneillee.github.io/js/script.min.508756a24b1c1879e33a2892e99ca194be4c9be524561a49ec2a5934b14a581a.js" defer></script>
+<script src="https://ntuneillee.github.io/js/script.min.70a9dfe8d33054c18eaa753c69211dc71586eb740904ca61636ee4ede5d85e9c.js" defer></script>
 
 
 

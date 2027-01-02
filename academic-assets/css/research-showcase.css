@@ -161,6 +161,11 @@ input:focus-visible {
   .project-nav { background:var(--night); }
 }
 
+.section-share{color:inherit;background:none;border:0;padding:0;display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;cursor:pointer}
+.section-share:is(:hover,:active){background:#ffffff18}
+.project-nav .project-nav__inner:has(.section-share){gap:clamp(6px,2vw,24px)}
+.reading-cell{outline:1px solid #6687ab38;outline-offset:-1px;background-image:linear-gradient(#678ec316,#678ec316)!important}
+@media(max-width:767px){.project-nav .project-nav__inner:has(.section-share) .project-nav__links{min-width:0;flex:1}}
 .project-nav__inner {
   display: flex;
   align-items: center;
